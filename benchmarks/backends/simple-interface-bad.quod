@@ -1,0 +1,11 @@
+interface Rate {
+  open fn price(self, base: nat) -> nat
+    property result <= base
+}
+struct Full {}
+implement Rate for Full {
+  fn price(self, base: nat) -> nat { base + 1 }
+}
+fn saved(rate: Rate, base: nat) -> nat
+  ensures result + rate.price(base) == base
+{ base - rate.price(base) }

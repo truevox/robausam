@@ -1,0 +1,14 @@
+==== simple-interface
+verified: 4 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties; loose: Rate.price (self = Full, base = 1: 1 or 0); to review with the contracts: Rate.price (saved), Full.price (saved)
+exit=0
+==== simple-interface-bad
+simple-interface-bad.quod(7,38): error: in Full.price: cannot prove: property #1, promised by the interface 'Rate': it fails when the function runs on the inputs below
+    counterexample: self = Full, base = 0
+rejected: 4 proof obligation(s) proved, 1 failed; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties; loose: Rate.price (self = Full, base = 1: 1 or 0); to review with the contracts: Rate.price (saved), Full.price (saved)
+exit=1
+==== BUILD python
+built /work/simple-interface.py (4 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties; loose: Rate.price (self = Full, base = 1: 1 or 0); to review with the contracts: Rate.price (saved), Full.price (saved))
+exit=0
+==== BUILD rust
+built /work/simple-interface.rs (4 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties; loose: Rate.price (self = Full, base = 1: 1 or 0); to review with the contracts: Rate.price (saved), Full.price (saved))
+exit=0

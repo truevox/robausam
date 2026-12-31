@@ -1,0 +1,4 @@
+fn choose(x: int) -> int
+  requires x >= 0
+  ensures 0 <= result <= x
+{ 0 }

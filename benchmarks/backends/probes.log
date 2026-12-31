@@ -1,0 +1,11 @@
+==== QUOD interface
+verified: 6 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties; loose: Rate.price (self = Reduced(1), base = 4: 4 or 0); to review with the contracts: Rate.price (saved), Reduced.price (saved)
+exit=0
+==== QUOD weak
+exit=1
+==== QUOD loose
+verified: 1 proof obligation(s) proved; 1 of 1 contract(s) determine their result (1 of them up to a declared 'loose'); how the contracts are stated: 1 by properties; loose: choose (x = 2: 2 or 0)
+exit=0
+==== QUOD bad
+exit=1
+==== BUILD python
