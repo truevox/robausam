@@ -1,0 +1,53 @@
+{
+  "key": "904f678179afef935798de0b5fb4e4b6d367ef4e8aa6d73731113b91358106e3",
+  "status": "verified-demo",
+  "files": {
+    "source.ace": "1e83575fdfe5fd070f324bb92264b1f15a4ca84394465d8ae8da4688aa9a4445",
+    "block.rs": "cdbbfd8eb66fe65704d84055df8d7967a4df5b76aaa531e5c6aa574124b1f738",
+    "program": "88b6478507c458b8600936678fad0a05ce457e75a67341604106332ad9f5796f",
+    "main.rs": "c51b8a07478d68ba939e961f886ba65f75068655146ef4441ee0f5e62b272343",
+    "proof.txt": "1cd98972ec2b2058f68027e2f7769b121f254423f387bdf42404f3f87c4697f7",
+    "source.robau": "2e8aea8e9785184ae0ef06d9e7b1e0a991495727b97655ae552d80bf01ead028",
+    "block.quod": "a7e9fdb9476dda412607b4a3b8e6d9f260dcc13d42a643c2a8e9369f81cfb3c1",
+    "ape.xml": "7aaae1c5b59666de7dd7a0d5db23100c64c4ac85a79d7c1fd49aab2a6ec2989d"
+  },
+  "tests": [
+    [
+      -9223372036854775808,
+      0
+    ],
+    [
+      -9223372036854775807,
+      0
+    ],
+    [
+      -1000,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1000,
+      1000
+    ],
+    [
+      9223372036854775806,
+      9223372036854775806
+    ],
+    [
+      9223372036854775807,
+      9223372036854775807
+    ]
+  ],
+  "limitations": "reviewed grammar only; local trusted receipt; bounded native tests; no general fidelity proof"
+}
