@@ -32,3 +32,5 @@ Compare LLM translations of the identical frozen source cases, with blind human/
 ### Live Servo attempt
 
 The eight-case `servo-qwen4` request timed out at the 100-second client deadline without a returned completion. A subsequent gateway model-list request succeeded and confirmed the alias was listed; model-list availability does not prove inference availability. The failed attempt is recorded in `servo-batch-result.json`, with no fabricated fidelity score. No service settings were altered.
+
+A separate one-case retry succeeded in 23.18 s: source and output `A program sorts a list.` The returned ACE parsed without warnings and matched the reference FOL serialization. This is a single easy case, not a model accuracy estimate. Raw evidence is in `servo-single-result.json`.
