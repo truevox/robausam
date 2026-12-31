@@ -1,0 +1,1 @@
+built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)

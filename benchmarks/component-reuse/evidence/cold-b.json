@@ -1,0 +1,97 @@
+{
+  "key": "5109b36e59244bb8623e5ccac446a1d86935aa07a407287868ba155d5fb4873d",
+  "kind": "block",
+  "identity": {
+    "build": "84ed09134655cc7d1f81300d1f478a3d33623b4ab373ee5705058053526932b9",
+    "unit": "5109b36e59244bb8623e5ccac446a1d86935aa07a407287868ba155d5fb4873d",
+    "contract": "2a6d4072541a3a9858e89c10c308f38b10c999ceaecd557a68fb4bce1d81f5d4",
+    "tools": {
+      "schema": 1,
+      "runner_sha256": "c677aeeec99d1641dce4e7f6a148421b7985d45f2e6d582560e6decdc4dd0a27",
+      "lexicon_sha256": "a0a42b86542d086d72abf02e57f48b7a3dbdcb84e95e9d908a3157220dce2c93",
+      "ape_command_sha256": "3afb63141de44e5a45550bbbc1da2d516b3f913c6410671dc37fe445fda69b8d",
+      "quod_sha256": "63634c5e71a2e47542586ee31bf0b94ea2b8bd2fa32c0ec814a33d9a3b154b38",
+      "z3_sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf",
+      "rust_command_sha256": "f76f9084eb3132f2c0f6765013befe7946908b7b6d9bf68cfd929993b89a25e7",
+      "toolchain_manifest_sha256": "349f426bdb600ef50a0648504a3c22ec8b7fa3ecb65aba87d3d2f54857e958ea",
+      "platform": [
+        "Linux",
+        "galfriday",
+        "6.14.11-6-pve",
+        "#1 SMP PREEMPT_DYNAMIC PMX 6.14.11-6 (2026-03-13T08:44Z)",
+        "x86_64"
+      ],
+      "verification": "local-trusted-receipt-v1",
+      "component_runner": "bb6cbb4222f07583fdb5c4bda4adcbb72f41bcea51401f0ddfc21200afd98807",
+      "planner": "982cb22597839db557c2d79fdeb78a0a43ea2766c3e4ff3247ea8e236b6b2514",
+      "cc": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "cc_version": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "bwrap": "0dfa36b98ada69568aaaa741fe210d2150a1441433bd13c428137d6a972a959c"
+    },
+    "source_sha256": "111886fa97ec7fc9462e377cbc1dc4249587e19ce4478f3e6a7fb79ac828e823"
+  },
+  "status": "verified-local-demo",
+  "files": {
+    "source.ace": "952b8bc86a573a6ec4851e8f73baf1e6ac9408dde4774dd6893166de1f96b64f",
+    "proof.txt": "1cd98972ec2b2058f68027e2f7769b121f254423f387bdf42404f3f87c4697f7",
+    "libfloor_b.so": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+    "source.robau": "111886fa97ec7fc9462e377cbc1dc4249587e19ce4478f3e6a7fb79ac828e823",
+    "ape.xml": "70659de3db5fd91897ba73c7591002c6005730e1f8b960c79bc2ef4d160693f0",
+    "lib.rs": "8e4276bb8c9b60990cea77becdf066b6e12834130567431b96fd22da88173a18",
+    "block.quod": "41f7b6b1019bbfcb0d8a79c24f9e5319978ae11b698e7bd5d13b1b07627232e6",
+    "block.rs": "00aeebdf34238b6b17c5aede0294b1e7ce78c5797b04139fe7f1e40be04f3f86"
+  },
+  "evidence": {
+    "proof": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+    "cases": [
+      [
+        -9223372036854775808,
+        5
+      ],
+      [
+        -9223372036854775807,
+        5
+      ],
+      [
+        -1000,
+        5
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        1000,
+        1000
+      ],
+      [
+        9223372036854775806,
+        9223372036854775806
+      ],
+      [
+        9223372036854775807,
+        9223372036854775807
+      ]
+    ]
+  }
+}

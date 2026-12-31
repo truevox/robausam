@@ -1,0 +1,2 @@
+# PURPOSE
+Given a signed 64-bit integer X, return 10 if X is less than 10; otherwise return X.
