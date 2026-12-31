@@ -1,6 +1,6 @@
 # ACE intent fidelity research
 
-Status: experimental candidate IR, **not** a decision to replace Lojban. Owner principle: formalize expressed intent, never rewrite or complete it. Neither embeddings nor vector similarity participate in this benchmark.
+Status at experiment time: candidate IR. Marvin subsequently approved ACE on 2026-12-31; see [v0.3](../../docs/robausam-design-spec-v0.3.md). Owner principle: formalize expressed intent, never rewrite or complete it. Neither embeddings nor vector similarity participate in this benchmark.
 
 ## Reproduce
 
@@ -25,7 +25,7 @@ The recorded environment used an isolated extraction of Debian packages, not a s
 
 ## Next steps
 
-Compare LLM translations of the identical frozen source cases, with blind human/independent-model assessment of additions, omissions, changed scope, and appropriate abstention. Keep ambiguity separate from unsupported constructs and unspecified implementation. Compare ACE, Lojban, and direct typed IR against the same cases. Evaluate typed logical canonicalization (alpha-renaming, safe conjunction sorting, bound-variable scope) and adversarial mutations before using semantic hashes for executable reuse. Do not claim equivalence from a string hash. Retain exact source and link every normalized requirement to its source span. No vector IR.
+Compare LLM translations of the identical frozen source cases, with blind human/independent-model assessment of additions, omissions, changed scope, and appropriate abstention. Keep ambiguity separate from unsupported constructs and unspecified implementation. Qualify ACE against the frozen cases; Lojban comparison retired by subsequent owner decision. Evaluate typed logical canonicalization (alpha-renaming, safe conjunction sorting, bound-variable scope) and adversarial mutations before using semantic hashes for executable reuse. Do not claim equivalence from a string hash. Retain exact source and link every normalized requirement to its source span. No vector IR.
 
 `servo_probe.py` submits at most one synthetic batch through a configured OpenAI-compatible gateway. It is optional and does not start or reconfigure inference services. No credentials are printed or committed. Environment variables `ROBAUSAM_API_BASE`, `ROBAUSAM_API_KEY`, `ROBAUSAM_MODEL` are supported; the existing local Hermes configuration can also be used. Its eight source prompts are an initial probe and are not all identical to the 24-case parser corpus, so scores must be reported separately. Model output must be manually evaluated, not assumed correct on successful parsing.
 
