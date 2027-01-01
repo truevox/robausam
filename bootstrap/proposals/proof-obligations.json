@@ -1,0 +1,10 @@
+{
+  "schema": "robausam-bootstrap-proposal-v1",
+  "source": "bootstrap/specs/proof-obligations.robau",
+  "source_sha256": "f883fbc68604cb9f082426b388adabdad231a2cb7695cf648ec66e5a86b6a8f1",
+  "proposal": "bootstrap/proposals/proof_obligations.py",
+  "proposal_sha256": "90f329e224322d17a880da9ac1e857dd0fb169ac718493c7cc54f6b588f662b0",
+  "provider": "GPT-6.2 interactive frontier assistant",
+  "target": "python-bootstrap",
+  "approval": "experimental source-bound proposal; independent differential verification required"
+}

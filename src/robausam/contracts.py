@@ -93,6 +93,15 @@ class Solver:
 		return record
 
 
+def obligation_records(i,o,di,do,rp,rq,cp,cq):
+	"""Trusted reference for prepared, typed pure contract obligations."""
+	base=conjunction(di,rp)
+	# Totality: search for an admitted input with no bounded output meeting the candidate postcondition.
+	binders=' '.join(f'({n} {t})' for n,(t,_) in o.items())
+	checks=[('request_nonempty',i,base,'sat','empty request domain'),('precondition_coverage',i,conjunction(base,f'(not {cp})'),'unsat','candidate rejects an allowed input'),('candidate_totality',i,conjunction(base,f'(not (exists ({binders}) {conjunction(do,cq)}))'),'unsat','candidate has no permitted output for some input'),('postcondition_implication',{**i,**o},conjunction(base,cp,do,cq,f'(not {rq})'),'unsat','candidate permits a forbidden output')]
+	return checks
+
+
 def compatibility(request,candidate,solver):
 	"""Candidate accepts every requested input and all its possible results satisfy request.
 	Require nonempty request and total candidate relation on requested domain.
@@ -106,10 +115,12 @@ def compatibility(request,candidate,solver):
 		if candidate.effects or request.effects:return finish('unsupported','state/effect contracts not modeled')
 		i,o,di,do,rp,rq=prepare(request); _,_,_,_,cp,cq=prepare(candidate)
 	except (Unsupported,TypeError,AttributeError) as e:return finish('unsupported',str(e))
-	base=conjunction(di,rp)
-	# Totality: search for an admitted input with no bounded output meeting the candidate postcondition.
-	binders=' '.join(f'({n} {t})' for n,(t,_) in o.items())
-	checks=[('request_nonempty',i,base,'sat','empty request domain'),('precondition_coverage',i,conjunction(base,f'(not {cp})'),'unsat','candidate rejects an allowed input'),('candidate_totality',i,conjunction(base,f'(not (exists ({binders}) {conjunction(do,cq)}))'),'unsat','candidate has no permitted output for some input'),('postcondition_implication',{**i,**o},conjunction(base,cp,do,cq,f'(not {rq})'),'unsat','candidate permits a forbidden output')]
+	checks=obligation_records(i,o,di,do,rp,rq,cp,cq)
+	# Only an explicit, trusted shadow adapter may replace this prepared plan.
+	shadow=getattr(solver,'obligation_shadow',None)
+	if shadow is not None:
+		try:checks,evidence=shadow.check(i,o,di,do,rp,rq,cp,cq,checks);result['obligation_generator']=evidence
+		except (ValueError,OSError,KeyError,TypeError,subprocess.SubprocessError) as e:return finish('unknown','obligation generator rejected: '+str(e))
 	for name,env,formula,expected,reason in checks:
 		r=solver.check(env,formula); r['name']=name;r['expected']=expected;result['obligations'].append(r)
 		if r['result']=='unknown':return finish('unknown','solver could not establish '+name)
