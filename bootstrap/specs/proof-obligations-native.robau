@@ -1,0 +1,8 @@
+# PURPOSE
+Implement the existing proof-obligations.robau contract as a native Rust executable. Preserve the four ordered obligation records exactly, including their environments, formulas, expected results and reasons.
+
+# TRANSPORT
+The trusted host converts prepared JSON requests to length-prefixed UTF-8 frames and reconstructs the same JSON result records. This is a transport adapter, not a change to the mathematical contract. A frame begins with a big-endian unsigned 32-bit count; strings carry a byte count followed by UTF-8. Requests carry ordered input and output environments (each entry has name, sort, variable), then input domain, output domain, request precondition, request postcondition, candidate precondition and candidate postcondition. Results carry four records per request: name, ordered environment, formula, expected result, reason. Bounds: 1024 requests, 1–8 variables per input/output environment, 65536 bytes per input string, 16 MiB batch input/output. Reject malformed or truncated frames and trailing bytes. The trusted typed frontend still owns validation of SMT predicates and types. No user-supplied raw SMT interface.
+
+# VERIFICATION
+Use the existing independent proof-obligations reference and its complete differential corpus. Execute the native artifact in the network-disabled sandbox, compare exact records before Z3, and reject mismatches, bad receipts and changed bytes. Compile twice and require identical artifact bytes. No Python proposal bytecode executes the obligation construction. No solver, filesystem, network or signer authority is granted to the component. The trusted host retains the transport, process and signing boundary.

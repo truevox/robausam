@@ -1,0 +1,11 @@
+{
+  "schema": "robausam-bootstrap-proposal-v1",
+  "source": "bootstrap/specs/proof-obligations-native.robau",
+  "source_sha256": "85de1d35ffe1d60a2d4fa23d74a04d88513df100c9e3060c2c9bf1962fd972da",
+  "parent_source_sha256": "f883fbc68604cb9f082426b388adabdad231a2cb7695cf648ec66e5a86b6a8f1",
+  "proposal": "bootstrap/proposals/proof_obligations.rs",
+  "proposal_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+  "provider": "GPT-6.2 interactive frontier assistant",
+  "target": "rust-native-linux-x86_64",
+  "approval": "Marvin approved Rust as first executable target; proposal remains experimental and independently checked"
+}
