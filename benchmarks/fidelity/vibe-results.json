@@ -1,0 +1,145 @@
+{
+  "mode": "CPU Q4_K_M, same closed-choice prompt, 96 thinking-token budget, 144 total cap",
+  "events": [
+    {
+      "type": "ready",
+      "startup_s": 2.52,
+      "model_sha256": "6b2d4e6983180dd2d02396686fb0bbeaecad2a47193ec78e011254ee6f7207cc",
+      "flags": [
+        "/opt/llama-moe-cache-eval-34224/build/bin/llama-server",
+        "-m",
+        "/opt/robausam-vibethinker-eval/VibeThinker-3B.Q4_K_M.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "15983",
+        "--alias",
+        "vibethinker-eval",
+        "--device",
+        "none",
+        "-ngl",
+        "0",
+        "--no-op-offload",
+        "--fit",
+        "off",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "--no-webui",
+        "--reasoning-format",
+        "deepseek",
+        "--reasoning-budget",
+        "96"
+      ],
+      "llama_version": "version: 1.2.0-dev (build 1, commit b75a848)\nbuilt with GNU 13.3.0 for Linux x86_64"
+    },
+    {
+      "type": "result",
+      "id": "floor",
+      "role": "proposal",
+      "content": null,
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 162,
+        "total_tokens": 306,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 162,
+        "prompt_ms": 2107.876,
+        "prompt_per_token_ms": 13.011580246913582,
+        "prompt_per_second": 76.85461573640953,
+        "predicted_n": 144,
+        "predicted_ms": 10943.143,
+        "predicted_per_token_ms": 76.52547552447552,
+        "predicted_per_second": 13.067543757766849
+      },
+      "elapsed_s": 13.05,
+      "raw_chars": 485
+    },
+    {
+      "type": "result",
+      "id": "owner",
+      "role": "proposal",
+      "content": null,
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 173,
+        "total_tokens": 317,
+        "prompt_tokens_details": {
+          "cached_tokens": 137
+        }
+      },
+      "timings": {
+        "cache_n": 137,
+        "prompt_n": 36,
+        "prompt_ms": 571.82,
+        "prompt_per_token_ms": 15.88388888888889,
+        "prompt_per_second": 62.95687454093945,
+        "predicted_n": 144,
+        "predicted_ms": 14792.354,
+        "predicted_per_token_ms": 103.44303496503495,
+        "predicted_per_second": 9.667156424190496
+      },
+      "elapsed_s": 15.37,
+      "raw_chars": 715
+    },
+    {
+      "type": "result",
+      "id": "reverse",
+      "role": "proposal",
+      "content": null,
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 171,
+        "total_tokens": 315,
+        "prompt_tokens_details": {
+          "cached_tokens": 137
+        }
+      },
+      "timings": {
+        "cache_n": 137,
+        "prompt_n": 34,
+        "prompt_ms": 667.792,
+        "prompt_per_token_ms": 19.64094117647059,
+        "prompt_per_second": 50.914057071663024,
+        "predicted_n": 144,
+        "predicted_ms": 13870.388,
+        "predicted_per_token_ms": 96.99572027972029,
+        "predicted_per_second": 10.30973322447793
+      },
+      "elapsed_s": 14.55,
+      "raw_chars": 623
+    },
+    {
+      "type": "result",
+      "id": "sum",
+      "role": "proposal",
+      "error": "HTTPError",
+      "elapsed_s": 4.84
+    },
+    {
+      "type": "cleanup",
+      "server_stopped": true,
+      "wall_s": 50.74
+    }
+  ],
+  "exit_code": 0
+}
