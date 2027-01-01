@@ -1,0 +1,16 @@
+{
+  "proposal": {
+    "model": "qwen-fast",
+    "elapsed_s": 35.07,
+    "error": "TimeoutError"
+  },
+  "case_ids": [
+    "owner",
+    "reverse",
+    "missing_width",
+    "optional"
+  ],
+  "judge": {
+    "status": "not_run_invalid_proposal"
+  }
+}

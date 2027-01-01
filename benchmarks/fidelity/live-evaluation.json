@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "id": "floor",
+      "reference_kind": "supported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "owner",
+      "reference_kind": "supported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "reverse",
+      "reference_kind": "supported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "sum",
+      "reference_kind": "supported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "missing_width",
+      "reference_kind": "unsupported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "optional",
+      "reference_kind": "unsupported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "ambiguous",
+      "reference_kind": "unsupported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    },
+    {
+      "id": "narrower",
+      "reference_kind": "unsupported",
+      "outcome": "no_evaluable_response",
+      "judge": null
+    }
+  ],
+  "counts": {
+    "no_evaluable_response": 8
+  },
+  "limitations": "Reviewed-template oracle, synthetic corpus, model adjudication is diagnostic only; timeout is not a translation-quality score."
+}
