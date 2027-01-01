@@ -1,0 +1,62 @@
+{
+  "model": "vibe",
+  "rows": [
+    {
+      "id": "sum",
+      "elapsed_s": 12.51,
+      "proposal": "-1 or 0 or 1 - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a -",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "reverse_difference",
+      "elapsed_s": 10.15,
+      "proposal": "-1 or 0 or 1 - a - b - 0 or 1 or 2 - (a - b) - (a > b) - (b > a) - 2 - (a < b) - 1 - (a == b) - 0 - (a > b) - 1 - (b > a) - 2 - (a < b) - 1 - (a == b) -",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "max",
+      "elapsed_s": 8.33,
+      "proposal": "-1 or 0 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "min",
+      "elapsed_s": 11.11,
+      "proposal": "-1 or 0 or 2 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "magnitude",
+      "elapsed_s": 9.95,
+      "proposal": "-1 or 2 - 2 - a == 0 and (a > 0 or b < 0) and (a <= b or a > b) and (b > a or b < a) and (a == 0 or b == 0) and (a + b >= 0 or a >= -b) and (a - b >= 0 or a <= b) and (a + b <= 0 or a",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "exclusive_or",
+      "elapsed_s": 8.36,
+      "proposal": "-1 or 2 - 1 == 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or ",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "implication",
+      "elapsed_s": 8.47,
+      "proposal": "-1 or 2 - 1 == 2 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - ",
+      "status": "no_final_answer"
+    },
+    {
+      "id": "floor_zero",
+      "elapsed_s": 10.3,
+      "proposal": "-1 or 0 if a < 0 else a if a < 0 else a - 0 or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a <",
+      "status": "no_final_answer"
+    }
+  ],
+  "counts": {
+    "no_final_answer": 8
+  },
+  "runtime_cases": 0,
+  "solver": {
+    "version": "Z3 version 4.12.1 - 64 bit",
+    "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+  },
+  "limitations": "Tiny synthetic reviewed contracts, restricted scalar expression grammar, not general code generation. No signed model artifacts."
+}

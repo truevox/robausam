@@ -1,0 +1,14 @@
+# PURPOSE
+Produce a deterministic, declarative build action plan for a finite set of compiler components. The coordinator does not read files, verify signatures, invoke commands, write artifacts, or decide that an artifact is trusted.
+
+# INPUT
+An object with exactly schema="robausam-build-actions-v1" and components, an array of at most 256 records. Each record has exactly: name (lowercase identifier), key (64 lowercase hex), dependencies (unique array of at most 256 component names), status (verified or missing, supplied only by the trusted host after receipt verification), builder (python-bytecode-v1), source_sha256 (64 lowercase hex), artifact (safe basename), tests (coordinator-v1, planner-v1, or proof-v1). Names are unique. All dependencies exist. A verified component may not depend on a missing component. Reject malformed records, unknown dependencies, duplicate dependencies, cycles, unknown builders/tests, invalid hashes and unsafe artifact names; reject "." and ".." as artifact names.
+
+# OUTPUT
+Return schema, deterministic dependency-first order, and ordered actions. Roots are considered in sorted name order; each component's dependency order is preserved. For verified nodes emit exactly reuse-verified with component, key, artifact. For missing nodes emit exactly compile-python-bytecode, test-component, publish-successor, in that order, with the exact fields and input values. No extra actions or fields. Shared dependencies appear once.
+
+# EFFECTS AND AUTHORITY
+Pure planning only. No arbitrary paths, shell fragments, executable names, URLs, network, environment variables, clocks, randomness, filesystem or process effects. The trusted host adapter owns signature verification and determines verified/missing. It executes only the fixed python-bytecode-v1 builder and fixed named test suites, using source paths and command arguments from its own compiled allowlist, never from this plan. Recheck source hash and output hash. Publish only after tests. A generated plan cannot authorize arbitrary code execution, a new builder, or trust in an artifact.
+
+# VERIFICATION
+Compare exact output to the independent recursive reference on fixed and seeded DAGs, cache states, shared dependencies, malformed records, invalid hashes, path attacks, unknown builders/tests and cycles. Verify stable ordering and fail-closed behavior. Execute a self-successor build where the generated coordinator plans its own compilation and tests; stage-0 host executes only the allowlisted action. This demonstrates self-directed build orchestration, not yet a compiler that generates its own implementation or a proof of source fidelity.

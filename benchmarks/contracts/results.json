@@ -1,0 +1,2455 @@
+{
+  "solver": {
+    "version": "Z3 version 4.12.1 - 64 bit",
+    "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+  },
+  "cases": [
+    {
+      "id": "stronger_output",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          ">=",
+          "y0",
+          7
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "ite",
+            [
+              "<",
+              "x0",
+              10
+            ],
+            10,
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+            "sha256": "6305b6f04034f62437c4a358db0bfcbb1e65a0522695f9c8de29ff8d4bdd3404",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (>= y0 7))))\n(check-sat)\n",
+            "sha256": "90d43d22582e8443d870de57034d0ebc04fe5f464c12d3349bd68b4738333c03",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "insufficient_output",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          ">=",
+          "y0",
+          7
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "ite",
+            [
+              "<",
+              "x0",
+              5
+            ],
+            5,
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate permits a forbidden output",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+            "sha256": "b457e105c8702d85ca6a99d86ddc9a7734972325a14e4ab5466a25bb6aa35daa",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (>= y0 7))))\n(check-sat)\n",
+            "sha256": "dc86d14c1f2074a6ce2b1dc00ba43a1bf27a12b26583c01d7ce8305085ba85b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808))\n (y0 5))",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "different_floor",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "ite",
+            [
+              "<",
+              "x0",
+              0
+            ],
+            0,
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "ite",
+            [
+              "<",
+              "x0",
+              5
+            ],
+            5,
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate permits a forbidden output",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+            "sha256": "b457e105c8702d85ca6a99d86ddc9a7734972325a14e4ab5466a25bb6aa35daa",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (= y0 (ite (< x0 0) 0 x0)))))\n(check-sat)\n",
+            "sha256": "3399381bf195aaffd5f46d7333d7b60bed38497ef5feb7f886995f1cfc254fbc",
+            "result": "sat",
+            "witness": "((x0 4)\n (y0 5))",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "restricted_equivalence",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": [
+          ">=",
+          "x0",
+          10
+        ],
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "ite",
+            [
+              "<",
+              "x0",
+              10
+            ],
+            10,
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)))\n(check-sat)\n",
+            "sha256": "f05dc35af2c5453f278af822729877e462c977a198ecd23971ad336c0017899a",
+            "result": "sat",
+            "witness": "((x0 10))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not true)))\n(check-sat)\n",
+            "sha256": "c5e15014d571d2e214a5733c2a70cfbc64b5e79577485afcd0df348f7bab2739",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+            "sha256": "8d82ff775ad4b303504944ac7f2ad6814c0f54d41a07cd541b7c17077c7d667c",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (= y0 x0))))\n(check-sat)\n",
+            "sha256": "ab22abc4411f76c798097bc9e391efdd1daec7699156c3fe24cca95845ff7367",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "stronger_precondition",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": [
+          ">=",
+          "x0",
+          0
+        ],
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate rejects an allowed input",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (>= x0 0))))\n(check-sat)\n",
+            "sha256": "64137c018cdf9778c13eabe9b0c1814a7018cc95e44fc0682f4c6cf02553f765",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "weaker_precondition",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": [
+          ">=",
+          "x0",
+          0
+        ],
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 0)))\n(check-sat)\n",
+            "sha256": "6b378661265c00072e8640017ee3f098fcb7fe764f8b76b5202ec8cc401ca5ff",
+            "result": "sat",
+            "witness": "((x0 0))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 0)) (not true)))\n(check-sat)\n",
+            "sha256": "e930b934c6e9b0857b72859fcbfc64eca2c797b79db3fcb99decd6fe6800039a",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 0)) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 x0))))))\n(check-sat)\n",
+            "sha256": "5c9ef94a2ff25e0dd5f1b81e17c92a46217f6ecbe2037d959e33cd91222d125d",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 0)) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 x0) (not (= y0 x0))))\n(check-sat)\n",
+            "sha256": "6eb94195f1036e59e69060a974fd0956b9da2c4ac1bcb18b63f07129200beaa5",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "contradictory_post",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": false,
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate has no permitted output for some input",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) false)))))\n(check-sat)\n",
+            "sha256": "33e23f236b27aa0d88e9c3fc77f9715ec7a508032766a3c9f7a6924a7dbded1e",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "empty_request",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": false,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "empty request domain",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) false))\n(check-sat)\n",
+            "sha256": "b33754170fb34c05b13fb0cacff1bb9d0dec5138f64f051c47bade732b9f9948",
+            "result": "unsat",
+            "name": "request_nonempty",
+            "expected": "sat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "partial_relation",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": true,
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "and",
+          [
+            ">=",
+            "x0",
+            0
+          ],
+          [
+            "=",
+            "y0",
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate has no permitted output for some input",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (>= x0 0) (= y0 x0)))))))\n(check-sat)\n",
+            "sha256": "1530aa2127c987ee9e2c4e27c0cd24dbd126b3f1b7488bf93f203db7087bbe3d",
+            "result": "sat",
+            "witness": "((x0 (- 1)))",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "out_of_range",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": true,
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "+",
+            "x0",
+            1
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate has no permitted output for some input",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (+ x0 1)))))))\n(check-sat)\n",
+            "sha256": "e4619ac314049dd316b23773fa7feff91daf5eb559c8db1dc2ac6f48a84b21b0",
+            "result": "sat",
+            "witness": "((x0 9223372036854775807))",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "bounded_increment",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": [
+          "<",
+          "x0",
+          9223372036854775807
+        ],
+        "post": [
+          "=",
+          "y0",
+          [
+            "+",
+            "x0",
+            1
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "ite",
+            [
+              "=",
+              "x0",
+              9223372036854775807
+            ],
+            9223372036854775807,
+            [
+              "+",
+              "x0",
+              1
+            ]
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (< x0 9223372036854775807)))\n(check-sat)\n",
+            "sha256": "5855f1fc723bac4a9f13cb208e40bc8f387752960f7ede812782cd081b790e1e",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (< x0 9223372036854775807)) (not true)))\n(check-sat)\n",
+            "sha256": "98eab029c75cb31ca82b1f73aaadf6298d1bb6fc45feea0201279797d12bd2db",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (< x0 9223372036854775807)) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (= x0 9223372036854775807) 9223372036854775807 (+ x0 1))))))))\n(check-sat)\n",
+            "sha256": "f57bb5b28f0738d35607862e7e26b638fa3350478929f1f976f3eab14b34c65b",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (< x0 9223372036854775807)) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (= x0 9223372036854775807) 9223372036854775807 (+ x0 1))) (not (= y0 (+ x0 1)))))\n(check-sat)\n",
+            "sha256": "10ccccaf8c6af09324a78883f76931643f7e274a0b5620196bb21a8269ba825a",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "nondeterminism_allowed",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          ">=",
+          "y0",
+          0
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "or",
+          [
+            "=",
+            "y0",
+            0
+          ],
+          [
+            "=",
+            "y0",
+            1
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (or (= y0 0) (= y0 1)))))))\n(check-sat)\n",
+            "sha256": "58053e7268fed44d75eb28be0e06ed918adbb705c220f895f3632fe4e078892b",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (or (= y0 0) (= y0 1)) (not (>= y0 0))))\n(check-sat)\n",
+            "sha256": "eb831598417b2204c4a28acc5440c18a76e337d4bcf8a000f1ecba76cf1dacd3",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "nondeterminism_forbidden",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          0
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "or",
+          [
+            "=",
+            "y0",
+            0
+          ],
+          [
+            "=",
+            "y0",
+            1
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate permits a forbidden output",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (or (= y0 0) (= y0 1)))))))\n(check-sat)\n",
+            "sha256": "58053e7268fed44d75eb28be0e06ed918adbb705c220f895f3632fe4e078892b",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (or (= y0 0) (= y0 1)) (not (= y0 0))))\n(check-sat)\n",
+            "sha256": "e9607cefcc2a87d547915c8a08f715b32b986c0435f2e70b61ac2cf6ba67e17e",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808))\n (y0 1))",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "owner_only",
+      "request": {
+        "inputs": [
+          "bool",
+          "bool"
+        ],
+        "outputs": [
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "bool",
+          "bool"
+        ],
+        "outputs": [
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "or",
+            "x0",
+            "x1"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "candidate permits a forbidden output",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true true))\n(check-sat)\n",
+            "sha256": "b0ff798ae0dde4b20a84c98ca6474e2af55fb493efa705f78c43c004a31fc16a",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 false))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not true)))\n(check-sat)\n",
+            "sha256": "a6ede1204dd37b055a94d8ec0ec9ef9ae4e0d178776d033bd7ac705e53d18b7f",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not (exists ((y0 Bool)) (and true (= y0 (or x0 x1)))))))\n(check-sat)\n",
+            "sha256": "61e486bc493f2d69eae758b9a87b2a49e6a217bc0e10d128e0a1d426770cc6a8",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true true) true true (= y0 (or x0 x1)) (not (= y0 x0))))\n(check-sat)\n",
+            "sha256": "c9bd32758d0b86e65dde8b2d693c4fac94e33a4d0312c92776b9334b7ebb6032",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 true)\n (y0 true))",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "owner_only_exact",
+      "request": {
+        "inputs": [
+          "bool",
+          "bool"
+        ],
+        "outputs": [
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "bool",
+          "bool"
+        ],
+        "outputs": [
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true true))\n(check-sat)\n",
+            "sha256": "b0ff798ae0dde4b20a84c98ca6474e2af55fb493efa705f78c43c004a31fc16a",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 false))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not true)))\n(check-sat)\n",
+            "sha256": "a6ede1204dd37b055a94d8ec0ec9ef9ae4e0d178776d033bd7ac705e53d18b7f",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not (exists ((y0 Bool)) (and true (= y0 x0))))))\n(check-sat)\n",
+            "sha256": "f5b6c23d49790aa8a438243dd0302c4f06b9e17f0828121eda108c312805f59a",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true true) true true (= y0 x0) (not (= y0 x0))))\n(check-sat)\n",
+            "sha256": "c71e701494238a087be1b315bcd281b68814fd851dbc0f811f833437398d2681",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "boolean_restricted",
+      "request": {
+        "inputs": [
+          "bool",
+          "bool"
+        ],
+        "outputs": [
+          "bool"
+        ],
+        "pre": [
+          "not",
+          "x1"
+        ],
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "bool",
+          "bool"
+        ],
+        "outputs": [
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "or",
+            "x0",
+            "x1"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true (not x1)))\n(check-sat)\n",
+            "sha256": "ba970f06efa30ce974c47cccc7cc47f692f31d81dbd4c6cd11e7cd7d3a11d715",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 false))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true (not x1)) (not true)))\n(check-sat)\n",
+            "sha256": "ce5df6e4a54a31f4055821c097707ccf1b69ad3c35878e7b46639aa38e4304b0",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true (not x1)) (not (exists ((y0 Bool)) (and true (= y0 (or x0 x1)))))))\n(check-sat)\n",
+            "sha256": "3fb6eb8858fce1dedd56cc628bebd78518074eaeb3de4e376c2d63aa4f7e98bf",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true (not x1)) true true (= y0 (or x0 x1)) (not (= y0 x0))))\n(check-sat)\n",
+            "sha256": "76ad57d11aa8666e1ff7b693bcc5f494ab6ae24864de41a8cf5ca6d9c5627540",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "two_inputs",
+      "request": {
+        "inputs": [
+          "i32",
+          "i32"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "+",
+            "x0",
+            "x1"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i32",
+          "i32"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "+",
+            "x1",
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+            "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+            "result": "sat",
+            "witness": "((x0 0)\n (x1 0))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+            "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (+ x1 x0)))))))\n(check-sat)\n",
+            "sha256": "18d3654387b89ff55ad2bbcb7fd2ac32d170e8d18f00819faba9ee3341939e5d",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (+ x1 x0)) (not (= y0 (+ x0 x1)))))\n(check-sat)\n",
+            "sha256": "283fc12cc508790c3997e0bd5a719544b6aee60e7323a24a186ea8bfa6946ffe",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "two_outputs",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64",
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "and",
+          [
+            "=",
+            "y0",
+            "x0"
+          ],
+          [
+            "=",
+            "y1",
+            [
+              ">=",
+              "x0",
+              0
+            ]
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64",
+          "bool"
+        ],
+        "pre": true,
+        "post": [
+          "and",
+          [
+            "=",
+            "y0",
+            "x0"
+          ],
+          [
+            "=",
+            "y1",
+            [
+              "not",
+              [
+                "<",
+                "x0",
+                0
+              ]
+            ]
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "compatible",
+      "proof": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int) (y1 Bool)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (= y0 x0) (= y1 (not (< x0 0)))))))))\n(check-sat)\n",
+            "sha256": "1477e26629437e370b300f1e5e33db1456f4f442196169be590a3c927d4a0410",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(declare-const y1 Bool)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (= y0 x0) (= y1 (not (< x0 0)))) (not (and (= y0 x0) (= y1 (>= x0 0))))))\n(check-sat)\n",
+            "sha256": "2a43e7b2970f117762e047c9d7ef471dc76b7d7c22d97864186ebfc8aaf582c8",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "platform_mismatch",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "wasm32",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "signature/platform/ABI mismatch",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "forbidden_effect",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [
+          "network"
+        ],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "incompatible",
+      "proof": {
+        "status": "incompatible",
+        "reason": "effects exceed permission",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "state_not_modeled",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": true,
+        "effects": [
+          "network"
+        ],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": true,
+        "effects": [
+          "network"
+        ],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "unsupported",
+      "proof": {
+        "status": "unsupported",
+        "reason": "state/effect contracts not modeled",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "unknown_operator",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "divide",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "unsupported",
+      "proof": {
+        "status": "unsupported",
+        "reason": "unsupported operation: divide",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "nonlinear",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          [
+            "*",
+            "x0",
+            "x0"
+          ]
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "unsupported",
+      "proof": {
+        "status": "unsupported",
+        "reason": "nonlinear multiplication",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "pre_references_output",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": [
+          "=",
+          "y0",
+          0
+        ],
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "unsupported",
+      "proof": {
+        "status": "unsupported",
+        "reason": "unknown variable: y0",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "type_confusion",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          true
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "unsupported",
+      "proof": {
+        "status": "unsupported",
+        "reason": "wrong arity or operand type: =",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "injection",
+      "request": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "candidate": {
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "pre": true,
+        "post": [
+          "=",
+          "y0",
+          "x0) (check-sat)"
+        ],
+        "effects": [],
+        "platform": "linux-x86_64",
+        "abi": "C"
+      },
+      "expected": "unsupported",
+      "proof": {
+        "status": "unsupported",
+        "reason": "unknown variable: x0) (check-sat)",
+        "obligations": [],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    }
+  ],
+  "registry": [
+    {
+      "id": "minimum7",
+      "expected": [
+        10
+      ],
+      "matches": [
+        {
+          "threshold": 10,
+          "artifact_sha256": "d1fa067bd52f2d3fbfc04b86d2b335b359924b5e6ed1182522c08d563b73dab5",
+          "proof": {
+            "status": "compatible",
+            "reason": "contract implication established; implementation evidence required separately",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+                "sha256": "6305b6f04034f62437c4a358db0bfcbb1e65a0522695f9c8de29ff8d4bdd3404",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (>= y0 7))))\n(check-sat)\n",
+                "sha256": "90d43d22582e8443d870de57034d0ebc04fe5f464c12d3349bd68b4738333c03",
+                "result": "unsat",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "1ad3d08fe3aaa0060192fa39c40627f087716cfafa94e8366324ffb6be04bd8b",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+                "sha256": "b457e105c8702d85ca6a99d86ddc9a7734972325a14e4ab5466a25bb6aa35daa",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (>= y0 7))))\n(check-sat)\n",
+                "sha256": "dc86d14c1f2074a6ce2b1dc00ba43a1bf27a12b26583c01d7ce8305085ba85b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808))\n (y0 5))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        },
+        {
+          "id": "7f444161a4fe012c608ee4436bed8d5e0a2eb9ee2b8e3bce038dd7870092108c",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)))))))\n(check-sat)\n",
+                "sha256": "db96afeeddcb11a27c74f0e6aba545085c55147bf4556bf5af5ac510b2811d37",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)) (not (>= y0 7))))\n(check-sat)\n",
+                "sha256": "9046ffcd297a37e39d94a0bbb5294effcb8d021f1df535ad158bb26cf2f72bcf",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808))\n (y0 0))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact5",
+      "expected": [
+        5
+      ],
+      "matches": [
+        {
+          "threshold": 5,
+          "artifact_sha256": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+          "proof": {
+            "status": "compatible",
+            "reason": "contract implication established; implementation evidence required separately",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+                "sha256": "b457e105c8702d85ca6a99d86ddc9a7734972325a14e4ab5466a25bb6aa35daa",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (= y0 (ite (< x0 5) 5 x0)))))\n(check-sat)\n",
+                "sha256": "1fc832e4f78db03155060199fc43aa572e844052bd0f63c8dc5552c7ba77f83f",
+                "result": "unsat",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "7c04c3e6c58836ec509f292dbca04315cd9984ec818d36a204ebb24e2798aed5",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+                "sha256": "6305b6f04034f62437c4a358db0bfcbb1e65a0522695f9c8de29ff8d4bdd3404",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (= y0 (ite (< x0 5) 5 x0)))))\n(check-sat)\n",
+                "sha256": "db3c3c4f55fd21a954ef3acbcbd2f3c66823a422b18bd157f4788b1b9de4616e",
+                "result": "sat",
+                "witness": "((x0 9)\n (y0 10))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        },
+        {
+          "id": "7f444161a4fe012c608ee4436bed8d5e0a2eb9ee2b8e3bce038dd7870092108c",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)))))))\n(check-sat)\n",
+                "sha256": "db96afeeddcb11a27c74f0e6aba545085c55147bf4556bf5af5ac510b2811d37",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)) (not (= y0 (ite (< x0 5) 5 x0)))))\n(check-sat)\n",
+                "sha256": "40d4949bfcc533380187494a3de371574ade4969d838ca896e37a525e23018b7",
+                "result": "sat",
+                "witness": "((x0 4)\n (y0 4))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "restricted_identity",
+      "expected": [
+        0,
+        5,
+        10
+      ],
+      "matches": [
+        {
+          "threshold": 5,
+          "artifact_sha256": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+          "proof": {
+            "status": "compatible",
+            "reason": "contract implication established; implementation evidence required separately",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)))\n(check-sat)\n",
+                "sha256": "f05dc35af2c5453f278af822729877e462c977a198ecd23971ad336c0017899a",
+                "result": "sat",
+                "witness": "((x0 10))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not true)))\n(check-sat)\n",
+                "sha256": "c5e15014d571d2e214a5733c2a70cfbc64b5e79577485afcd0df348f7bab2739",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+                "sha256": "64942c88d7023d5859e2cbc238c739f9bceb971b1f8d8f63422735c4576fb87d",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (= y0 x0))))\n(check-sat)\n",
+                "sha256": "f4516792e08893fac599641582e592605ad48044b3daaa2ec4d1380c10bea3b1",
+                "result": "unsat",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        },
+        {
+          "threshold": 10,
+          "artifact_sha256": "d1fa067bd52f2d3fbfc04b86d2b335b359924b5e6ed1182522c08d563b73dab5",
+          "proof": {
+            "status": "compatible",
+            "reason": "contract implication established; implementation evidence required separately",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)))\n(check-sat)\n",
+                "sha256": "f05dc35af2c5453f278af822729877e462c977a198ecd23971ad336c0017899a",
+                "result": "sat",
+                "witness": "((x0 10))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not true)))\n(check-sat)\n",
+                "sha256": "c5e15014d571d2e214a5733c2a70cfbc64b5e79577485afcd0df348f7bab2739",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+                "sha256": "8d82ff775ad4b303504944ac7f2ad6814c0f54d41a07cd541b7c17077c7d667c",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (= y0 x0))))\n(check-sat)\n",
+                "sha256": "ab22abc4411f76c798097bc9e391efdd1daec7699156c3fe24cca95845ff7367",
+                "result": "unsat",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        },
+        {
+          "threshold": 0,
+          "artifact_sha256": "8c556ce03f3bb9ee9e0aac8fab24da6125613d2084a5646908aa10e7cafe9c00",
+          "proof": {
+            "status": "compatible",
+            "reason": "contract implication established; implementation evidence required separately",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)))\n(check-sat)\n",
+                "sha256": "f05dc35af2c5453f278af822729877e462c977a198ecd23971ad336c0017899a",
+                "result": "sat",
+                "witness": "((x0 10))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not true)))\n(check-sat)\n",
+                "sha256": "c5e15014d571d2e214a5733c2a70cfbc64b5e79577485afcd0df348f7bab2739",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)))))))\n(check-sat)\n",
+                "sha256": "c6ea1cae6898e8e0f0bbbe97e4f834b83a5fcf494da37efec27840427aec34d5",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) (>= x0 10)) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)) (not (= y0 x0))))\n(check-sat)\n",
+                "sha256": "e600f26ab55c8c2fca4cf39e57fc171755feb79442fef2c754c71a9b88cd5ddc",
+                "result": "unsat",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        }
+      ],
+      "rejected": []
+    },
+    {
+      "id": "minimum11",
+      "expected": [],
+      "matches": [],
+      "rejected": [
+        {
+          "id": "1ad3d08fe3aaa0060192fa39c40627f087716cfafa94e8366324ffb6be04bd8b",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+                "sha256": "b457e105c8702d85ca6a99d86ddc9a7734972325a14e4ab5466a25bb6aa35daa",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (>= y0 11))))\n(check-sat)\n",
+                "sha256": "db4f6ce613cce0c550de41e86769a4904e4d32875234bc17dabd8a7632964fde",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808))\n (y0 5))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        },
+        {
+          "id": "7c04c3e6c58836ec509f292dbca04315cd9984ec818d36a204ebb24e2798aed5",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+                "sha256": "6305b6f04034f62437c4a358db0bfcbb1e65a0522695f9c8de29ff8d4bdd3404",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (>= y0 11))))\n(check-sat)\n",
+                "sha256": "b646e5ae17947f515462cb0aed31d202cfb05167a5c92553f8d89702e7b66cd6",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808))\n (y0 10))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        },
+        {
+          "id": "7f444161a4fe012c608ee4436bed8d5e0a2eb9ee2b8e3bce038dd7870092108c",
+          "compatibility": {
+            "status": "incompatible",
+            "reason": "candidate permits a forbidden output",
+            "obligations": [
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+                "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808)))",
+                "name": "request_nonempty",
+                "expected": "sat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+                "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+                "result": "unsat",
+                "name": "precondition_coverage",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)))))))\n(check-sat)\n",
+                "sha256": "db96afeeddcb11a27c74f0e6aba545085c55147bf4556bf5af5ac510b2811d37",
+                "result": "unsat",
+                "name": "candidate_totality",
+                "expected": "unsat"
+              },
+              {
+                "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)) (not (>= y0 11))))\n(check-sat)\n",
+                "sha256": "9b95dcff85a1d5698d057b9b4d3b8cd22b8cb4c49e8d9e16b46dcacd74ce78e9",
+                "result": "sat",
+                "witness": "((x0 (- 9223372036854775808))\n (y0 0))",
+                "name": "postcondition_implication",
+                "expected": "unsat"
+              }
+            ],
+            "solver": {
+              "version": "Z3 version 4.12.1 - 64 bit",
+              "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "consumer": {
+    "inputs": [
+      -7,
+      0,
+      7,
+      10,
+      11,
+      42
+    ],
+    "outputs": [
+      10,
+      10,
+      10,
+      10,
+      11,
+      42
+    ],
+    "artifact_sha256": "d1fa067bd52f2d3fbfc04b86d2b335b359924b5e6ed1182522c08d563b73dab5",
+    "compile_calls": 0,
+    "llm_calls": 0
+  },
+  "elapsed_ms": 6590.93
+}

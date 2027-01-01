@@ -1,0 +1,18 @@
+# PURPOSE
+Construct the four ordered counterexample queries used by Robausam's pure typed contract compatibility checker. Do not decide satisfiability or certify an implementation.
+
+# INPUT
+Validated prepared request and candidate predicates in SMT-LIB, input and output environments (ordered names and sorts), and input and output domain predicates. The trusted typed front end owns all parsing, variable scoping, signature/effect validation, and sort checking. Do not accept raw user SMT as a new interface.
+
+# BLOCK obligations
+Let base be the conjunction of input domain and request precondition. Return the following ordered records, each with name, environment, formula, expected solver result, and failure reason. Use exactly the v1 SMT-LIB encoding and ordering; output binders follow the declared output order.
+1. request_nonempty: input environment; base; sat; empty request domain.
+2. precondition_coverage: input environment; conjunction of base and negation of candidate precondition; unsat; candidate rejects an allowed input.
+3. candidate_totality: input environment; conjunction of base and negation of existentially quantified output variables satisfying output domain and candidate postcondition; unsat; candidate has no permitted output for some input.
+4. postcondition_implication: combined input and output environment; conjunction of base, candidate precondition, output domain, candidate postcondition, and negation of request postcondition; unsat; candidate permits a forbidden output.
+
+# EFFECTS
+Pure function. JSON batch stdin/stdout transport only. No solver, file access, network, randomness, model call, or authority to accept a contract. The trusted caller checks exact equality against the independent reference before sending queries to Z3. A disagreement or invalid receipt must fail closed; never fall back silently. Solver unknown remains unknown.
+
+# VERIFICATION
+Differentially compare ordered records including environments, text, expected result, and failure reasons with the original generator; test single and multiple inputs/outputs, Boolean and bounded integer domains, preconditions, nondeterminism, empty and contradictory relations. Retain the existing typed front end and independent solver; separately check real solver decisions on reviewed cases. This is a bootstrap differential test, not a proof of arbitrary English or a proof of the solver.

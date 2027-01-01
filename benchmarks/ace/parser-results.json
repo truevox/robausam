@@ -1,0 +1,808 @@
+{
+  "corpus_sha256": "d07b901c755df6521225b29b2c166ee386ee1fd8f77011c706da62328b6269f5",
+  "lexicon_sha256": "a0a42b86542d086d72abf02e57f48b7a3dbdcb84e95e9d908a3157220dce2c93",
+  "rows": [
+    {
+      "id": "scope",
+      "kind": "candidate",
+      "input": "Every user owns an account.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/2]),drs([B,C],[object(B,account,countable,na,eq,1)-1/5,predicate(C,own,A,B)-1/3]))])",
+        "paraphrase": "Every user owns an account.",
+        "fol": "forall(A,=>(object(B,A,user,countable,na,eq,1)-1/2,exists(C,exists(D,&(object(B,C,account,countable,na,eq,1)-1/5,predicate(B,D,own,A,C)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 101.47
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/2]),drs([B,C],[object(B,account,countable,na,eq,1)-1/5,predicate(C,own,A,B)-1/3]))])",
+        "paraphrase": "Every user owns an account.",
+        "fol": "forall(A,=>(object(B,A,user,countable,na,eq,1)-1/2,exists(C,exists(D,&(object(B,C,account,countable,na,eq,1)-1/5,predicate(B,D,own,A,C)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 50.77
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,object(B,account,countable,na,eq,1)-1/5,predicate(C,own,A,B)-1/3])",
+        "paraphrase": "There is a user X1.\nThe user X1 owns an account.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,user,countable,na,eq,1)-1/2,&(object(D,B,account,countable,na,eq,1)-1/5,predicate(D,C,own,A,B)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 48.51
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "negation",
+      "kind": "candidate",
+      "input": "No guest deletes a file.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A],[object(A,guest,countable,na,eq,1)-1/2]),drs([],[-(drs([B,C],[object(B,file,countable,na,eq,1)-1/5,predicate(C,delete,A,B)-1/3]))]))])",
+        "paraphrase": "No guest deletes a file.",
+        "fol": "forall(A,=>(object(B,A,guest,countable,na,eq,1)-1/2,-(exists(C,exists(D,&(object(B,C,file,countable,na,eq,1)-1/5,predicate(B,D,delete,A,C)-1/3))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 55.13
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A],[object(A,guest,countable,na,eq,1)-1/2]),drs([],[-(drs([B,C],[object(B,file,countable,na,eq,1)-1/5,predicate(C,delete,A,B)-1/3]))]))])",
+        "paraphrase": "No guest deletes a file.",
+        "fol": "forall(A,=>(object(B,A,guest,countable,na,eq,1)-1/2,-(exists(C,exists(D,&(object(B,C,file,countable,na,eq,1)-1/5,predicate(B,D,delete,A,C)-1/3))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 49.6
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C],[object(A,guest,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,delete,A,B)-1/3])",
+        "paraphrase": "There is a guest X1.\nThe guest X1 deletes a file.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,guest,countable,na,eq,1)-1/2,&(object(D,B,file,countable,na,eq,1)-1/5,predicate(D,C,delete,A,B)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 44.31
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "conditional",
+      "kind": "candidate",
+      "input": "If a file is empty then a program skips the file.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,file,countable,na,eq,1)-1/3,property(B,empty,pos)-1/5,predicate(C,be,A,B)-1/4]),drs([D,E],[object(D,program,countable,na,eq,1)-1/8,predicate(E,skip,D,A)-1/9]))])",
+        "paraphrase": "If a file X1 is empty then a program skips the file X1.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,file,countable,na,eq,1)-1/3,&(property(D,B,empty,pos)-1/5,predicate(D,C,be,A,B)-1/4)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/8,predicate(D,F,skip,E,A)-1/9)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 42.32
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,file,countable,na,eq,1)-1/3,property(B,empty,pos)-1/6,predicate(C,be,A,B)-1/5]),drs([D,E],[object(D,program,countable,na,eq,1)-1/9,predicate(E,skip,D,A)-1/10]))])",
+        "paraphrase": "If a file X1 is empty then a program skips the file X1.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,file,countable,na,eq,1)-1/3,&(property(D,B,empty,pos)-1/6,predicate(D,C,be,A,B)-1/5)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/9,predicate(D,F,skip,E,A)-1/10)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 40.71
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,file,countable,na,eq,1)-1/3,property(B,empty,pos)-1/5,predicate(C,be,A,B)-1/4]),drs([D,E],[object(D,program,countable,na,eq,1)-1/8,predicate(E,delete,D,A)-1/9]))])",
+        "paraphrase": "If a file X1 is empty then a program deletes the file X1.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,file,countable,na,eq,1)-1/3,&(property(D,B,empty,pos)-1/5,predicate(D,C,be,A,B)-1/4)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/8,predicate(D,F,delete,E,A)-1/9)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 61.47
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "optional",
+      "kind": "candidate",
+      "input": "A program can cache a result.",
+      "parse": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/2,can(drs([B,C],[object(B,result,countable,na,eq,1)-1/6,predicate(C,cache,A,B)-1/4]))])",
+        "paraphrase": "There is a program X1.\nIt is possible that the program X1 caches a result.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/2,exists(C,&(accessibility_relation(B,C)-accessibility_relation/0,exists(D,exists(E,&(object(C,D,result,countable,na,eq,1)-1/6,predicate(C,E,cache,A,D)-1/4)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 54.44
+      },
+      "roundtrip": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/4,can(drs([B,C],[object(B,result,countable,na,eq,1)-2/10,predicate(C,cache,A,B)-2/8]))])",
+        "paraphrase": "There is a program X1.\nIt is possible that the program X1 caches a result.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/4,exists(C,&(accessibility_relation(B,C)-accessibility_relation/0,exists(D,exists(E,&(object(C,D,result,countable,na,eq,1)-2/10,predicate(C,E,cache,A,D)-2/8)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 58.98
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C],[object(A,program,countable,na,eq,1)-1/2,object(B,result,countable,na,eq,1)-1/5,predicate(C,cache,A,B)-1/3])",
+        "paraphrase": "There is a program X1.\nThe program X1 caches a result.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,program,countable,na,eq,1)-1/2,&(object(D,B,result,countable,na,eq,1)-1/5,predicate(D,C,cache,A,B)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 57.01
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "sort",
+      "kind": "candidate",
+      "input": "A program sorts a list.",
+      "parse": {
+        "drs": "drs([A,B,C],[object(A,program,countable,na,eq,1)-1/2,object(B,list,countable,na,eq,1)-1/5,predicate(C,sort,A,B)-1/3])",
+        "paraphrase": "There is a program X1.\nThe program X1 sorts a list.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,program,countable,na,eq,1)-1/2,&(object(D,B,list,countable,na,eq,1)-1/5,predicate(D,C,sort,A,B)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 47.16
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C],[object(A,program,countable,na,eq,1)-1/4,object(B,list,countable,na,eq,1)-2/6,predicate(C,sort,A,B)-2/4])",
+        "paraphrase": "There is a program X1.\nThe program X1 sorts a list.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,program,countable,na,eq,1)-1/4,&(object(D,B,list,countable,na,eq,1)-2/6,predicate(D,C,sort,A,B)-2/4)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 49.51
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/2,=>(drs([B],[object(B,list,countable,na,eq,1)-1/5]),drs([C],[predicate(C,sort,A,B)-1/3]))])",
+        "paraphrase": "There is a program X1.\nEvery list is v:sort by the program X1.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/2,forall(C,=>(object(B,C,list,countable,na,eq,1)-1/5,exists(D,predicate(B,D,sort,A,C)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 46.2
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "two_rules",
+      "kind": "candidate",
+      "input": "A program rejects every invalid row. The program skips every empty row.",
+      "parse": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/2,=>(drs([B],[object(B,row,countable,na,eq,1)-1/6,property(B,invalid,pos)-1/5]),drs([C],[predicate(C,reject,A,B)-1/3])),=>(drs([D],[object(D,row,countable,na,eq,1)-2/6,property(D,empty,pos)-2/5]),drs([E],[predicate(E,skip,A,D)-2/3]))])",
+        "paraphrase": "There is a program X1.\nIf there is an invalid row X2 then the program X1 rejects the invalid row X2.\nIf there is an empty row X3 then the program X1 skips the empty row X3.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/2,&(forall(C,=>(&(object(B,C,row,countable,na,eq,1)-1/6,property(B,C,invalid,pos)-1/5),exists(D,predicate(B,D,reject,A,C)-1/3))),forall(E,=>(&(object(B,E,row,countable,na,eq,1)-2/6,property(B,E,empty,pos)-2/5),exists(F,predicate(B,F,skip,A,E)-2/3))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 49.21
+      },
+      "roundtrip": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/4,=>(drs([B],[object(B,row,countable,na,eq,1)-2/6,property(B,invalid,pos)-2/5]),drs([C],[predicate(C,reject,A,B)-2/12])),=>(drs([D],[object(D,row,countable,na,eq,1)-3/6,property(D,empty,pos)-3/5]),drs([E],[predicate(E,skip,A,D)-3/12]))])",
+        "paraphrase": "There is a program X1.\nIf there is an invalid row X2 then the program X1 rejects the invalid row X2.\nIf there is an empty row X3 then the program X1 skips the empty row X3.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/4,&(forall(C,=>(&(object(B,C,row,countable,na,eq,1)-2/6,property(B,C,invalid,pos)-2/5),exists(D,predicate(B,D,reject,A,C)-2/12))),forall(E,=>(&(object(B,E,row,countable,na,eq,1)-3/6,property(B,E,empty,pos)-3/5),exists(F,predicate(B,F,skip,A,E)-3/12))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 68.5
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/2,=>(drs([B],[object(B,row,countable,na,eq,1)-1/6,property(B,invalid,pos)-1/5]),drs([C],[predicate(C,reject,A,B)-1/3])),=>(drs([D],[object(D,row,countable,na,eq,1)-2/6,property(D,empty,pos)-2/5]),drs([E],[predicate(E,delete,A,D)-2/3]))])",
+        "paraphrase": "There is a program X1.\nIf there is an invalid row X2 then the program X1 rejects the invalid row X2.\nIf there is an empty row X3 then the program X1 deletes the empty row X3.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/2,&(forall(C,=>(&(object(B,C,row,countable,na,eq,1)-1/6,property(B,C,invalid,pos)-1/5),exists(D,predicate(B,D,reject,A,C)-1/3))),forall(E,=>(&(object(B,E,row,countable,na,eq,1)-2/6,property(B,E,empty,pos)-2/5),exists(F,predicate(B,F,delete,A,E)-2/3))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 50.6
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "identity",
+      "kind": "candidate",
+      "input": "A user creates a file. The user deletes the file.",
+      "parse": {
+        "drs": "drs([A,B,C,D],[object(A,user,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,create,A,B)-1/3,predicate(D,delete,A,B)-2/3])",
+        "paraphrase": "There is a user X1.\nThe user X1 deletes a file X2.\nThe user X1 creates the file X2.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,user,countable,na,eq,1)-1/2,&(object(E,B,file,countable,na,eq,1)-1/5,&(predicate(E,C,create,A,B)-1/3,predicate(E,D,delete,A,B)-2/3)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 46.66
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C,D],[object(A,user,countable,na,eq,1)-1/4,object(B,file,countable,na,eq,1)-2/6,predicate(C,delete,A,B)-2/4,predicate(D,create,A,B)-3/4])",
+        "paraphrase": "There is a user X1.\nThe user X1 creates a file X2.\nThe user X1 deletes the file X2.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,user,countable,na,eq,1)-1/4,&(object(E,B,file,countable,na,eq,1)-2/6,&(predicate(E,C,delete,A,B)-2/4,predicate(E,D,create,A,B)-3/4)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 48.53
+      },
+      "same_serialized_fol": false,
+      "mutant": {
+        "drs": "drs([A,B,C,D,E],[object(A,user,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,create,A,B)-1/3,object(D,file,countable,na,eq,1)-2/5,predicate(E,delete,A,D)-2/3])",
+        "paraphrase": "There is a user X1.\nThe user X1 deletes a file.\nThe user X1 creates a file.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,user,countable,na,eq,1)-1/2,&(object(F,B,file,countable,na,eq,1)-1/5,&(predicate(F,C,create,A,B)-1/3,&(object(F,D,file,countable,na,eq,1)-2/5,predicate(F,E,delete,A,D)-2/3)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 42.72
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "cardinality",
+      "kind": "candidate",
+      "input": "Every request produces exactly 1 response.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A],[object(A,request,countable,na,eq,1)-1/2]),drs([B,C],[[predicate(C,produce,A,B)-1/3,object(B,response,countable,na,exactly,1)-1/6]]))])",
+        "paraphrase": "If there is a request X1 then the request X1 produces exactly 1 response.",
+        "fol": "forall(A,=>(object(B,A,request,countable,na,eq,1)-1/2,exists(C,exists(D,[predicate(B,D,produce,A,C)-1/3,object(B,C,response,countable,na,exactly,1)-1/6]))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 41.88
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A],[object(A,request,countable,na,eq,1)-1/5]),drs([B,C],[[predicate(C,produce,A,B)-1/11,object(B,response,countable,na,exactly,1)-1/14]]))])",
+        "paraphrase": "If there is a request X1 then the request X1 produces exactly 1 response.",
+        "fol": "forall(A,=>(object(B,A,request,countable,na,eq,1)-1/5,exists(C,exists(D,[predicate(B,D,produce,A,C)-1/11,object(B,C,response,countable,na,exactly,1)-1/14]))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 42.28
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A],[object(A,request,countable,na,eq,1)-1/2]),drs([B,C],[object(B,response,countable,na,geq,1)-1/7,predicate(C,produce,A,B)-1/3]))])",
+        "paraphrase": "Every request produces at least 1 response.",
+        "fol": "forall(A,=>(object(B,A,request,countable,na,eq,1)-1/2,exists(C,exists(D,&(object(B,C,response,countable,na,geq,1)-1/7,predicate(B,D,produce,A,C)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 40.58
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "arithmetic",
+      "kind": "candidate",
+      "input": "If a number is smaller than 0 then a program returns 0.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,number,countable,na,eq,1)-1/3,property(B,small,comp_than,int(0))-1/5,predicate(C,be,A,B)-1/4]),drs([D,E],[object(D,program,countable,na,eq,1)-1/10,predicate(E,return,D,int(0))-1/11]))])",
+        "paraphrase": "If a number is smaller than 0 then a program returns 0.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,number,countable,na,eq,1)-1/3,&(property(D,B,small,comp_than,int(0))-1/5,predicate(D,C,be,A,B)-1/4)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/10,predicate(D,F,return,E,int(0))-1/11)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 43.69
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,number,countable,na,eq,1)-1/3,property(B,small,comp_than,int(0))-1/5,predicate(C,be,A,B)-1/4]),drs([D,E],[object(D,program,countable,na,eq,1)-1/10,predicate(E,return,D,int(0))-1/11]))])",
+        "paraphrase": "If a number is smaller than 0 then a program returns 0.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,number,countable,na,eq,1)-1/3,&(property(D,B,small,comp_than,int(0))-1/5,predicate(D,C,be,A,B)-1/4)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/10,predicate(D,F,return,E,int(0))-1/11)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 61.91
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,number,countable,na,eq,1)-1/3,property(B,small,comp_than,int(1))-1/5,predicate(C,be,A,B)-1/4]),drs([D,E],[object(D,program,countable,na,eq,1)-1/10,predicate(E,return,D,int(0))-1/11]))])",
+        "paraphrase": "If a number is smaller than 1 then a program returns 0.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,number,countable,na,eq,1)-1/3,&(property(D,B,small,comp_than,int(1))-1/5,predicate(D,C,be,A,B)-1/4)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/10,predicate(D,F,return,E,int(0))-1/11)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 65.71
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "antecedent",
+      "kind": "candidate",
+      "input": "If a user owns a file then the user can delete the file.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,user,countable,na,eq,1)-1/3,object(B,file,countable,na,eq,1)-1/6,predicate(C,own,A,B)-1/4]),drs([],[can(drs([D],[predicate(D,delete,A,B)-1/11]))]))])",
+        "paraphrase": "Every user that owns a file X1 can delete the file X1.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,user,countable,na,eq,1)-1/3,&(object(D,B,file,countable,na,eq,1)-1/6,predicate(D,C,own,A,B)-1/4)),exists(E,&(accessibility_relation(D,E)-accessibility_relation/0,exists(F,predicate(E,F,delete,A,B)-1/11)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 60.8
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/6,predicate(C,own,A,B)-1/4]),drs([],[can(drs([D],[predicate(D,delete,A,B)-1/9]))]))])",
+        "paraphrase": "Every user that owns a file X1 can delete the file X1.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,user,countable,na,eq,1)-1/2,&(object(D,B,file,countable,na,eq,1)-1/6,predicate(D,C,own,A,B)-1/4)),exists(E,&(accessibility_relation(D,E)-accessibility_relation/0,exists(F,predicate(E,F,delete,A,B)-1/9)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 57.66
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,user,countable,na,eq,1)-1/3,object(B,file,countable,na,eq,1)-1/6,predicate(C,own,A,B)-1/4]),drs([],[can(drs([D,E],[object(D,file,countable,na,eq,1)-1/13,predicate(E,delete,A,D)-1/11]))]))])",
+        "paraphrase": "Every user that owns a file can delete a file.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,user,countable,na,eq,1)-1/3,&(object(D,B,file,countable,na,eq,1)-1/6,predicate(D,C,own,A,B)-1/4)),exists(E,&(accessibility_relation(D,E)-accessibility_relation/0,exists(F,exists(G,&(object(E,F,file,countable,na,eq,1)-1/13,predicate(E,G,delete,A,F)-1/11)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 43.14
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "only_if",
+      "kind": "candidate",
+      "input": "If a user U is a user and a file F is a file and U can delete F then U owns F.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A,B,C,D,E,F],[object(A,user,countable,na,eq,1)-1/3,object(B,user,countable,na,eq,1)-1/7,predicate(C,be,A,B)-1/5,object(D,file,countable,na,eq,1)-1/10,object(E,file,countable,na,eq,1)-1/14,predicate(F,be,D,E)-1/12,can(drs([G],[predicate(G,delete,A,D)-1/18]))]),drs([H],[predicate(H,own,A,D)-1/22]))])",
+        "paraphrase": "If a user X1 is a user and a file X2 is a file and it is possible that the user X1 deletes the file X2 then the user X1 owns the file X2.",
+        "fol": "forall(A,forall(B,forall(C,forall(D,forall(E,forall(F,=>(&(object(G,A,user,countable,na,eq,1)-1/3,&(object(G,B,user,countable,na,eq,1)-1/7,&(predicate(G,C,be,A,B)-1/5,&(object(G,D,file,countable,na,eq,1)-1/10,&(object(G,E,file,countable,na,eq,1)-1/14,&(predicate(G,F,be,D,E)-1/12,exists(H,&(accessibility_relation(G,H)-accessibility_relation/0,exists(I,predicate(H,I,delete,A,D)-1/18))))))))),exists(J,predicate(G,J,own,A,D)-1/22))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 66.43
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A,B,C,D,E,F],[object(A,user,countable,na,eq,1)-1/3,object(B,user,countable,na,eq,1)-1/7,predicate(C,be,A,B)-1/5,object(D,file,countable,na,eq,1)-1/10,object(E,file,countable,na,eq,1)-1/14,predicate(F,be,D,E)-1/12,can(drs([G],[predicate(G,delete,A,D)-1/23]))]),drs([H],[predicate(H,own,A,D)-1/31]))])",
+        "paraphrase": "If a user X1 is a user and a file X2 is a file and it is possible that the user X1 deletes the file X2 then the user X1 owns the file X2.",
+        "fol": "forall(A,forall(B,forall(C,forall(D,forall(E,forall(F,=>(&(object(G,A,user,countable,na,eq,1)-1/3,&(object(G,B,user,countable,na,eq,1)-1/7,&(predicate(G,C,be,A,B)-1/5,&(object(G,D,file,countable,na,eq,1)-1/10,&(object(G,E,file,countable,na,eq,1)-1/14,&(predicate(G,F,be,D,E)-1/12,exists(H,&(accessibility_relation(G,H)-accessibility_relation/0,exists(I,predicate(H,I,delete,A,D)-1/23))))))))),exists(J,predicate(G,J,own,A,D)-1/31))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 70.38
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/3,can(drs([B,C],[object(B,file,countable,na,eq,1)-1/7,predicate(C,delete,A,B)-1/5]))]),drs([D,E],[object(E,file,countable,na,eq,1)-1/13,predicate(D,own,A,E)-1/11]))])",
+        "paraphrase": "Every user that can delete a file owns a file.",
+        "fol": "forall(A,=>(&(object(B,A,user,countable,na,eq,1)-1/3,exists(C,&(accessibility_relation(B,C)-accessibility_relation/0,exists(D,exists(E,&(object(C,D,file,countable,na,eq,1)-1/7,predicate(C,E,delete,A,D)-1/5)))))),exists(F,exists(G,&(object(B,G,file,countable,na,eq,1)-1/13,predicate(B,F,own,A,G)-1/11)))))",
+        "messages": [
+          {
+            "importance": "warning",
+            "type": "anaphor",
+            "sentence": "1",
+            "token": "13",
+            "value": "The definite noun phrase 'the file' does not have an antecedent and thus is not interpreted as anaphoric reference, but as a new indefinite noun phrase.",
+            "repair": "If the definite noun phrase 'the file' should be an anaphoric reference then you must introduce an appropriate antecedent."
+          }
+        ],
+        "parsed": true,
+        "warning_free": false,
+        "elapsed_ms": 81.4
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "file_has_key",
+      "kind": "candidate",
+      "input": "A program reads a file that has a key.",
+      "parse": {
+        "drs": "drs([A,B,C,D,E],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,object(C,key,countable,na,eq,1)-1/9,predicate(D,have,B,C)-1/7,predicate(E,read,A,B)-1/3])",
+        "paraphrase": "There is a file X1.\nThere is a program X2.\nThe program X2 reads the file X1.\nThe file X1 has a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,program,countable,na,eq,1)-1/2,&(object(F,B,file,countable,na,eq,1)-1/5,&(object(F,C,key,countable,na,eq,1)-1/9,&(predicate(F,D,have,B,C)-1/7,predicate(F,E,read,A,B)-1/3)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 58.75
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C,D,E],[object(A,file,countable,na,eq,1)-1/4,object(B,program,countable,na,eq,1)-2/4,predicate(C,read,B,A)-3/4,object(D,key,countable,na,eq,1)-4/6,predicate(E,have,A,D)-4/4])",
+        "paraphrase": "There is a program X1.\nThere is a file X2.\nThe file X2 has a key.\nThe program X1 reads the file X2.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,file,countable,na,eq,1)-1/4,&(object(F,B,program,countable,na,eq,1)-2/4,&(predicate(F,C,read,B,A)-3/4,&(object(F,D,key,countable,na,eq,1)-4/6,predicate(F,E,have,A,D)-4/4)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 44.9
+      },
+      "same_serialized_fol": false,
+      "mutant": {
+        "drs": "drs([A,B,C,D],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,object(C,key,countable,na,eq,1)-1/8,predicate(D,read,A,B)-1/3,modifier_pp(D,with,C)-1/6])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file with a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,program,countable,na,eq,1)-1/2,&(object(E,B,file,countable,na,eq,1)-1/5,&(object(E,C,key,countable,na,eq,1)-1/8,&(predicate(E,D,read,A,B)-1/3,modifier_pp(E,D,with,C)-1/6))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 45.98
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "instrument",
+      "kind": "candidate",
+      "input": "A program reads a file with a key.",
+      "parse": {
+        "drs": "drs([A,B,C,D],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,object(C,key,countable,na,eq,1)-1/8,predicate(D,read,A,B)-1/3,modifier_pp(D,with,C)-1/6])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file with a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,program,countable,na,eq,1)-1/2,&(object(E,B,file,countable,na,eq,1)-1/5,&(object(E,C,key,countable,na,eq,1)-1/8,&(predicate(E,D,read,A,B)-1/3,modifier_pp(E,D,with,C)-1/6))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 42.91
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C,D],[object(A,program,countable,na,eq,1)-1/4,object(B,file,countable,na,eq,1)-2/6,object(C,key,countable,na,eq,1)-2/9,predicate(D,read,A,B)-2/4,modifier_pp(D,with,C)-2/7])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file with a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,program,countable,na,eq,1)-1/4,&(object(E,B,file,countable,na,eq,1)-2/6,&(object(E,C,key,countable,na,eq,1)-2/9,&(predicate(E,D,read,A,B)-2/4,modifier_pp(E,D,with,C)-2/7))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 55.2
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C,D,E],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,object(C,key,countable,na,eq,1)-1/9,predicate(D,have,B,C)-1/7,predicate(E,read,A,B)-1/3])",
+        "paraphrase": "There is a file X1.\nThere is a program X2.\nThe program X2 reads the file X1.\nThe file X1 has a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,program,countable,na,eq,1)-1/2,&(object(F,B,file,countable,na,eq,1)-1/5,&(object(F,C,key,countable,na,eq,1)-1/9,&(predicate(F,D,have,B,C)-1/7,predicate(F,E,read,A,B)-1/3)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 56.23
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "disjunction",
+      "kind": "candidate",
+      "input": "A user reads a file or deletes a file.",
+      "parse": {
+        "drs": "drs([A],[object(A,user,countable,na,eq,1)-1/2,v(drs([B,C],[object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3]),drs([D,E],[object(D,file,countable,na,eq,1)-1/9,predicate(E,delete,A,D)-1/7]))])",
+        "paraphrase": "There is a user X1.\nThe user X1 reads a file or the user X1 deletes a file.",
+        "fol": "exists(A,&(object(B,A,user,countable,na,eq,1)-1/2,exists(C,exists(D,v(&(object(B,C,file,countable,na,eq,1)-1/5,predicate(B,D,read,A,C)-1/3),exists(E,exists(F,&(object(B,E,file,countable,na,eq,1)-1/9,predicate(B,F,delete,A,E)-1/7))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 75.07
+      },
+      "roundtrip": {
+        "drs": "drs([A],[object(A,user,countable,na,eq,1)-1/4,v(drs([B,C],[object(B,file,countable,na,eq,1)-2/6,predicate(C,read,A,B)-2/4]),drs([D,E],[object(D,file,countable,na,eq,1)-2/13,predicate(E,delete,A,D)-2/11]))])",
+        "paraphrase": "There is a user X1.\nThe user X1 reads a file or the user X1 deletes a file.",
+        "fol": "exists(A,&(object(B,A,user,countable,na,eq,1)-1/4,exists(C,exists(D,v(&(object(B,C,file,countable,na,eq,1)-2/6,predicate(B,D,read,A,C)-2/4),exists(E,exists(F,&(object(B,E,file,countable,na,eq,1)-2/13,predicate(B,F,delete,A,E)-2/11))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 63.17
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C,D,E],[object(A,user,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3,object(D,file,countable,na,eq,1)-1/9,predicate(E,delete,A,D)-1/7])",
+        "paraphrase": "There is a user X1.\nThe user X1 deletes a file.\nThe user X1 reads a file.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,user,countable,na,eq,1)-1/2,&(object(F,B,file,countable,na,eq,1)-1/5,&(predicate(F,C,read,A,B)-1/3,&(object(F,D,file,countable,na,eq,1)-1/9,predicate(F,E,delete,A,D)-1/7)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 52.71
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "conjunction",
+      "kind": "candidate",
+      "input": "A user reads a file and owns an account.",
+      "parse": {
+        "drs": "drs([A,B,C,D,E],[object(A,user,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3,object(D,account,countable,na,eq,1)-1/9,predicate(E,own,A,D)-1/7])",
+        "paraphrase": "There is a user X1.\nThe user X1 owns an account.\nThe user X1 reads a file.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,user,countable,na,eq,1)-1/2,&(object(F,B,file,countable,na,eq,1)-1/5,&(predicate(F,C,read,A,B)-1/3,&(object(F,D,account,countable,na,eq,1)-1/9,predicate(F,E,own,A,D)-1/7)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 50.05
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C,D,E],[object(A,user,countable,na,eq,1)-1/4,object(B,account,countable,na,eq,1)-2/6,predicate(C,own,A,B)-2/4,object(D,file,countable,na,eq,1)-3/6,predicate(E,read,A,D)-3/4])",
+        "paraphrase": "There is a user X1.\nThe user X1 reads a file.\nThe user X1 owns an account.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,exists(E,&(object(F,A,user,countable,na,eq,1)-1/4,&(object(F,B,account,countable,na,eq,1)-2/6,&(predicate(F,C,own,A,B)-2/4,&(object(F,D,file,countable,na,eq,1)-3/6,predicate(F,E,read,A,D)-3/4)))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 49.51
+      },
+      "same_serialized_fol": false,
+      "mutant": {
+        "drs": "drs([A],[object(A,user,countable,na,eq,1)-1/2,v(drs([B,C],[object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3]),drs([D,E],[object(D,account,countable,na,eq,1)-1/9,predicate(E,own,A,D)-1/7]))])",
+        "paraphrase": "There is a user X1.\nThe user X1 reads a file or the user X1 owns an account.",
+        "fol": "exists(A,&(object(B,A,user,countable,na,eq,1)-1/2,exists(C,exists(D,v(&(object(B,C,file,countable,na,eq,1)-1/5,predicate(B,D,read,A,C)-1/3),exists(E,exists(F,&(object(B,E,account,countable,na,eq,1)-1/9,predicate(B,F,own,A,E)-1/7))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 62.36
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "not_every",
+      "kind": "candidate",
+      "input": "Not every user owns an account.",
+      "parse": {
+        "drs": "drs([],[-(drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/3]),drs([B,C],[object(B,account,countable,na,eq,1)-1/6,predicate(C,own,A,B)-1/4]))]))])",
+        "paraphrase": "It is false that if there is a user X1 then the user X1 owns an account.",
+        "fol": "-(forall(A,=>(object(B,A,user,countable,na,eq,1)-1/3,exists(C,exists(D,&(object(B,C,account,countable,na,eq,1)-1/6,predicate(B,D,own,A,C)-1/4))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 47.04
+      },
+      "roundtrip": {
+        "drs": "drs([],[-(drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/9]),drs([B,C],[object(B,account,countable,na,eq,1)-1/17,predicate(C,own,A,B)-1/15]))]))])",
+        "paraphrase": "It is false that if there is a user X1 then the user X1 owns an account.",
+        "fol": "-(forall(A,=>(object(B,A,user,countable,na,eq,1)-1/9,exists(C,exists(D,&(object(B,C,account,countable,na,eq,1)-1/17,predicate(B,D,own,A,C)-1/15))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 46.44
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/2]),drs([],[-(drs([B,C],[object(B,account,countable,na,eq,1)-1/5,predicate(C,own,A,B)-1/3]))]))])",
+        "paraphrase": "No user owns an account.",
+        "fol": "forall(A,=>(object(B,A,user,countable,na,eq,1)-1/2,-(exists(C,exists(D,&(object(B,C,account,countable,na,eq,1)-1/5,predicate(B,D,own,A,C)-1/3))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 51.06
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "two",
+      "kind": "candidate",
+      "input": "A user owns exactly 2 accounts.",
+      "parse": {
+        "drs": "drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,[predicate(C,own,A,B)-1/3,object(B,account,countable,na,exactly,2)-1/6]])",
+        "paraphrase": "A user owns exactly 2 accounts.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,user,countable,na,eq,1)-1/2,[predicate(D,C,own,A,B)-1/3,object(D,B,account,countable,na,exactly,2)-1/6]))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 52.72
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,[predicate(C,own,A,B)-1/3,object(B,account,countable,na,exactly,2)-1/6]])",
+        "paraphrase": "A user owns exactly 2 accounts.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,user,countable,na,eq,1)-1/2,[predicate(D,C,own,A,B)-1/3,object(D,B,account,countable,na,exactly,2)-1/6]))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 52.13
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,object(B,account,countable,na,geq,2)-1/7,predicate(C,own,A,B)-1/3])",
+        "paraphrase": "There is a user X1.\nThe user X1 owns at least 2 accounts.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,user,countable,na,eq,1)-1/2,&(object(D,B,account,countable,na,geq,2)-1/7,predicate(D,C,own,A,B)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 51.97
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "relative",
+      "kind": "candidate",
+      "input": "Every user that owns an account reads a file.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,object(B,account,countable,na,eq,1)-1/6,predicate(C,own,A,B)-1/4]),drs([D,E],[object(D,file,countable,na,eq,1)-1/9,predicate(E,read,A,D)-1/7]))])",
+        "paraphrase": "Every user that owns an account reads a file.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,user,countable,na,eq,1)-1/2,&(object(D,B,account,countable,na,eq,1)-1/6,predicate(D,C,own,A,B)-1/4)),exists(E,exists(F,&(object(D,E,file,countable,na,eq,1)-1/9,predicate(D,F,read,A,E)-1/7)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 54.72
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,user,countable,na,eq,1)-1/2,object(B,account,countable,na,eq,1)-1/6,predicate(C,own,A,B)-1/4]),drs([D,E],[object(D,file,countable,na,eq,1)-1/9,predicate(E,read,A,D)-1/7]))])",
+        "paraphrase": "Every user that owns an account reads a file.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,user,countable,na,eq,1)-1/2,&(object(D,B,account,countable,na,eq,1)-1/6,predicate(D,C,own,A,B)-1/4)),exists(E,exists(F,&(object(D,E,file,countable,na,eq,1)-1/9,predicate(D,F,read,A,E)-1/7)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 48.06
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/2]),drs([B,C],[object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3]))])",
+        "paraphrase": "Every user reads a file.",
+        "fol": "forall(A,=>(object(B,A,user,countable,na,eq,1)-1/2,exists(C,exists(D,&(object(B,C,file,countable,na,eq,1)-1/5,predicate(B,D,read,A,C)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 44.23
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "ambiguous",
+      "kind": "probe",
+      "input": "A program reads a file with a key.",
+      "parse": {
+        "drs": "drs([A,B,C,D],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,object(C,key,countable,na,eq,1)-1/8,predicate(D,read,A,B)-1/3,modifier_pp(D,with,C)-1/6])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file with a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,program,countable,na,eq,1)-1/2,&(object(E,B,file,countable,na,eq,1)-1/5,&(object(E,C,key,countable,na,eq,1)-1/8,&(predicate(E,D,read,A,B)-1/3,modifier_pp(E,D,with,C)-1/6))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 42.91
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C,D],[object(A,program,countable,na,eq,1)-1/4,object(B,file,countable,na,eq,1)-2/6,object(C,key,countable,na,eq,1)-2/9,predicate(D,read,A,B)-2/4,modifier_pp(D,with,C)-2/7])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file with a key.",
+        "fol": "exists(A,exists(B,exists(C,exists(D,&(object(E,A,program,countable,na,eq,1)-1/4,&(object(E,B,file,countable,na,eq,1)-2/6,&(object(E,C,key,countable,na,eq,1)-2/9,&(predicate(E,D,read,A,B)-2/4,modifier_pp(E,D,with,C)-2/7))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 81.05
+      },
+      "same_serialized_fol": true,
+      "mutant": null,
+      "mutant_distinguished": null
+    },
+    {
+      "id": "temporal",
+      "kind": "probe",
+      "input": "A program saves a file before the program sends a notification.",
+      "parse": {
+        "drs": "drs([],[])",
+        "paraphrase": "",
+        "fol": "",
+        "messages": [
+          {
+            "importance": "error",
+            "type": "sentence",
+            "sentence": "1",
+            "token": "9",
+            "value": "A program saves a file before the program <> sends a notification.",
+            "repair": "This is the first sentence that was not ACE. The sign <> indicates the position where parsing failed."
+          }
+        ],
+        "parsed": false,
+        "warning_free": false,
+        "elapsed_ms": 52.64
+      },
+      "roundtrip": null,
+      "same_serialized_fol": false,
+      "mutant": null,
+      "mutant_distinguished": null
+    },
+    {
+      "id": "exception",
+      "kind": "candidate",
+      "input": "A program rejects every invalid row that is not empty.",
+      "parse": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/2,=>(drs([B],[object(B,row,countable,na,eq,1)-1/6,property(B,invalid,pos)-1/5,-(drs([C,D],[property(C,empty,pos)-1/10,predicate(D,be,B,C)-1/8]))]),drs([E],[predicate(E,reject,A,B)-1/3]))])",
+        "paraphrase": "There is a program X1.\nIf there is an invalid row X2 and it is false that the invalid row X2 is empty then the program X1 rejects the invalid row X2.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/2,forall(C,=>(&(object(B,C,row,countable,na,eq,1)-1/6,&(property(B,C,invalid,pos)-1/5,-(exists(D,exists(E,&(property(B,D,empty,pos)-1/10,predicate(B,E,be,C,D)-1/8)))))),exists(F,predicate(B,F,reject,A,C)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 50.58
+      },
+      "roundtrip": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/4,=>(drs([B],[object(B,row,countable,na,eq,1)-2/6,property(B,invalid,pos)-2/5,-(drs([C,D],[property(C,empty,pos)-2/18,predicate(D,be,B,C)-2/17]))]),drs([E],[predicate(E,reject,A,B)-2/23]))])",
+        "paraphrase": "There is a program X1.\nIf there is an invalid row X2 and it is false that the invalid row X2 is empty then the program X1 rejects the invalid row X2.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/4,forall(C,=>(&(object(B,C,row,countable,na,eq,1)-2/6,&(property(B,C,invalid,pos)-2/5,-(exists(D,exists(E,&(property(B,D,empty,pos)-2/18,predicate(B,E,be,C,D)-2/17)))))),exists(F,predicate(B,F,reject,A,C)-2/23)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 55.78
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A],[object(A,program,countable,na,eq,1)-1/2,=>(drs([B],[object(B,row,countable,na,eq,1)-1/6,property(B,invalid,pos)-1/5]),drs([C],[predicate(C,reject,A,B)-1/3])),=>(drs([D],[object(D,row,countable,na,eq,1)-2/6,property(D,empty,pos)-2/5]),drs([E],[predicate(E,skip,A,D)-2/3]))])",
+        "paraphrase": "There is a program X1.\nIf there is an invalid row X2 then the program X1 rejects the invalid row X2.\nIf there is an empty row X3 then the program X1 skips the empty row X3.",
+        "fol": "exists(A,&(object(B,A,program,countable,na,eq,1)-1/2,&(forall(C,=>(&(object(B,C,row,countable,na,eq,1)-1/6,property(B,C,invalid,pos)-1/5),exists(D,predicate(B,D,reject,A,C)-1/3))),forall(E,=>(&(object(B,E,row,countable,na,eq,1)-2/6,property(B,E,empty,pos)-2/5),exists(F,predicate(B,F,skip,A,E)-2/3))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 59.5
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "ambiguous_scope",
+      "kind": "probe",
+      "input": "Every user reads a file and a report.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/2]),drs([B,C,D,E],[object(B,file,countable,na,eq,1)-1/5,has_part(E,B)-1/'',predicate(C,read,A,E)-1/3,object(D,report,countable,na,eq,1)-1/8,has_part(E,D)-1/'',object(E,na,countable,na,eq,2)-1/'']))])",
+        "paraphrase": "If there is a user X1 then the user X1 reads a file and a report.",
+        "fol": "forall(A,=>(object(B,A,user,countable,na,eq,1)-1/2,exists(C,exists(D,exists(E,exists(F,&(object(B,C,file,countable,na,eq,1)-1/5,&(has_part(B,F,C)-1/'',&(predicate(B,D,read,A,F)-1/3,&(object(B,E,report,countable,na,eq,1)-1/8,&(has_part(B,F,E)-1/'',object(B,F,na,countable,na,eq,2)-1/'')))))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 83.6
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A],[object(A,user,countable,na,eq,1)-1/5]),drs([B,C,D,E],[object(B,file,countable,na,eq,1)-1/13,has_part(E,B)-1/'',predicate(C,read,A,E)-1/11,object(D,report,countable,na,eq,1)-1/16,has_part(E,D)-1/'',object(E,na,countable,na,eq,2)-1/'']))])",
+        "paraphrase": "If there is a user X1 then the user X1 reads a file and a report.",
+        "fol": "forall(A,=>(object(B,A,user,countable,na,eq,1)-1/5,exists(C,exists(D,exists(E,exists(F,&(object(B,C,file,countable,na,eq,1)-1/13,&(has_part(B,F,C)-1/'',&(predicate(B,D,read,A,F)-1/11,&(object(B,E,report,countable,na,eq,1)-1/16,&(has_part(B,F,E)-1/'',object(B,F,na,countable,na,eq,2)-1/'')))))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 68.71
+      },
+      "same_serialized_fol": true,
+      "mutant": null,
+      "mutant_distinguished": null
+    },
+    {
+      "id": "negative_condition",
+      "kind": "candidate",
+      "input": "If a file is not empty then a program reads the file.",
+      "parse": {
+        "drs": "drs([],[=>(drs([A],[object(A,file,countable,na,eq,1)-1/3,-(drs([B,C],[property(B,empty,pos)-1/6,predicate(C,be,A,B)-1/4]))]),drs([D,E],[object(D,program,countable,na,eq,1)-1/9,predicate(E,read,D,A)-1/10]))])",
+        "paraphrase": "If there is a file X1 and it is false that the file X1 is empty then a program reads the file X1.",
+        "fol": "forall(A,=>(&(object(B,A,file,countable,na,eq,1)-1/3,-(exists(C,exists(D,&(property(B,C,empty,pos)-1/6,predicate(B,D,be,A,C)-1/4))))),exists(E,exists(F,&(object(B,E,program,countable,na,eq,1)-1/9,predicate(B,F,read,E,A)-1/10)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 57.92
+      },
+      "roundtrip": {
+        "drs": "drs([],[=>(drs([A],[object(A,file,countable,na,eq,1)-1/5,-(drs([B,C],[property(B,empty,pos)-1/16,predicate(C,be,A,B)-1/15]))]),drs([D,E],[object(D,program,countable,na,eq,1)-1/19,predicate(E,read,D,A)-1/20]))])",
+        "paraphrase": "If there is a file X1 and it is false that the file X1 is empty then a program reads the file X1.",
+        "fol": "forall(A,=>(&(object(B,A,file,countable,na,eq,1)-1/5,-(exists(C,exists(D,&(property(B,C,empty,pos)-1/16,predicate(B,D,be,A,C)-1/15))))),exists(E,exists(F,&(object(B,E,program,countable,na,eq,1)-1/19,predicate(B,F,read,E,A)-1/20)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 60.91
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([],[=>(drs([A,B,C],[object(A,file,countable,na,eq,1)-1/3,property(B,empty,pos)-1/5,predicate(C,be,A,B)-1/4]),drs([D,E],[object(D,program,countable,na,eq,1)-1/8,predicate(E,read,D,A)-1/9]))])",
+        "paraphrase": "If a file X1 is empty then a program reads the file X1.",
+        "fol": "forall(A,forall(B,forall(C,=>(&(object(D,A,file,countable,na,eq,1)-1/3,&(property(D,B,empty,pos)-1/5,predicate(D,C,be,A,B)-1/4)),exists(E,exists(F,&(object(D,E,program,countable,na,eq,1)-1/8,predicate(D,F,read,E,A)-1/9)))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 64.26
+      },
+      "mutant_distinguished": true
+    },
+    {
+      "id": "no_side_effect",
+      "kind": "candidate",
+      "input": "A program reads a file. The program does not delete the file.",
+      "parse": {
+        "drs": "drs([A,B,C],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3,-(drs([D],[predicate(D,delete,A,B)-2/5]))])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file X2.\nIt is false that the program X1 deletes the file X2.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,program,countable,na,eq,1)-1/2,&(object(D,B,file,countable,na,eq,1)-1/5,&(predicate(D,C,read,A,B)-1/3,-(exists(E,predicate(D,E,delete,A,B)-2/5))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 67.09
+      },
+      "roundtrip": {
+        "drs": "drs([A,B,C],[object(A,program,countable,na,eq,1)-1/4,object(B,file,countable,na,eq,1)-2/6,predicate(C,read,A,B)-2/4,-(drs([D],[predicate(D,delete,A,B)-3/8]))])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file X2.\nIt is false that the program X1 deletes the file X2.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,program,countable,na,eq,1)-1/4,&(object(D,B,file,countable,na,eq,1)-2/6,&(predicate(D,C,read,A,B)-2/4,-(exists(E,predicate(D,E,delete,A,B)-3/8))))))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 65.35
+      },
+      "same_serialized_fol": true,
+      "mutant": {
+        "drs": "drs([A,B,C],[object(A,program,countable,na,eq,1)-1/2,object(B,file,countable,na,eq,1)-1/5,predicate(C,read,A,B)-1/3])",
+        "paraphrase": "There is a program X1.\nThe program X1 reads a file.",
+        "fol": "exists(A,exists(B,exists(C,&(object(D,A,program,countable,na,eq,1)-1/2,&(object(D,B,file,countable,na,eq,1)-1/5,predicate(D,C,read,A,B)-1/3)))))",
+        "messages": [],
+        "parsed": true,
+        "warning_free": true,
+        "elapsed_ms": 64.21
+      },
+      "mutant_distinguished": true
+    }
+  ]
+}

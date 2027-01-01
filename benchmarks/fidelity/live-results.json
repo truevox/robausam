@@ -1,0 +1,10 @@
+{
+  "proposal": {
+    "model": "servo-qwen4",
+    "elapsed_s": 90.1,
+    "error": "TimeoutError"
+  },
+  "judge": {
+    "status": "not_run_invalid_proposal"
+  }
+}

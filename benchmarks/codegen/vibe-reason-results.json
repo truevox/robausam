@@ -1,0 +1,54 @@
+{
+  "model": "vibe-reasoning",
+  "mode": "user-only sampled reasoning smoke test, vendor sampling settings, 1024 token cap",
+  "events": [
+    {
+      "type": "ready",
+      "startup_s": 8.05,
+      "model_sha256": "6b2d4e6983180dd2d02396686fb0bbeaecad2a47193ec78e011254ee6f7207cc",
+      "flags": [
+        "/opt/llama-moe-cache-eval-34224/build/bin/llama-server",
+        "-m",
+        "/opt/robausam-vibethinker-eval/VibeThinker-3B.Q4_K_M.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "15983",
+        "--alias",
+        "vibethinker-eval",
+        "--device",
+        "none",
+        "-ngl",
+        "0",
+        "--no-op-offload",
+        "--fit",
+        "off",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "--no-webui",
+        "--reasoning-format",
+        "none"
+      ],
+      "llama_version": "version: 1.2.0-dev (build 1, commit b75a848)\nbuilt with GNU 13.3.0 for Linux x86_64"
+    },
+    {
+      "type": "result",
+      "id": "reverse_difference",
+      "role": "codegen",
+      "error": "TimeoutError",
+      "elapsed_s": 135.1
+    },
+    {
+      "type": "cleanup",
+      "server_stopped": true,
+      "wall_s": 143.59
+    }
+  ],
+  "exit_code": 0
+}

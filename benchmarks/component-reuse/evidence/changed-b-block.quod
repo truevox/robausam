@@ -1,0 +1,5 @@
+fn floor_value(x: int) -> int
+  requires -9223372036854775808 <= x <= 9223372036854775807
+  ensures x < 5 ==> result == 5
+  ensures x >= 5 ==> result == x
+{ if x < 5 { 5 } else { x } }

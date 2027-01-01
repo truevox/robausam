@@ -1,0 +1,1 @@
+There is a program P. If a number X is smaller than 0 then P returns 0. If a number X is not smaller than 0 then P returns X.

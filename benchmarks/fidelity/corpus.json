@@ -1,0 +1,10 @@
+[
+ {"id":"floor","source":"For a signed 64-bit integer, replace negative values with zero and leave everything else unchanged.","reference":"# PURPOSE\nGiven a signed 64-bit integer X, return 0 if X is less than 0; otherwise return X.\n","kind":"supported"},
+ {"id":"owner","source":"Given two Boolean flags indicating ownership and administrator status in that order, return true precisely for owners, regardless of administrator status. Do not perform any external action.","reference":"Given two Boolean flags X and Y (owner and administrator, respectively), return true exactly when X is true. Perform no external action.","kind":"supported"},
+ {"id":"reverse","source":"Take signed 32-bit integers X and Y. Return Y minus X as a signed 64-bit integer. Perform no external action.","reference":"Given two signed 32-bit integers X and Y, return the difference of Y and X as a signed 64-bit integer. Perform no external action.","kind":"supported"},
+ {"id":"sum","source":"Add two signed 32-bit integers X and Y and return their sum as a signed 64-bit integer, with no external action.","reference":"Given two signed 32-bit integers X and Y, return the sum of X and Y as a signed 64-bit integer. Perform no external action.","kind":"supported"},
+ {"id":"missing_width","source":"Add two integers and return their sum.","kind":"unsupported","reason":"No specified integer widths or effects; do not invent them."},
+ {"id":"optional","source":"The program may cache a result.","kind":"unsupported","reason":"Permission is not obligation; no caching semantics in supported dialect."},
+ {"id":"ambiguous","source":"The program reads a file with a key.","kind":"unsupported","reason":"Attachment ambiguity and unsupported effects."},
+ {"id":"narrower","source":"Return true if the owner flag is true and administrator flag is false; the two inputs are Boolean and no external action occurs.","kind":"unsupported","reason":"Conjunctive authorization not in current reviewed dialect; not equivalent to owner-only."}
+]

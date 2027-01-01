@@ -1,0 +1,26 @@
+verified: 2 concept(s), 2 rule(s); all proofs check out
+
+executing rule 'total' on 1 record(s):
+  [0] out = 9007
+pair_exit=0
+verified: 1 concept(s), 4 rule(s); all proofs check out
+
+executing rule 'total_with_tax' on 5 record(s):
+  [0] total = 10800
+  [1] total = 9450
+  [2] total = 15000
+  [3] total = 6000
+  [4] total = 10400
+business_exit=0
+verified: 1 concept(s), 4 rule(s); all proofs check out
+wasm: business.verbose -> business.wasm (60 bytes, rule 'total_with_tax')
+wasm_exit=0
+verified: 1 concept(s), 4 rule(s); all proofs check out
+native: business.verbose -> business.elf (650 bytes, rule 'total_with_tax', input: argv)
+  hint: parallel — multi-thread eligible
+        reason: pure arithmetic over independent invoices; each iteration has no dependency on the others
+native_exit=0
+-rwxr-xr-x 1 1000 1000 650 Dec 31 18:55 business.elf
+-rw-rw-r-- 1 1000 1000  60 Dec 31 18:55 business.wasm
+2621f0186221e3d8d615acff25ea450941ffdac38c9e92ecf52f4e6acc97adc4  business.wasm
+e9c80c2c4655cd018b68f2cda0ab2e5ecb202e66a6538ae53fe2dbe92bd371cd  business.elf

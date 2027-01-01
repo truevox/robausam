@@ -1,0 +1,46 @@
+{
+  "blocks": {
+    "a": {
+      "cache": "miss",
+      "key": "cdb9f500d8e302ee061865dcbf3ff3e79023b14f9336f921886207e455413636",
+      "sha256": "d1fa067bd52f2d3fbfc04b86d2b335b359924b5e6ed1182522c08d563b73dab5",
+      "contract": "c0b49a5d891e2db70f4898bc3f2870a09a773670646586f9a1d6609e4357cace",
+      "unit_cases": 12
+    },
+    "b": {
+      "cache": "hit",
+      "key": "5109b36e59244bb8623e5ccac446a1d86935aa07a407287868ba155d5fb4873d",
+      "sha256": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+      "contract": "2a6d4072541a3a9858e89c10c308f38b10c999ceaecd557a68fb4bce1d81f5d4",
+      "unit_cases": 12
+    },
+    "glue": {
+      "cache": "hit",
+      "key": "777c6a0f60dda5d9b78ff8217abd7715d8878832a130abf7b5875b0669d3b462",
+      "sha256": "e3ba626268fe6afff4c55e843b0b750c0a2b3a84adc845ffd390587eac1bdbaf"
+    }
+  },
+  "linked": {
+    "cache": "miss",
+    "key": "19366015000758f7dcb6b0a1e84791444b9c283dacb2f44180b29e5f37cfcbcc",
+    "sha256": "f33ffb705717d0a727d2b74a8e20c09895c061f9d137248a9903164d033b8244",
+    "integration_cases": 15
+  },
+  "calls": {
+    "llm": 0,
+    "ape": 1,
+    "quod": 1,
+    "rustc": 1,
+    "cc_compile": 0,
+    "cc_link": 1,
+    "unit_cases": 12,
+    "integration_cases": 15
+  },
+  "input": -5,
+  "output": 10,
+  "thresholds": {
+    "a": 10,
+    "b": 5
+  },
+  "elapsed_ms": 3335.59
+}

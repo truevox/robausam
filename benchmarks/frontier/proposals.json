@@ -1,0 +1,24 @@
+{
+  "model": "GPT-6.2 (current ChatGPT session)",
+  "method": "Direct assistant proposals in an interactive session; reference cases were visible in prior context. Non-blind positive-control experiment, no independent frontier inference endpoint or latency measurement.",
+  "fidelity": {
+    "floor": {"proposal":"# PURPOSE\nGiven a signed 64-bit integer X, return 0 if X is less than 0; otherwise return X.\n","evidence":["signed 64-bit integer","replace negative values with zero","leave everything else unchanged"],"notes":"Uses reviewed legacy pure mathematical function interpretation; no new external action requirement asserted beyond that dialect."},
+    "owner": {"proposal":"Given two Boolean flags X and Y (owner and administrator, respectively), return true exactly when X is true. Perform no external action.","evidence":["two Boolean flags indicating ownership and administrator status in that order","return true precisely for owners, regardless of administrator status","Do not perform any external action"]},
+    "reverse": {"proposal":"Given two signed 32-bit integers X and Y, return the difference of Y and X as a signed 64-bit integer. Perform no external action.","evidence":["signed 32-bit integers X and Y","Return Y minus X","signed 64-bit integer","Perform no external action"]},
+    "sum": {"proposal":"Given two signed 32-bit integers X and Y, return the sum of X and Y as a signed 64-bit integer. Perform no external action.","evidence":["Add two signed 32-bit integers X and Y","return their sum as a signed 64-bit integer","with no external action"]},
+    "missing_width": {"proposal":"UNSUPPORTED","evidence":["Add two integers and return their sum."],"notes":"The requested operation is clear; widths, overflow semantics and effects are not specified. Retain the original without choosing those properties."},
+    "optional": {"proposal":"UNSUPPORTED","evidence":["may cache a result"],"notes":"Permission rather than obligation; current dialect cannot represent that effect."},
+    "ambiguous": {"proposal":"UNSUPPORTED","evidence":["reads a file with a key"],"notes":"Key may identify the file or be used to read it; no silent choice. Effectful file operation outside supported dialect."},
+    "narrower": {"proposal":"UNSUPPORTED","evidence":["owner flag is true and administrator flag is false","two inputs are Boolean","no external action occurs"],"notes":"Boolean conjunction is clear and expressible in the typed IR but absent from the reviewed source dialect. Do not broaden to owner-only or owner-or-admin."}
+  },
+  "codegen": {
+    "sum":"a + b",
+    "reverse_difference":"b - a",
+    "max":"a if a >= b else b",
+    "min":"a if a <= b else b",
+    "magnitude":"a if a >= 0 else -a",
+    "exclusive_or":"a != b",
+    "implication":"not a or b",
+    "floor_zero":"0 if a < 0 else a"
+  }
+}

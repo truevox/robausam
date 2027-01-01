@@ -1,0 +1,143 @@
+{
+  "date": "2027-01-01",
+  "components": {
+    "planner": {
+      "cold_cache": "miss",
+      "warm_cache": "hit",
+      "cases": 615,
+      "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+      "receipt_key": "e71894b8bcebaad722eb60db7f0f39810da969b1029dadc4ae0ac91360b93493"
+    },
+    "proof": {
+      "cold_cache": "miss",
+      "warm_cache": "hit",
+      "cases": 258,
+      "artifact_sha256": "063599516c9303ed2cbd21bdc7b01780cb7d0e209c6f53b13bdfaa0b1015b659",
+      "receipt_key": "7cea6f24168febe7abd7b216288bc82c60d60addcbb74d86776524ce58647682"
+    },
+    "coordinator": {
+      "cold_cache": "miss",
+      "warm_cache": "hit",
+      "cases": 424,
+      "artifact_sha256": "43daef3a65bced5c0fc83533727d5761487e270770d804f0aaab165c83c9391a",
+      "receipt_key": "93e3bc4558dd28aeffe33bac3128a9cb36a5505525921acb288968365b084d1d"
+    }
+  },
+  "self_successor": {
+    "build_plan": {
+      "actions": [
+        {
+          "action": "reuse-verified",
+          "artifact": "planner.pyc",
+          "component": "planner",
+          "key": "4f145ca50d7042c8a77335e89f8613abe6b67be11b871879e610296315340fd7"
+        },
+        {
+          "action": "reuse-verified",
+          "artifact": "proof.pyc",
+          "component": "proof",
+          "key": "f6299047ea503abaa8238e0c1e35cc1eacaaa3cb9a0b3b9069214eb7ee96fa2b"
+        },
+        {
+          "action": "compile-python-bytecode",
+          "artifact": "coordinator.pyc",
+          "builder": "python-bytecode-v1",
+          "component": "coordinator",
+          "key": "1508a177e01bb74f97d62f367c71c5f7594f5763dade76bfebd61d271398b37b",
+          "source_sha256": "26bd910f4a5c502e1b7dd8942479450da3abd4114331228095ab66ff813bafbe"
+        },
+        {
+          "action": "test-component",
+          "component": "coordinator",
+          "key": "1508a177e01bb74f97d62f367c71c5f7594f5763dade76bfebd61d271398b37b",
+          "tests": "coordinator-v1"
+        },
+        {
+          "action": "publish-successor",
+          "artifact": "coordinator.pyc",
+          "component": "coordinator",
+          "key": "1508a177e01bb74f97d62f367c71c5f7594f5763dade76bfebd61d271398b37b"
+        }
+      ],
+      "order": [
+        "planner",
+        "proof",
+        "coordinator"
+      ],
+      "schema": "robausam-build-actions-v1"
+    },
+    "build_plan_sha256": "b9261ce29036f475a7501dcb8be7103e6c95b5a4bf9457cd507d060b76245f0a",
+    "components": {
+      "coordinator": {
+        "artifact_sha256": "43daef3a65bced5c0fc83533727d5761487e270770d804f0aaab165c83c9391a",
+        "bootstrap_receipt_key": "93e3bc4558dd28aeffe33bac3128a9cb36a5505525921acb288968365b084d1d"
+      },
+      "planner": {
+        "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+        "bootstrap_receipt_key": "e71894b8bcebaad722eb60db7f0f39810da969b1029dadc4ae0ac91360b93493"
+      },
+      "proof": {
+        "artifact_sha256": "063599516c9303ed2cbd21bdc7b01780cb7d0e209c6f53b13bdfaa0b1015b659",
+        "bootstrap_receipt_key": "7cea6f24168febe7abd7b216288bc82c60d60addcbb74d86776524ce58647682"
+      }
+    },
+    "coordinator_artifact_sha256": "43daef3a65bced5c0fc83533727d5761487e270770d804f0aaab165c83c9391a",
+    "coordinator_receipt_key": "93e3bc4558dd28aeffe33bac3128a9cb36a5505525921acb288968365b084d1d",
+    "expected_sha256": "d17dfde673769767312f274a0fa0fbc61e2b01c81d44a732b98633a7ffd24bd9",
+    "fixture_count": 424,
+    "fixture_sha256": "ef3757aa47c9a5136fe2ff996c63f02885263171d332fc424a9c7cdf13921f0e",
+    "generation": 2,
+    "host_executor_sha256": "e65dca9be7c7782e772a8fa46a22e444c0e55c4ecdc2fab2942632f74e3732d4",
+    "planner_build_keys": {
+      "coordinator": {
+        "build": "1508a177e01bb74f97d62f367c71c5f7594f5763dade76bfebd61d271398b37b",
+        "contract": "83546bf7d0b85ba6e124e13f97482d1c660edfc7256c9e6ad2fb46a3eb9f482f",
+        "integration": "64ea61c24b85a40329160b491dc8e2418a5a5c79283144f95cb2654af1f245ec",
+        "unit_verification": "1731d2bce298d38f78d1b013b79833e4d53db89068b944bbf3726cf497dcbaed"
+      },
+      "planner": {
+        "build": "4f145ca50d7042c8a77335e89f8613abe6b67be11b871879e610296315340fd7",
+        "contract": "894d98f982c3ffb97a2cfae6af780c80befe590da968b023d6bd14bf4863a6ff",
+        "integration": "8b30abb1cc865554f9f7c80f7b1a86ca7458bbdc875e84a47b3832b748c39714",
+        "unit_verification": "6bf3ace0ad4f87bacaf4e0421c64fec4d4d801e3877aaba6ce2a797c1a7f0064"
+      },
+      "proof": {
+        "build": "f6299047ea503abaa8238e0c1e35cc1eacaaa3cb9a0b3b9069214eb7ee96fa2b",
+        "contract": "87ce0ec4ba3305d165f7cee5be3e84a09aa4165be9782644008e5979355aea4c",
+        "integration": "be7280688571ba129f6914051b41b48741b3a4aa9df7617ae33f35ef80d671df",
+        "unit_verification": "f83a0fec1dabf8a47d9927f6f25d4e5d6ef0c3b29eddb582cb57242dd2946db5"
+      }
+    },
+    "planner_evidence": {
+      "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+      "matched_reference": true,
+      "mode": "generated-shadow",
+      "receipt_key": "e71894b8bcebaad722eb60db7f0f39810da969b1029dadc4ae0ac91360b93493"
+    },
+    "schema": "robausam-self-successor-v1",
+    "source_sha256": "26bd910f4a5c502e1b7dd8942479450da3abd4114331228095ab66ff813bafbe",
+    "stage1_sha256": "43daef3a65bced5c0fc83533727d5761487e270770d804f0aaab165c83c9391a",
+    "status": "stage1-planned-stage0-executed",
+    "successor_sha256": "43daef3a65bced5c0fc83533727d5761487e270770d804f0aaab165c83c9391a",
+    "trust_root_sha256": "a90596a6b5865f3c53284cb12375b305d082f1266009028b65fb36aa820ae248"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAOYPAdSSJNbCXGwjHPWle7/uGvEbhfYx8cWISUx5l734=\n-----END PUBLIC KEY-----\n",
+  "signature_hex": "7b75872381395f147d299a613ec3c7ae186d9258a3b32d4c155e830059d42b0ab02dd7f1a5a19b5960fb92f7815fc5ed3bc6266d90ad46e3c3de69b1722a850d",
+  "successor_output": "/tmp/robausam-coordinator-final.Oj4077/successor",
+  "successor_artifact_bytes": 6550,
+  "private_key": "deleted after signing",
+  "independent_checks": {
+    "ed25519_public_key_verification": true,
+    "successor_reexecuted": true,
+    "differential_cases": 424,
+    "differential_matches": 424,
+    "full_regression_tests": 32,
+    "full_regression_passed": true
+  },
+  "limitations": [
+    "Stage-0 CPython compiles the coordinator proposal; the generated coordinator directs the build but does not generate its own source or bytecode.",
+    "Stage-0 host executes the fixed allowlisted compile/test/publish actions. Generated plans cannot issue arbitrary commands or filesystem paths.",
+    "The proof component is verified as a compiler dependency; it does not formally prove list/graph coordinator semantics.",
+    "This is self-directed, reproducible successor building, not full self-hosting or an independent proof of English source fidelity."
+  ]
+}

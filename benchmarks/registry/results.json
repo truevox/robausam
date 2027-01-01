@@ -1,0 +1,60 @@
+{
+  "registered": 3,
+  "queries": {
+    "signature": [
+      0,
+      5,
+      10
+    ],
+    "nonnegative": [
+      0,
+      5,
+      10
+    ],
+    "at_least_7": [
+      10
+    ],
+    "exact_zero": [
+      0
+    ],
+    "exact_five": [
+      5
+    ],
+    "exact_ten": [
+      10
+    ],
+    "restricted_exact_zero": [
+      0,
+      5,
+      10
+    ],
+    "impossible": [],
+    "wrong_abi": []
+  },
+  "new_consumer": {
+    "inputs": [
+      -10,
+      0,
+      5,
+      6,
+      42
+    ],
+    "outputs": [
+      5,
+      5,
+      5,
+      6,
+      42
+    ],
+    "artifact_sha256": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+    "compile_calls": 0,
+    "llm_calls": 0
+  },
+  "adversarial": {
+    "modified_manifest": "rejected",
+    "invalid_signature": "rejected",
+    "modified_artifact": "rejected",
+    "revoked": "excluded"
+  },
+  "elapsed_ms": 5534.44
+}

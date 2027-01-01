@@ -1,0 +1,34 @@
+==== QUOD weak
+weak.quod(1,1): error: in choose: the contract accepts two different results for the same input: add ensures clauses until only the intended result is allowed, or declare the freedom with 'loose'
+    witness: x = 1, result_a = 1, result_b = 0
+rejected: 1 proof obligation(s) proved; 0 of 1 contract(s) determine their result, 1 underspecified; how the contracts are stated: 1 by properties
+exit=1
+==== QUOD loose
+loose.quod(1,1): warning: in choose: the 'loose' relation holds for any two results, whatever the ensures say: it declares every result acceptable, so the completeness check proves nothing. Say what two acceptable results have in common (for two indices of a maximum: xs[a] == xs[b]), or remove 'loose'
+verified: 1 proof obligation(s) proved; 1 of 1 contract(s) determine their result (1 of them up to a declared 'loose'); how the contracts are stated: 1 by properties; loose: choose (x = 2: 2 or 0)
+exit=0
+==== VERBOSE pair
+verify error [concept 'In' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [concept 'Pair' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [rule 'swap2' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [rule 'total' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+
+verification failed: 4 error(s)
+exit=1
+==== VERBOSE pair-bad
+verify error [concept 'In' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [concept 'Pair' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [rule 'swap2' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [rule 'swap2' / purity.reads] declared reads do not match logic; missing: [i.b]
+verify error [rule 'total' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+
+verification failed: 5 error(s)
+exit=1
+==== WASM
+verify error [concept 'In' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [concept 'Pair' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [rule 'swap2' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+verify error [rule 'total' / @source] cannot read 'aggregate_pair.intent': No such file or directory (os error 2)
+
+verification failed: 4 error(s)
+exit=1

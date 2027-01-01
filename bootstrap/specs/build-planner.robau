@@ -1,0 +1,20 @@
+# PURPOSE
+Compute exact, versioned dependency build and verification identities for Robausam blocks. Do not treat planned identities as verification receipts.
+
+# INPUT
+A JSON object with blocks (ordered list), toolchain, verification_policy, and integration_tests (default null). Each block has a unique string name, approved ir and contract JSON values, dependencies (ordered list of names, default empty), interface_only (subset of dependencies, default empty), and tests (JSON, default null). All dependency names must exist. Reject duplicate names, duplicate dependency declarations, unknown dependencies, interface_only names not listed as dependencies, and cycles. JSON values must be finite and serializable without NaN or Infinity. The input is already approved IR; this component does not translate or infer intent.
+
+# BLOCK digest
+For kind and value, serialize the JSON array ["robausam-key-v1", kind, value] with recursively sorted object keys, no optional whitespace, literal Unicode, UTF-8 encoding, and no nonfinite numbers. Return lowercase hexadecimal SHA-256 of the bytes. This preserves the existing v1 key format, not a general canonical JSON standard.
+
+# BLOCK plan
+Process dependency blocks before their callers. For each block, contract = digest("contract", [name, contract, toolchain]). For every dependency d, input[d] is ["interface", dependency.contract] if explicitly interface_only, otherwise ["coupled", dependency.build]. Build = digest("build", [name, ir, contract_key, input, toolchain]). Unit_verification = digest("unit-verification", [build, tests, verification_policy]). Integration = digest("integration", [build, unit_verification, mapping of dependency names to integration keys, integration_tests, verification_policy]). Return mapping from block names to the four named keys. Visiting root names in sorted order preserves deterministic traversal. Never generate an identity for an invalid graph.
+
+# BLOCK changes
+Given old and new key maps, for each of contract, build, unit_verification, integration, return sorted names present in new whose key changed or which were absent in old. Removed names are not returned by this v1 interface.
+
+# EFFECTS
+Pure computation. JSON stdin/stdout transport is the only I/O of the CLI adapter. No filesystem or network access, model calls, subprocesses, clocks, or randomness by the planner. No artifacts are authorized merely by matching a planned identity.
+
+# VERIFICATION
+Preserve the observable behavior of the existing handwritten v1 planner for well-typed JSON inputs within its supported size/depth. Reject invalid graphs and nonfinite values. Test independent fixed vectors, differential cases against the handwritten reference, and incremental invalidation behavior. The bootstrap reference remains separate. Resource limits and diagnostics are implementation policy, not a license to change key semantics.

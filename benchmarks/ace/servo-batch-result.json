@@ -1,0 +1,9 @@
+{
+  "model": "servo-qwen4",
+  "cases": 8,
+  "status": "failed",
+  "error_type": "TimeoutError",
+  "client_timeout_seconds": 100,
+  "score": null,
+  "note": "Gateway /models returned HTTP 200 and listed servo-qwen4 afterwards. No completion received; no model-quality conclusion. Server-side request termination was not established."
+}

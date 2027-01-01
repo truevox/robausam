@@ -1,0 +1,46 @@
+{
+  "blocks": {
+    "a": {
+      "cache": "hit",
+      "key": "1bf2d5af6eebcf8902933d45f37037a29a538fcdd54e6f9a10a70f8b8db62366",
+      "sha256": "8c556ce03f3bb9ee9e0aac8fab24da6125613d2084a5646908aa10e7cafe9c00",
+      "contract": "c0b49a5d891e2db70f4898bc3f2870a09a773670646586f9a1d6609e4357cace",
+      "unit_cases": 9
+    },
+    "b": {
+      "cache": "hit",
+      "key": "5109b36e59244bb8623e5ccac446a1d86935aa07a407287868ba155d5fb4873d",
+      "sha256": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+      "contract": "2a6d4072541a3a9858e89c10c308f38b10c999ceaecd557a68fb4bce1d81f5d4",
+      "unit_cases": 12
+    },
+    "glue": {
+      "cache": "hit",
+      "key": "777c6a0f60dda5d9b78ff8217abd7715d8878832a130abf7b5875b0669d3b462",
+      "sha256": "e3ba626268fe6afff4c55e843b0b750c0a2b3a84adc845ffd390587eac1bdbaf"
+    }
+  },
+  "linked": {
+    "cache": "hit",
+    "key": "53546b7057f7f06a59641f65b4eaf2da0d3b1503e509267a2080fcb7ac1aecd8",
+    "sha256": "f33ffb705717d0a727d2b74a8e20c09895c061f9d137248a9903164d033b8244",
+    "integration_cases": 12
+  },
+  "calls": {
+    "llm": 0,
+    "ape": 0,
+    "quod": 0,
+    "rustc": 0,
+    "cc_compile": 0,
+    "cc_link": 0,
+    "unit_cases": 0,
+    "integration_cases": 0
+  },
+  "input": -5,
+  "output": 5,
+  "thresholds": {
+    "a": 0,
+    "b": 5
+  },
+  "elapsed_ms": 97.21
+}

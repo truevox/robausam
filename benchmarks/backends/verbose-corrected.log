@@ -1,0 +1,15 @@
+==== VERBOSE pair
+verified: 2 concept(s), 2 rule(s); all proofs check out
+runtime error: input must be a JSON array
+exit=1
+==== VERBOSE pair-bad
+verify error [rule 'swap2' / purity.reads] declared reads do not match logic; missing: [i.b]
+
+verification failed: 1 error(s)
+exit=1
+verified: 2 concept(s), 2 rule(s); all proofs check out
+wasm error: unsupported expression in WASM backend
+wasm_exit=1
+verified: 2 concept(s), 2 rule(s); all proofs check out
+native codegen error: rich operations (collection/result/record/concat) not supported in native backend (use --run interpreter) — see CLAUDE.md, 'Two Execution Modes'
+native_exit=1

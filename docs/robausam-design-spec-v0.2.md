@@ -1,5 +1,7 @@
 # la Robausam. — Design Specification
 
+> Historical design: ACE replaced Lojban as the active IR on 2026-12-31. See [v0.3](robausam-design-spec-v0.3.md). Original text retained below.
+
 **A natural-language programming language with a formal Lojban intermediate representation, LLM compilation, and dual-model behavioral verification.**
 
 | | |

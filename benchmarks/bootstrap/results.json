@@ -1,0 +1,39 @@
+{
+  "receipt": {
+    "schema": "bootstrap-test-attestation-v1",
+    "spec_sha256": "36b488636faf9bf387717cd558a8be99b0440ffb156ba8c685db149ee0239bf7",
+    "proposal_sha256": "fc69492c9ce30a9bb232b41d0b01551270e1de838efce6a7a379bb8e1219bbd5",
+    "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+    "stage2_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+    "planner_key": "7260d41d0c3a1ba1fa2aa47dd8a8d59709de5b6998d9361416c34a6d22f86f8c",
+    "fixture_sha256": "a4e5ecc01d04ff1b55aef66b2b93a538df72d3b248a3e17017727539dd708ded",
+    "expected_sha256": "8f6b21cca4116b10df7dd6abea67bcff0eb1908441923fb58f6e25f3fac5cbcf",
+    "harness_sha256": "41bc1020c6c4c9daec24b680be096058d08806f4a435cc97ce51ddffea546d2a",
+    "cases": 615,
+    "stage1_pass": true,
+    "stage2_pass": true,
+    "self_plan_match": true,
+    "incremental_delta": {
+      "contract": [],
+      "build": [
+        "planner"
+      ],
+      "unit_verification": [
+        "planner"
+      ],
+      "integration": [
+        "cli",
+        "planner"
+      ]
+    },
+    "toolchain": {
+      "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+      "executable_sha256": "4703a3d15898c0b5d81c3f939e93bdd8ca6116342093fb160ab1e01860dd7d8b"
+    },
+    "limits": "differential and reproducibility evidence; no proof of arbitrary English fidelity, no self-hosted code generation"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAsjyU1u89ggTaJsISo91o1OzQtsq1MPvLypJmr0/44xM=\n-----END PUBLIC KEY-----\n",
+  "signature_hex": "d3e448a266565e21cba803c6fd4e957b85f94387d39596eaf13bb35bb4861eaef61355f6dbd7afdea5ba850f93a2619b97b43cf63a09dd0514a408566e323100",
+  "tampered_receipt": "rejected",
+  "elapsed_ms": 1226.14
+}
