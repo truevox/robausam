@@ -1,0 +1,63 @@
+{
+  "model": "vibe-reasoning",
+  "rows": [
+    {
+      "id": "sum",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    },
+    {
+      "id": "reverse_difference",
+      "elapsed_s": 135.1,
+      "proposal": null,
+      "status": "no_final_answer"
+    },
+    {
+      "id": "max",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    },
+    {
+      "id": "min",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    },
+    {
+      "id": "magnitude",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    },
+    {
+      "id": "exclusive_or",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    },
+    {
+      "id": "implication",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    },
+    {
+      "id": "floor_zero",
+      "elapsed_s": null,
+      "proposal": null,
+      "status": "not_attempted"
+    }
+  ],
+  "counts": {
+    "no_final_answer": 1,
+    "not_attempted": 7
+  },
+  "runtime_cases": 0,
+  "solver": {
+    "version": "Z3 version 4.12.1 - 64 bit",
+    "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+  },
+  "limitations": "Tiny synthetic reviewed contracts, restricted scalar expression grammar, not general code generation. No signed model artifacts."
+}

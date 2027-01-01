@@ -1,0 +1,1802 @@
+{
+  "model": "servo",
+  "rows": [
+    {
+      "id": "sum",
+      "elapsed_s": 7.29,
+      "proposal": "a + b",
+      "status": "verified",
+      "ast": [
+        "+",
+        "x0",
+        "x1"
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+            "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+            "result": "sat",
+            "witness": "((x0 0)\n (x1 0))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+            "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (+ x0 x1)))))))\n(check-sat)\n",
+            "sha256": "386882604fc31625b2f1d3ac407ab6e87d8da2ae25b4ff9a7bcf3f2b11028a0f",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (+ x0 x1)) (not (= (- y0 x0) x1))))\n(check-sat)\n",
+            "sha256": "3f03bb43e3ff3da2e7ec0977eecea851124886d8d1738be0bd6d68af18801a7b",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: int, b: int) -> int\n  requires -2147483648 <= a <= 2147483647\n  requires -2147483648 <= b <= 2147483647\n  ensures ((result - a) == b)\n  ensures -9223372036854775808 <= result <= 9223372036854775807\n{ (a + b) }\n",
+        "artifact_sha256": "99b104100336ffb9b24c71413ef4989990e1dff8c91832a3b45befd4aee92f40",
+        "runtime_cases": 49,
+        "inputs": [
+          [
+            -2147483648,
+            -2147483648
+          ],
+          [
+            -2147483648,
+            -2147483647
+          ],
+          [
+            -2147483648,
+            -1
+          ],
+          [
+            -2147483648,
+            0
+          ],
+          [
+            -2147483648,
+            1
+          ],
+          [
+            -2147483648,
+            2147483646
+          ],
+          [
+            -2147483648,
+            2147483647
+          ],
+          [
+            -2147483647,
+            -2147483648
+          ],
+          [
+            -2147483647,
+            -2147483647
+          ],
+          [
+            -2147483647,
+            -1
+          ],
+          [
+            -2147483647,
+            0
+          ],
+          [
+            -2147483647,
+            1
+          ],
+          [
+            -2147483647,
+            2147483646
+          ],
+          [
+            -2147483647,
+            2147483647
+          ],
+          [
+            -1,
+            -2147483648
+          ],
+          [
+            -1,
+            -2147483647
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            2147483646
+          ],
+          [
+            -1,
+            2147483647
+          ],
+          [
+            0,
+            -2147483648
+          ],
+          [
+            0,
+            -2147483647
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2147483646
+          ],
+          [
+            0,
+            2147483647
+          ],
+          [
+            1,
+            -2147483648
+          ],
+          [
+            1,
+            -2147483647
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2147483646
+          ],
+          [
+            1,
+            2147483647
+          ],
+          [
+            2147483646,
+            -2147483648
+          ],
+          [
+            2147483646,
+            -2147483647
+          ],
+          [
+            2147483646,
+            -1
+          ],
+          [
+            2147483646,
+            0
+          ],
+          [
+            2147483646,
+            1
+          ],
+          [
+            2147483646,
+            2147483646
+          ],
+          [
+            2147483646,
+            2147483647
+          ],
+          [
+            2147483647,
+            -2147483648
+          ],
+          [
+            2147483647,
+            -2147483647
+          ],
+          [
+            2147483647,
+            -1
+          ],
+          [
+            2147483647,
+            0
+          ],
+          [
+            2147483647,
+            1
+          ],
+          [
+            2147483647,
+            2147483646
+          ],
+          [
+            2147483647,
+            2147483647
+          ]
+        ],
+        "outputs": [
+          -4294967296,
+          -4294967295,
+          -2147483649,
+          -2147483648,
+          -2147483647,
+          -2,
+          -1,
+          -4294967295,
+          -4294967294,
+          -2147483648,
+          -2147483647,
+          -2147483646,
+          -1,
+          0,
+          -2147483649,
+          -2147483648,
+          -2,
+          -1,
+          0,
+          2147483645,
+          2147483646,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -2147483647,
+          -2147483646,
+          0,
+          1,
+          2,
+          2147483647,
+          2147483648,
+          -2,
+          -1,
+          2147483645,
+          2147483646,
+          2147483647,
+          4294967292,
+          4294967293,
+          -1,
+          0,
+          2147483646,
+          2147483647,
+          2147483648,
+          4294967293,
+          4294967294
+        ],
+        "expected": [
+          -4294967296,
+          -4294967295,
+          -2147483649,
+          -2147483648,
+          -2147483647,
+          -2,
+          -1,
+          -4294967295,
+          -4294967294,
+          -2147483648,
+          -2147483647,
+          -2147483646,
+          -1,
+          0,
+          -2147483649,
+          -2147483648,
+          -2,
+          -1,
+          0,
+          2147483645,
+          2147483646,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -2147483647,
+          -2147483646,
+          0,
+          1,
+          2,
+          2147483647,
+          2147483648,
+          -2,
+          -1,
+          2147483645,
+          2147483646,
+          2147483647,
+          4294967292,
+          4294967293,
+          -1,
+          0,
+          2147483646,
+          2147483647,
+          2147483648,
+          4294967293,
+          4294967294
+        ]
+      }
+    },
+    {
+      "id": "reverse_difference",
+      "elapsed_s": 2.17,
+      "proposal": "b - a",
+      "status": "verified",
+      "ast": [
+        "-",
+        "x1",
+        "x0"
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+            "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+            "result": "sat",
+            "witness": "((x0 0)\n (x1 0))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+            "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (- x1 x0)))))))\n(check-sat)\n",
+            "sha256": "19eb558b1d40621c4cfb70e7b43d9052e08f4f48dbbe949aaaeb6c850f594629",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (- x1 x0)) (not (= (+ y0 x0) x1))))\n(check-sat)\n",
+            "sha256": "111c4af3d3f00f4e35585fe5c75536d8420c7ae85d5c506605af4791dd743b6f",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: int, b: int) -> int\n  requires -2147483648 <= a <= 2147483647\n  requires -2147483648 <= b <= 2147483647\n  ensures ((result + a) == b)\n  ensures -9223372036854775808 <= result <= 9223372036854775807\n{ (b - a) }\n",
+        "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817",
+        "runtime_cases": 49,
+        "inputs": [
+          [
+            -2147483648,
+            -2147483648
+          ],
+          [
+            -2147483648,
+            -2147483647
+          ],
+          [
+            -2147483648,
+            -1
+          ],
+          [
+            -2147483648,
+            0
+          ],
+          [
+            -2147483648,
+            1
+          ],
+          [
+            -2147483648,
+            2147483646
+          ],
+          [
+            -2147483648,
+            2147483647
+          ],
+          [
+            -2147483647,
+            -2147483648
+          ],
+          [
+            -2147483647,
+            -2147483647
+          ],
+          [
+            -2147483647,
+            -1
+          ],
+          [
+            -2147483647,
+            0
+          ],
+          [
+            -2147483647,
+            1
+          ],
+          [
+            -2147483647,
+            2147483646
+          ],
+          [
+            -2147483647,
+            2147483647
+          ],
+          [
+            -1,
+            -2147483648
+          ],
+          [
+            -1,
+            -2147483647
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            2147483646
+          ],
+          [
+            -1,
+            2147483647
+          ],
+          [
+            0,
+            -2147483648
+          ],
+          [
+            0,
+            -2147483647
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2147483646
+          ],
+          [
+            0,
+            2147483647
+          ],
+          [
+            1,
+            -2147483648
+          ],
+          [
+            1,
+            -2147483647
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2147483646
+          ],
+          [
+            1,
+            2147483647
+          ],
+          [
+            2147483646,
+            -2147483648
+          ],
+          [
+            2147483646,
+            -2147483647
+          ],
+          [
+            2147483646,
+            -1
+          ],
+          [
+            2147483646,
+            0
+          ],
+          [
+            2147483646,
+            1
+          ],
+          [
+            2147483646,
+            2147483646
+          ],
+          [
+            2147483646,
+            2147483647
+          ],
+          [
+            2147483647,
+            -2147483648
+          ],
+          [
+            2147483647,
+            -2147483647
+          ],
+          [
+            2147483647,
+            -1
+          ],
+          [
+            2147483647,
+            0
+          ],
+          [
+            2147483647,
+            1
+          ],
+          [
+            2147483647,
+            2147483646
+          ],
+          [
+            2147483647,
+            2147483647
+          ]
+        ],
+        "outputs": [
+          0,
+          1,
+          2147483647,
+          2147483648,
+          2147483649,
+          4294967294,
+          4294967295,
+          -1,
+          0,
+          2147483646,
+          2147483647,
+          2147483648,
+          4294967293,
+          4294967294,
+          -2147483647,
+          -2147483646,
+          0,
+          1,
+          2,
+          2147483647,
+          2147483648,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -2147483649,
+          -2147483648,
+          -2,
+          -1,
+          0,
+          2147483645,
+          2147483646,
+          -4294967294,
+          -4294967293,
+          -2147483647,
+          -2147483646,
+          -2147483645,
+          0,
+          1,
+          -4294967295,
+          -4294967294,
+          -2147483648,
+          -2147483647,
+          -2147483646,
+          -1,
+          0
+        ],
+        "expected": [
+          0,
+          1,
+          2147483647,
+          2147483648,
+          2147483649,
+          4294967294,
+          4294967295,
+          -1,
+          0,
+          2147483646,
+          2147483647,
+          2147483648,
+          4294967293,
+          4294967294,
+          -2147483647,
+          -2147483646,
+          0,
+          1,
+          2,
+          2147483647,
+          2147483648,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -2147483649,
+          -2147483648,
+          -2,
+          -1,
+          0,
+          2147483645,
+          2147483646,
+          -4294967294,
+          -4294967293,
+          -2147483647,
+          -2147483646,
+          -2147483645,
+          0,
+          1,
+          -4294967295,
+          -4294967294,
+          -2147483648,
+          -2147483647,
+          -2147483646,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "max",
+      "elapsed_s": 2.94,
+      "proposal": "a if a >= b else b",
+      "status": "verified",
+      "ast": [
+        "ite",
+        [
+          ">=",
+          "x0",
+          "x1"
+        ],
+        "x0",
+        "x1"
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+            "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+            "result": "sat",
+            "witness": "((x0 0)\n (x1 0))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+            "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (>= x0 x1) x0 x1)))))))\n(check-sat)\n",
+            "sha256": "4e2ff8a9d0c857d30a148e70b5a9e95de3488e0705fc8e71a1f3c5be8429fc70",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (>= x0 x1) x0 x1)) (not (and (>= y0 x0) (>= y0 x1) (or (= y0 x0) (= y0 x1))))))\n(check-sat)\n",
+            "sha256": "160c18ff42d719adec93650b836b3d269bd755be100221253104b609da229a4d",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (4 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: int, b: int) -> int\n  requires -2147483648 <= a <= 2147483647\n  requires -2147483648 <= b <= 2147483647\n  ensures (result >= a)\n  ensures (result >= b)\n  ensures ((result == a) || (result == b))\n  ensures -9223372036854775808 <= result <= 9223372036854775807\n{ if (a >= b) { a } else { b } }\n",
+        "artifact_sha256": "918496d73c2fdae59f7852bf6bb43dbf022fb61bb20d186593f310edc3316ad1",
+        "runtime_cases": 49,
+        "inputs": [
+          [
+            -2147483648,
+            -2147483648
+          ],
+          [
+            -2147483648,
+            -2147483647
+          ],
+          [
+            -2147483648,
+            -1
+          ],
+          [
+            -2147483648,
+            0
+          ],
+          [
+            -2147483648,
+            1
+          ],
+          [
+            -2147483648,
+            2147483646
+          ],
+          [
+            -2147483648,
+            2147483647
+          ],
+          [
+            -2147483647,
+            -2147483648
+          ],
+          [
+            -2147483647,
+            -2147483647
+          ],
+          [
+            -2147483647,
+            -1
+          ],
+          [
+            -2147483647,
+            0
+          ],
+          [
+            -2147483647,
+            1
+          ],
+          [
+            -2147483647,
+            2147483646
+          ],
+          [
+            -2147483647,
+            2147483647
+          ],
+          [
+            -1,
+            -2147483648
+          ],
+          [
+            -1,
+            -2147483647
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            2147483646
+          ],
+          [
+            -1,
+            2147483647
+          ],
+          [
+            0,
+            -2147483648
+          ],
+          [
+            0,
+            -2147483647
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2147483646
+          ],
+          [
+            0,
+            2147483647
+          ],
+          [
+            1,
+            -2147483648
+          ],
+          [
+            1,
+            -2147483647
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2147483646
+          ],
+          [
+            1,
+            2147483647
+          ],
+          [
+            2147483646,
+            -2147483648
+          ],
+          [
+            2147483646,
+            -2147483647
+          ],
+          [
+            2147483646,
+            -1
+          ],
+          [
+            2147483646,
+            0
+          ],
+          [
+            2147483646,
+            1
+          ],
+          [
+            2147483646,
+            2147483646
+          ],
+          [
+            2147483646,
+            2147483647
+          ],
+          [
+            2147483647,
+            -2147483648
+          ],
+          [
+            2147483647,
+            -2147483647
+          ],
+          [
+            2147483647,
+            -1
+          ],
+          [
+            2147483647,
+            0
+          ],
+          [
+            2147483647,
+            1
+          ],
+          [
+            2147483647,
+            2147483646
+          ],
+          [
+            2147483647,
+            2147483647
+          ]
+        ],
+        "outputs": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -2147483647,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2147483646,
+          2147483647,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647
+        ],
+        "expected": [
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -2147483647,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          -1,
+          -1,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2147483646,
+          2147483647,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2147483646,
+          2147483647,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483646,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647,
+          2147483647
+        ]
+      }
+    },
+    {
+      "id": "min",
+      "elapsed_s": 2.14,
+      "proposal": "a if a <= b else b",
+      "status": "verified",
+      "ast": [
+        "ite",
+        [
+          "<=",
+          "x0",
+          "x1"
+        ],
+        "x0",
+        "x1"
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+            "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+            "result": "sat",
+            "witness": "((x0 0)\n (x1 0))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+            "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (<= x0 x1) x0 x1)))))))\n(check-sat)\n",
+            "sha256": "596197d13e98815dbd7e5dffecb950e3157b9879459a598c5257ac598a74083a",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (<= x0 x1) x0 x1)) (not (and (<= y0 x0) (<= y0 x1) (or (= y0 x0) (= y0 x1))))))\n(check-sat)\n",
+            "sha256": "c9c2179d28ab54ed6b27aa0e794b5a275adaa90ab2c0150dd00cdd8fac288858",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (4 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: int, b: int) -> int\n  requires -2147483648 <= a <= 2147483647\n  requires -2147483648 <= b <= 2147483647\n  ensures (result <= a)\n  ensures (result <= b)\n  ensures ((result == a) || (result == b))\n  ensures -9223372036854775808 <= result <= 9223372036854775807\n{ if (a <= b) { a } else { b } }\n",
+        "artifact_sha256": "8ee49914dfb6226e0fbf6dcf561e19f5e5f4f313a5a3a5f121e1713affe5dfd8",
+        "runtime_cases": 49,
+        "inputs": [
+          [
+            -2147483648,
+            -2147483648
+          ],
+          [
+            -2147483648,
+            -2147483647
+          ],
+          [
+            -2147483648,
+            -1
+          ],
+          [
+            -2147483648,
+            0
+          ],
+          [
+            -2147483648,
+            1
+          ],
+          [
+            -2147483648,
+            2147483646
+          ],
+          [
+            -2147483648,
+            2147483647
+          ],
+          [
+            -2147483647,
+            -2147483648
+          ],
+          [
+            -2147483647,
+            -2147483647
+          ],
+          [
+            -2147483647,
+            -1
+          ],
+          [
+            -2147483647,
+            0
+          ],
+          [
+            -2147483647,
+            1
+          ],
+          [
+            -2147483647,
+            2147483646
+          ],
+          [
+            -2147483647,
+            2147483647
+          ],
+          [
+            -1,
+            -2147483648
+          ],
+          [
+            -1,
+            -2147483647
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            2147483646
+          ],
+          [
+            -1,
+            2147483647
+          ],
+          [
+            0,
+            -2147483648
+          ],
+          [
+            0,
+            -2147483647
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2147483646
+          ],
+          [
+            0,
+            2147483647
+          ],
+          [
+            1,
+            -2147483648
+          ],
+          [
+            1,
+            -2147483647
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2147483646
+          ],
+          [
+            1,
+            2147483647
+          ],
+          [
+            2147483646,
+            -2147483648
+          ],
+          [
+            2147483646,
+            -2147483647
+          ],
+          [
+            2147483646,
+            -1
+          ],
+          [
+            2147483646,
+            0
+          ],
+          [
+            2147483646,
+            1
+          ],
+          [
+            2147483646,
+            2147483646
+          ],
+          [
+            2147483646,
+            2147483647
+          ],
+          [
+            2147483647,
+            -2147483648
+          ],
+          [
+            2147483647,
+            -2147483647
+          ],
+          [
+            2147483647,
+            -1
+          ],
+          [
+            2147483647,
+            0
+          ],
+          [
+            2147483647,
+            1
+          ],
+          [
+            2147483647,
+            2147483646
+          ],
+          [
+            2147483647,
+            2147483647
+          ]
+        ],
+        "outputs": [
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483648,
+          -2147483647,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          1,
+          1,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483646,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ],
+        "expected": [
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483648,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483647,
+          -2147483648,
+          -2147483647,
+          -1,
+          -1,
+          -1,
+          -1,
+          -1,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          1,
+          1,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483646,
+          -2147483648,
+          -2147483647,
+          -1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ]
+      }
+    },
+    {
+      "id": "magnitude",
+      "elapsed_s": 4.31,
+      "proposal": "a if a >= 0 else -a",
+      "status": "verified",
+      "ast": [
+        "ite",
+        [
+          ">=",
+          "x0",
+          0
+        ],
+        "x0",
+        [
+          "-",
+          0,
+          "x0"
+        ]
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) true))\n(check-sat)\n",
+            "sha256": "13d27dde6ecfae1d3f32139dfa90ff351f07c0c28756ce158eff0360f09e00de",
+            "result": "sat",
+            "witness": "((x0 (- 2147483648)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) true) (not true)))\n(check-sat)\n",
+            "sha256": "4b7220542b901b79833711361abf82ef6acc833ba0916a91da4a45b496aeb54c",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (>= x0 0) x0 (- 0 x0))))))))\n(check-sat)\n",
+            "sha256": "a94b5edea6e39af2b3a994134eec1cf04d07ede5d46c70aad6c26af50e369394",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (>= x0 0) x0 (- 0 x0))) (not (and (>= y0 0) (or (= y0 x0) (= (+ y0 x0) 0))))))\n(check-sat)\n",
+            "sha256": "db88d914c3cf68f04ce16fddde501448cebca856fc91925f3138e6331856610e",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: int) -> int\n  requires -2147483648 <= a <= 2147483647\n  ensures (result >= 0)\n  ensures ((result == a) || ((result + a) == 0))\n{ if (a >= 0) { a } else { (0 - a) } }\n",
+        "artifact_sha256": "60d963a990407004bd572e166427e92f4dcd63db2d9d46703ec0d8553b99d38e",
+        "runtime_cases": 7,
+        "inputs": [
+          [
+            -2147483648
+          ],
+          [
+            -2147483647
+          ],
+          [
+            -1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2147483646
+          ],
+          [
+            2147483647
+          ]
+        ],
+        "outputs": [
+          2147483648,
+          2147483647,
+          1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ],
+        "expected": [
+          2147483648,
+          2147483647,
+          1,
+          0,
+          1,
+          2147483646,
+          2147483647
+        ]
+      }
+    },
+    {
+      "id": "exclusive_or",
+      "elapsed_s": 4.79,
+      "proposal": "a != b",
+      "status": "verified",
+      "ast": [
+        "!=",
+        "x0",
+        "x1"
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true true))\n(check-sat)\n",
+            "sha256": "b0ff798ae0dde4b20a84c98ca6474e2af55fb493efa705f78c43c004a31fc16a",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 false))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not true)))\n(check-sat)\n",
+            "sha256": "a6ede1204dd37b055a94d8ec0ec9ef9ae4e0d178776d033bd7ac705e53d18b7f",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not (exists ((y0 Bool)) (and true (= y0 (distinct x0 x1)))))))\n(check-sat)\n",
+            "sha256": "5ef317903897e3ae8de6ced0a4c910245c32d79013205d6d3d0e33d2510e33bf",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true true) true true (= y0 (distinct x0 x1)) (not (and (=> (= x0 x1) (not y0)) (=> (distinct x0 x1) y0)))))\n(check-sat)\n",
+            "sha256": "89a08ae6b7f56f19a8b88cceea7bbc1b37aaf27f77c1d2f08306dfe32f031141",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: bool, b: bool) -> bool\n  ensures ((a == b) ==> (!result))\n  ensures ((a != b) ==> result)\n{ (a != b) }\n",
+        "artifact_sha256": "ab2ce7e2e25e01ca5c7009cc268f1af619e644d6fdefba43d11852d58df32cae",
+        "runtime_cases": 4,
+        "inputs": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "outputs": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "expected": [
+          false,
+          true,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "id": "implication",
+      "elapsed_s": 2.86,
+      "proposal": "b if a else False",
+      "status": "contract_incompatible",
+      "ast": [
+        "ite",
+        "x0",
+        "x1",
+        false
+      ],
+      "compatibility": {
+        "status": "incompatible",
+        "reason": "candidate permits a forbidden output",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true true))\n(check-sat)\n",
+            "sha256": "b0ff798ae0dde4b20a84c98ca6474e2af55fb493efa705f78c43c004a31fc16a",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 false))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not true)))\n(check-sat)\n",
+            "sha256": "a6ede1204dd37b055a94d8ec0ec9ef9ae4e0d178776d033bd7ac705e53d18b7f",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not (exists ((y0 Bool)) (and true (= y0 (ite x0 x1 false)))))))\n(check-sat)\n",
+            "sha256": "bdba0c17499c50b4a83aac727a5a4e5e537595ff2fb4de03ba684f4b438d7ffa",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true true) true true (= y0 (ite x0 x1 false)) (not (and (=> (and x0 (not x1)) (not y0)) (=> (or (not x0) x1) y0)))))\n(check-sat)\n",
+            "sha256": "1ab549abf36ad432c6d4bf043a86d3ac8edeb37d432be69b81bfcde86e419e3e",
+            "result": "sat",
+            "witness": "((x0 false)\n (x1 false)\n (y0 false))",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      }
+    },
+    {
+      "id": "floor_zero",
+      "elapsed_s": 7.11,
+      "proposal": "a if a >= 0 else 0",
+      "status": "verified",
+      "ast": [
+        "ite",
+        [
+          ">=",
+          "x0",
+          0
+        ],
+        "x0",
+        0
+      ],
+      "compatibility": {
+        "status": "compatible",
+        "reason": "contract implication established; implementation evidence required separately",
+        "obligations": [
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+            "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+            "result": "sat",
+            "witness": "((x0 (- 9223372036854775808)))",
+            "name": "request_nonempty",
+            "expected": "sat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+            "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+            "result": "unsat",
+            "name": "precondition_coverage",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (>= x0 0) x0 0)))))))\n(check-sat)\n",
+            "sha256": "7ddd26cce70239956b9e8ad135209ba6ad8cdf0310883c6917ff008beb1a4cb8",
+            "result": "unsat",
+            "name": "candidate_totality",
+            "expected": "unsat"
+          },
+          {
+            "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (>= x0 0) x0 0)) (not (and (=> (< x0 0) (= y0 0)) (=> (>= x0 0) (= y0 x0))))))\n(check-sat)\n",
+            "sha256": "8073fff7393b74179c2f9eb9b8ff776aae1ad1acffd82076b42ed67825194df1",
+            "result": "unsat",
+            "name": "postcondition_implication",
+            "expected": "unsat"
+          }
+        ],
+        "solver": {
+          "version": "Z3 version 4.12.1 - 64 bit",
+          "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+        }
+      },
+      "native": {
+        "status": "verified",
+        "proof": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)",
+        "quod": "fn capability(a: int) -> int\n  requires -9223372036854775808 <= a <= 9223372036854775807\n  ensures ((a < 0) ==> (result == 0))\n  ensures ((a >= 0) ==> (result == a))\n{ if (a >= 0) { a } else { 0 } }\n",
+        "artifact_sha256": "a879e1ad56e628bc817a386527935ca39d2e5c602979c29a543d17d718caa949",
+        "runtime_cases": 7,
+        "inputs": [
+          [
+            -9223372036854775808
+          ],
+          [
+            -9223372036854775807
+          ],
+          [
+            -1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            9223372036854775806
+          ],
+          [
+            9223372036854775807
+          ]
+        ],
+        "outputs": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9223372036854775806,
+          9223372036854775807
+        ],
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          9223372036854775806,
+          9223372036854775807
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "contract_incompatible": 1,
+    "verified": 7
+  },
+  "runtime_cases": 214,
+  "solver": {
+    "version": "Z3 version 4.12.1 - 64 bit",
+    "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+  },
+  "limitations": "Tiny synthetic reviewed contracts, restricted scalar expression grammar, not general code generation. No signed model artifacts."
+}

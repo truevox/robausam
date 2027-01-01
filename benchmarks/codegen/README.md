@@ -1,0 +1,20 @@
+# Formal contract-to-code pilot — 2026-12-31 local / 2027-01-01 UTC
+
+Eight hand-reviewed pure scalar specifications and the common constrained expression prompt were frozen before inference at b8ccc3e. Models receive only input/output types and pre/postconditions; reference bodies are withheld. They synthesize expressions, not select supplied implementations. The grammar admits variables, tiny integer and Boolean literals, arithmetic, comparisons, Boolean connectives and conditional expressions. No arbitrary Python execution: AST parser validates a restricted subset, typed lowering checks variable scope and types, and Z3 checks totality and implication against the original contract on its bounded domain. Only compatible candidates proceed to real Quodlang proof/Rust code generation, native compilation and independent sandboxed runtime oracle. Reject non-final output, unsupported AST, solver uncertainty, proof warnings/errors and runtime failures. No artifact signed or added to a production registry.
+
+## Results
+
+| Model and configuration | Attempted | Final expressions | Verified native implementations | Runtime checks | Median request latency |
+|---|---:|---:|---:|---:|---:|
+| VibeThinker-3B Q4_K_M CPU, grammar constrained | 8 | 0 | 0 | 0 | 10.05s |
+| Servo Qwen4, grammar constrained, thinking disabled | 8 | 8 | 7 | 214/214 | 3.625s |
+
+VibeThinker generated repetitive incomplete expressions and hit the 96-token cap on all eight; no final implementations accepted. Servo generated addition, reverse difference, max, min, magnitude, XOR, and floor-zero correctly; actual Z3 and Quod proofs and Rust native boundary tests passed. Boolean implication candidate `b if a else False` rejected by Z3, witness a=false, b=false, result=false (required true). A single counterexample-guided Servo retry returned `---a if a else b`, rejected by type checker; 39.38s elapsed during overlap with isolated CPU Vibe reasoning trial, not a controlled throughput measurement. No reference solution supplied. Seven other cases not attempted in repair report.
+
+Separate Vibe user-only native sampled reasoning smoke test (temperature 1.0, top_p .95, top_k disabled, seed 42, max 1024 output tokens) on reverse subtraction timed out at 135.1s without completed answer. This uses vendor sampling guidance but much shorter reasoning budget and a quantized llama.cpp backend, not vendor benchmark configuration. No quality score inferred for incomplete attempts. Both isolated Vibe workers stopped; no GPU offload, no production configuration changes. Comparison uses different model architectures, quantization and inference placement; tiny corpus, one attempt each, no claim about general model quality. 25/25 regression tests with actual APE and Z3; eight reference proof self-checks, wrong operand order/min-vs-max/implication and unsafe or unsupported syntax rejected. Model file retained at /opt/robausam-vibethinker-eval on CT211, pinned hash as in prior fidelity docs.
+
+## Recommendation
+
+Do not promote VibeThinker as a low-latency scalar code-generation specialist on these results. Servo is a promising restricted contract-to-code proposer; deterministic proof and runtime gates remain mandatory, even for retries. Simple scalar tasks are also amenable to symbolic synthesis without an LLM; compare that baseline before expanding model dependencies. More complex data structures, effects, general source fidelity, durable artifact signing and immutable execution remain separate unsolved work. Vendor model usage: https://huggingface.co/WeiboAI/VibeThinker-3B.
+
+Reproduction: run `probe.py --host <authorized CT211 SSH host> --model vibe|servo --out <result.json>`, `reason_probe.py --host <host> --out <result.json>`, `repair_probe.py --host <host> --evaluation <servo-evaluation.json> --out <result.json>`; evaluate each with `evaluate.py --input <result.json> --out <evaluation.json> --quod /absolute/quod-release --rust /absolute/rust-wrapper`. All generated binaries are disposable. No vectors.

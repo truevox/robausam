@@ -1,0 +1,40 @@
+{
+  "model": "servo-repair",
+  "mode": "one Z3 counterexample-guided retry",
+  "original": "b if a else False",
+  "counterexample": "((x0 false)\n (x1 false)\n (y0 false))",
+  "events": [
+    {
+      "type": "ready",
+      "model": "servo-qwen4"
+    },
+    {
+      "type": "result",
+      "id": "implication",
+      "role": "codegen",
+      "content": "---a if a else b",
+      "finish": "stop",
+      "served_model": "servo-qwen4",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 203,
+        "total_tokens": 210,
+        "prompt_tokens_details": {
+          "cached_tokens": 13
+        }
+      },
+      "timings": {
+        "cache_n": 13,
+        "prompt_n": 190,
+        "prompt_ms": 24220.244,
+        "prompt_per_token_ms": 127.47496842105262,
+        "prompt_per_second": 7.84467736988942,
+        "predicted_n": 7,
+        "predicted_ms": 15133.804,
+        "predicted_per_token_ms": 2522.3006666666665,
+        "predicted_per_second": 0.39646344038815357
+      },
+      "elapsed_s": 39.38
+    }
+  ]
+}

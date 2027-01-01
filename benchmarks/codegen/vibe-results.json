@@ -1,0 +1,279 @@
+{
+  "model": "vibe",
+  "mode": "grammar-constrained expression synthesis, greedy, max 96 tokens",
+  "events": [
+    {
+      "type": "ready",
+      "startup_s": 2.05,
+      "model_sha256": "6b2d4e6983180dd2d02396686fb0bbeaecad2a47193ec78e011254ee6f7207cc",
+      "flags": [
+        "/opt/llama-moe-cache-eval-34224/build/bin/llama-server",
+        "-m",
+        "/opt/robausam-vibethinker-eval/VibeThinker-3B.Q4_K_M.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "15983",
+        "--alias",
+        "vibethinker-eval",
+        "--device",
+        "none",
+        "-ngl",
+        "0",
+        "--no-op-offload",
+        "--fit",
+        "off",
+        "-c",
+        "2048",
+        "-np",
+        "1",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "--no-webui",
+        "--reasoning-format",
+        "none"
+      ],
+      "llama_version": "version: 1.2.0-dev (build 1, commit b75a848)\nbuilt with GNU 13.3.0 for Linux x86_64"
+    },
+    {
+      "type": "result",
+      "id": "sum",
+      "role": "codegen",
+      "content": "-1 or 0 or 1 - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a - b - a -",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 131,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 131,
+        "prompt_ms": 2143.528,
+        "prompt_per_token_ms": 16.362809160305343,
+        "prompt_per_second": 61.11420051429233,
+        "predicted_n": 96,
+        "predicted_ms": 10360.561,
+        "predicted_per_token_ms": 109.05853684210526,
+        "predicted_per_second": 9.169387642232888
+      },
+      "elapsed_s": 12.51
+    },
+    {
+      "type": "result",
+      "id": "reverse_difference",
+      "role": "codegen",
+      "content": "-1 or 0 or 1 - a - b - 0 or 1 or 2 - (a - b) - (a > b) - (b > a) - 2 - (a < b) - 1 - (a == b) - 0 - (a > b) - 1 - (b > a) - 2 - (a < b) - 1 - (a == b) -",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 131,
+        "total_tokens": 227,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "timings": {
+        "cache_n": 121,
+        "prompt_n": 10,
+        "prompt_ms": 329.977,
+        "prompt_per_token_ms": 32.997699999999995,
+        "prompt_per_second": 30.30514247962737,
+        "predicted_n": 96,
+        "predicted_ms": 9819.678,
+        "predicted_per_token_ms": 103.36503157894737,
+        "predicted_per_second": 9.674451646988832
+      },
+      "elapsed_s": 10.15
+    },
+    {
+      "type": "result",
+      "id": "max",
+      "role": "codegen",
+      "content": "-1 or 0 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2 - 2",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 143,
+        "total_tokens": 239,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "timings": {
+        "cache_n": 121,
+        "prompt_n": 22,
+        "prompt_ms": 410.061,
+        "prompt_per_token_ms": 18.639136363636364,
+        "prompt_per_second": 53.6505544297068,
+        "predicted_n": 96,
+        "predicted_ms": 7919.93,
+        "predicted_per_token_ms": 83.36768421052632,
+        "predicted_per_second": 11.995055511854272
+      },
+      "elapsed_s": 8.33
+    },
+    {
+      "type": "result",
+      "id": "min",
+      "role": "codegen",
+      "content": "-1 or 0 or 2 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1 or 0 or 1",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 143,
+        "total_tokens": 239,
+        "prompt_tokens_details": {
+          "cached_tokens": 121
+        }
+      },
+      "timings": {
+        "cache_n": 121,
+        "prompt_n": 22,
+        "prompt_ms": 463.738,
+        "prompt_per_token_ms": 21.079,
+        "prompt_per_second": 47.44058067270743,
+        "predicted_n": 96,
+        "predicted_ms": 10640.861,
+        "predicted_per_token_ms": 112.00906315789474,
+        "predicted_per_second": 8.927848977634422
+      },
+      "elapsed_s": 11.11
+    },
+    {
+      "type": "result",
+      "id": "magnitude",
+      "role": "codegen",
+      "content": "-1 or 2 - 2 - a == 0 and (a > 0 or b < 0) and (a <= b or a > b) and (b > a or b < a) and (a == 0 or b == 0) and (a + b >= 0 or a >= -b) and (a - b >= 0 or a <= b) and (a + b <= 0 or a",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 138,
+        "total_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 95
+        }
+      },
+      "timings": {
+        "cache_n": 95,
+        "prompt_n": 43,
+        "prompt_ms": 887.403,
+        "prompt_per_token_ms": 20.63727906976744,
+        "prompt_per_second": 48.45600026143702,
+        "predicted_n": 96,
+        "predicted_ms": 9058.778,
+        "predicted_per_token_ms": 95.35555789473685,
+        "predicted_per_second": 10.487065694732777
+      },
+      "elapsed_s": 9.95
+    },
+    {
+      "type": "result",
+      "id": "exclusive_or",
+      "role": "codegen",
+      "content": "-1 or 2 - 1 == 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or 2 - 1 == 2 - 1 or 2 - 1 or ",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 135,
+        "total_tokens": 231,
+        "prompt_tokens_details": {
+          "cached_tokens": 92
+        }
+      },
+      "timings": {
+        "cache_n": 92,
+        "prompt_n": 43,
+        "prompt_ms": 701.64,
+        "prompt_per_token_ms": 16.31720930232558,
+        "prompt_per_second": 61.28498945328088,
+        "predicted_n": 96,
+        "predicted_ms": 7646.387,
+        "predicted_per_token_ms": 80.48828421052632,
+        "predicted_per_second": 12.42416843405912
+      },
+      "elapsed_s": 8.36
+    },
+    {
+      "type": "result",
+      "id": "implication",
+      "role": "codegen",
+      "content": "-1 or 2 - 1 == 2 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - 0 - 1 - ",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 136,
+        "total_tokens": 232,
+        "prompt_tokens_details": {
+          "cached_tokens": 113
+        }
+      },
+      "timings": {
+        "cache_n": 113,
+        "prompt_n": 23,
+        "prompt_ms": 402.02,
+        "prompt_per_token_ms": 17.479130434782608,
+        "prompt_per_second": 57.211084025670374,
+        "predicted_n": 96,
+        "predicted_ms": 8060.013,
+        "predicted_per_token_ms": 84.84224210526315,
+        "predicted_per_second": 11.786581485662616
+      },
+      "elapsed_s": 8.47
+    },
+    {
+      "type": "result",
+      "id": "floor_zero",
+      "role": "codegen",
+      "content": "-1 or 0 if a < 0 else a if a < 0 else a - 0 or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a < 0 else a or 0 if a <",
+      "reasoning_chars": 0,
+      "finish": "length",
+      "served_model": "vibethinker-eval",
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 139,
+        "total_tokens": 235,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        }
+      },
+      "timings": {
+        "cache_n": 93,
+        "prompt_n": 46,
+        "prompt_ms": 774.907,
+        "prompt_per_token_ms": 16.84580434782609,
+        "prompt_per_second": 59.36196214513483,
+        "predicted_n": 96,
+        "predicted_ms": 9512.34,
+        "predicted_per_token_ms": 100.1298947368421,
+        "predicted_per_second": 9.987027377070206
+      },
+      "elapsed_s": 10.3
+    },
+    {
+      "type": "cleanup",
+      "server_stopped": true,
+      "wall_s": 81.79
+    }
+  ],
+  "exit_code": 0
+}

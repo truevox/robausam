@@ -58,7 +58,7 @@ def main():
 	for n in ('input','out','quod','rust'):p.add_argument('--'+n,type=Path,required=True)
 	a=p.parse_args();s=Solver(a.quod/'z3');cases=json.loads((HERE/'corpus.json').read_text());r=json.loads(a.input.read_text());events={e['id']:e for e in r['events'] if e['type']=='result'};rows=[]
 	for c in cases:
-		e=events.get(c['id'],{});row={'id':c['id'],'elapsed_s':e.get('elapsed_s'),'proposal':e.get('content'),'status':'no_final_answer'}
+		e=events.get(c['id'],{});row={'id':c['id'],'elapsed_s':e.get('elapsed_s'),'proposal':e.get('content'),'status':'no_final_answer' if e else 'not_attempted'}
 		if e.get('finish')=='stop' and isinstance(e.get('content'),str):
 			try:
 				body=lower(e['content']);row['ast']=body;pr=proof(c,body,s);row['compatibility']=pr;row['status']='contract_'+pr['status']
