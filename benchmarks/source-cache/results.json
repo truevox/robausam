@@ -1,0 +1,84 @@
+{
+  "runs": [
+    {
+      "state": "miss",
+      "key": "34ce7782e3d9c562034817b9426ff3b8d7b6ea46ee643314434ba05affdb3d2a",
+      "calls": {
+        "ape": 1,
+        "solver": 12,
+        "llm": 0,
+        "compiler": 0
+      },
+      "output": [
+        -5
+      ],
+      "elapsed_ms": 1223.69,
+      "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817"
+    },
+    {
+      "state": "hit",
+      "key": "34ce7782e3d9c562034817b9426ff3b8d7b6ea46ee643314434ba05affdb3d2a",
+      "calls": {
+        "ape": 0,
+        "solver": 0,
+        "llm": 0,
+        "compiler": 0
+      },
+      "output": [
+        17
+      ],
+      "elapsed_ms": 88.71,
+      "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817"
+    },
+    {
+      "state": "miss",
+      "key": "f6513a03893956e360ecda3d503f1c46fb60ccb4bb8f5aec3cc67d96f7901b37",
+      "calls": {
+        "ape": 1,
+        "solver": 16,
+        "llm": 0,
+        "compiler": 0
+      },
+      "output": [
+        15
+      ],
+      "elapsed_ms": 1578.03,
+      "artifact_sha256": "569f2313853fdfdee214ca7ddbab5eeec9deea5c8e3cd6febc09025ec90c8bbf"
+    },
+    {
+      "state": "hit",
+      "key": "f6513a03893956e360ecda3d503f1c46fb60ccb4bb8f5aec3cc67d96f7901b37",
+      "calls": {
+        "ape": 0,
+        "solver": 0,
+        "llm": 0,
+        "compiler": 0
+      },
+      "output": [
+        42
+      ],
+      "elapsed_ms": 65.19,
+      "artifact_sha256": "569f2313853fdfdee214ca7ddbab5eeec9deea5c8e3cd6febc09025ec90c8bbf"
+    },
+    {
+      "state": "hit",
+      "key": "34ce7782e3d9c562034817b9426ff3b8d7b6ea46ee643314434ba05affdb3d2a",
+      "calls": {
+        "ape": 0,
+        "solver": 0,
+        "llm": 0,
+        "compiler": 0
+      },
+      "output": [
+        0
+      ],
+      "elapsed_ms": 52.72,
+      "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817"
+    }
+  ],
+  "tampered_receipt": "rejected",
+  "revocation": "rejected",
+  "changed_policy": "miss",
+  "public_key_only": "hit",
+  "limitations": "trusted local cache; no rollback resistance or immutable handoff"
+}
