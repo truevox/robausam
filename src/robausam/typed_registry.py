@@ -13,6 +13,7 @@ from .contracts import Contract, prepare, compatibility
 from .registry import canonical, sha, safe_file, file_sha, openssl
 
 SCHEMA='robausam-typed-capability-v1'
+SOURCE_SCHEMA='robausam-typed-capability-source-v2'
 
 def decode_contract(d):
 	if set(d)!=set(Contract.__dataclass_fields__):raise ValueError('invalid contract fields')
@@ -29,11 +30,15 @@ class TypedRegistry:
 			p=Path(tmp)/'manifest';s=Path(tmp)/'signature';p.write_bytes(payload);s.write_bytes(sig)
 			openssl(['pkeyutl','-verify','-rawin','-pubin','-inkey',self.public_key,'-in',p,'-sigfile',s])
 	def _validate(self,m):
-		if m['schema']!=SCHEMA or not re.fullmatch('[0-9a-f]{64}',m['build_key']):raise ValueError('invalid manifest')
+		if m['schema'] not in (SCHEMA,SOURCE_SCHEMA) or not re.fullmatch('[0-9a-f]{64}',m['build_key']):raise ValueError('invalid manifest')
 		if sha(canonical(m['identity']))!=m['build_key'] or m['identity']['contract']!=m['contract']:raise ValueError('build identity mismatch')
 		c=decode_contract(m['contract']);root=self.cache/m['build_key']
 		if root.is_symlink() or not root.is_dir():raise ValueError('unsafe build path')
 		required={'contract.json','block.quod','block.rs','lib.rs','proof.txt','unit.json','totality.json','capability.so'}
+		if m['schema']==SOURCE_SCHEMA:
+			required |= {'source.robau','source.ace','ape.xml','bindings.json','fidelity.json'}
+			for name in required-{'contract.json','block.quod','block.rs','lib.rs','proof.txt','unit.json','totality.json','capability.so'}:
+				if m['identity']['source_evidence'][name]!=m['files'][name]:raise ValueError('source evidence mismatch')
 		if set(m['files'])!=required:raise ValueError('missing or unknown build evidence')
 		for name,digest in m['files'].items():
 			if file_sha(safe_file(root,name))!=digest:raise ValueError('artifact integrity mismatch: '+name)

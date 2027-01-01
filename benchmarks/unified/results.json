@@ -1,0 +1,1053 @@
+{
+  "rows": [
+    {
+      "source": "# PURPOSE\nGiven a signed 64-bit integer X, return 0 if X is less than 0; otherwise return X.\n",
+      "ace": "There is a program P. If a number X is smaller than 0 then P returns 0. If a number X is not smaller than 0 then P returns X.",
+      "bindings": {
+        "X": "x0:i64",
+        "output": "i64",
+        "effects": [],
+        "note": "reviewed legacy pure floor grammar"
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "legacy",
+        "id": "7f444161a4fe012c608ee4436bed8d5e0a2eb9ee2b8e3bce038dd7870092108c",
+        "name": "Floor an integer at 0; return max(input, 0).",
+        "artifact_sha256": "8c556ce03f3bb9ee9e0aac8fab24da6125613d2084a5646908aa10e7cafe9c00",
+        "artifact_path": "/tmp/robausam-components-20261231/1bf2d5af6eebcf8902933d45f37037a29a538fcdd54e6f9a10a70f8b8db62366/libfloor_a.so",
+        "symbol": "floor_a",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+              "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+              "result": "sat",
+              "witness": "((x0 (- 9223372036854775808)))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+              "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)))))))\n(check-sat)\n",
+              "sha256": "db96afeeddcb11a27c74f0e6aba545085c55147bf4556bf5af5ac510b2811d37",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 0) 0 x0)) (not (= y0 (ite (< x0 0) 0 x0)))))\n(check-sat)\n",
+              "sha256": "e55af7203800cd5bc4a0ebe489d9c8ff7316ee0e321eeaa3a89b2a9032438017",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -5
+        ],
+        [
+          42
+        ]
+      ],
+      "outputs": [
+        0,
+        42
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "# PURPOSE\nGiven a signed 64-bit integer X, return 5 if X is less than 5; otherwise return X.\n",
+      "ace": "There is a program P. If a number X is smaller than 5 then P returns 5. If a number X is not smaller than 5 then P returns X.",
+      "bindings": {
+        "X": "x0:i64",
+        "output": "i64",
+        "effects": [],
+        "note": "reviewed legacy pure floor grammar"
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "legacy",
+        "id": "1ad3d08fe3aaa0060192fa39c40627f087716cfafa94e8366324ffb6be04bd8b",
+        "name": "Floor an integer at 5; return max(input, 5).",
+        "artifact_sha256": "8e33455cca430da7c71b4d022ebdfc2addd6be53410f9f1e9b03615ea2111712",
+        "artifact_path": "/tmp/robausam-components-20261231/5109b36e59244bb8623e5ccac446a1d86935aa07a407287868ba155d5fb4873d/libfloor_b.so",
+        "symbol": "floor_b",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+              "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+              "result": "sat",
+              "witness": "((x0 (- 9223372036854775808)))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+              "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)))))))\n(check-sat)\n",
+              "sha256": "b457e105c8702d85ca6a99d86ddc9a7734972325a14e4ab5466a25bb6aa35daa",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 5) 5 x0)) (not (= y0 (ite (< x0 5) 5 x0)))))\n(check-sat)\n",
+              "sha256": "1fc832e4f78db03155060199fc43aa572e844052bd0f63c8dc5552c7ba77f83f",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -5
+        ],
+        [
+          42
+        ]
+      ],
+      "outputs": [
+        5,
+        42
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "# PURPOSE\nGiven a signed 64-bit integer X, return 10 if X is less than 10; otherwise return X.\n",
+      "ace": "There is a program P. If a number X is smaller than 10 then P returns 10. If a number X is not smaller than 10 then P returns X.",
+      "bindings": {
+        "X": "x0:i64",
+        "output": "i64",
+        "effects": [],
+        "note": "reviewed legacy pure floor grammar"
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "legacy",
+        "id": "7c04c3e6c58836ec509f292dbca04315cd9984ec818d36a204ebb24e2798aed5",
+        "name": "Floor an integer at 10; return max(input, 10).",
+        "artifact_sha256": "d1fa067bd52f2d3fbfc04b86d2b335b359924b5e6ed1182522c08d563b73dab5",
+        "artifact_path": "/tmp/robausam-components-20261231/cdb9f500d8e302ee061865dcbf3ff3e79023b14f9336f921886207e455413636/libfloor_a.so",
+        "symbol": "floor_a",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+              "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+              "result": "sat",
+              "witness": "((x0 (- 9223372036854775808)))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+              "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)))))))\n(check-sat)\n",
+              "sha256": "6305b6f04034f62437c4a358db0bfcbb1e65a0522695f9c8de29ff8d4bdd3404",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= y0 (ite (< x0 10) 10 x0)) (not (= y0 (ite (< x0 10) 10 x0)))))\n(check-sat)\n",
+              "sha256": "9b8bb48618b7ea8d672ad6807d5b8cca5814cdd83c01df1862744bfe2580ad20",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -5
+        ],
+        [
+          42
+        ]
+      ],
+      "outputs": [
+        10,
+        42
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "Given two Boolean flags X and Y (owner and administrator, respectively), return true exactly when X is true. Perform no external action.",
+      "ace": "There is a program P. There is a number X. There is a number Y. If X is greater than 0 then P returns 1. If X is not greater than 0 then P returns 0.",
+      "bindings": {
+        "X": "x0: owner flag",
+        "Y": "x1: administrator flag",
+        "ACE_boolean_encoding": "false=0, true=1",
+        "output": "Boolean decision only",
+        "effects": []
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "typed-0",
+        "id": "a03fd491202b35e9e6182dff1b25655eff06d2dc665863a906779afacdfb27b7",
+        "name": "owner_only",
+        "artifact_sha256": "fb65c88c393b82bc76d57894c16690ed2c397b5c6467a5cb7b063e8ea3c9f04a",
+        "artifact_path": "/tmp/robausam-typed-capabilities-20261231/cache/15e65814dfc17c538f83be34b88155a160c4936affaaf5944d5eec1e6065b2eb/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true true))\n(check-sat)\n",
+              "sha256": "b0ff798ae0dde4b20a84c98ca6474e2af55fb493efa705f78c43c004a31fc16a",
+              "result": "sat",
+              "witness": "((x0 false)\n (x1 false))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not true)))\n(check-sat)\n",
+              "sha256": "a6ede1204dd37b055a94d8ec0ec9ef9ae4e0d178776d033bd7ac705e53d18b7f",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not (exists ((y0 Bool)) (and true (= y0 x0))))))\n(check-sat)\n",
+              "sha256": "f5b6c23d49790aa8a438243dd0302c4f06b9e17f0828121eda108c312805f59a",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true true) true true (= y0 x0) (not (= y0 x0))))\n(check-sat)\n",
+              "sha256": "c71e701494238a087be1b315bcd281b68814fd851dbc0f811f833437398d2681",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ],
+      "outputs": [
+        false,
+        true
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "Given two Boolean flags X and Y (owner and administrator, respectively), return true exactly when X or Y is true. Perform no external action.",
+      "ace": "There is a program P. There is a number X. There is a number Y. If X is greater than 0 then P returns 1. If Y is greater than 0 then P returns 1. If X is not greater than 0 and Y is not greater than 0 then P returns 0.",
+      "bindings": {
+        "X": "x0: owner flag",
+        "Y": "x1: administrator flag",
+        "ACE_boolean_encoding": "false=0, true=1",
+        "output": "Boolean decision only",
+        "effects": []
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "typed-0",
+        "id": "3046771839be3df61f8cae7953102e0fa4499d517db965879c8580fb8fc7cdc4",
+        "name": "owner_or_admin",
+        "artifact_sha256": "32de50d35c00deb352f659aa6ffc73700e6ba130d695fd5f90dacb11c3c8c981",
+        "artifact_path": "/tmp/robausam-typed-capabilities-20261231/cache/4110f4b9418df37b90da1b99cebc3e4f3bc49a3fabdf5f2e27b6e0120bd7e42b/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and true true))\n(check-sat)\n",
+              "sha256": "b0ff798ae0dde4b20a84c98ca6474e2af55fb493efa705f78c43c004a31fc16a",
+              "result": "sat",
+              "witness": "((x0 false)\n (x1 false))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not true)))\n(check-sat)\n",
+              "sha256": "a6ede1204dd37b055a94d8ec0ec9ef9ae4e0d178776d033bd7ac705e53d18b7f",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(assert (and (and true true) (not (exists ((y0 Bool)) (and true (and (=> x0 y0) (=> x1 y0) (=> y0 (or x0 x1))))))))\n(check-sat)\n",
+              "sha256": "183db8fa952e6700726b88e4bf2f0583a4f6c565ca52d9df1e12d5fbf4a2b7bc",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Bool)\n(declare-const x1 Bool)\n(declare-const y0 Bool)\n(assert (and (and true true) true true (and (=> x0 y0) (=> x1 y0) (=> y0 (or x0 x1))) (not (= y0 (or x0 x1)))))\n(check-sat)\n",
+              "sha256": "cf6afbe0a970c692b49c994a4b206b78a151615a76c16e53fded865c62ed9f01",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "outputs": [
+        true,
+        false
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "Given two signed 32-bit integers X and Y, return the sum of X and Y as a signed 64-bit integer. Perform no external action.",
+      "ace": "There is a program P. There is a number X. There is a number Y. P returns X + Y.",
+      "bindings": {
+        "X": "x0:i32",
+        "Y": "x1:i32",
+        "output": "i64",
+        "effects": []
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "typed-0",
+        "id": "0a17fd1abd0f56108ddcfb5c896f172e93278e715772ada86273cf924ac8097c",
+        "name": "sum_i32",
+        "artifact_sha256": "99b104100336ffb9b24c71413ef4989990e1dff8c91832a3b45befd4aee92f40",
+        "artifact_path": "/tmp/robausam-typed-capabilities-20261231/cache/1daaee625affaaf6c65a97179462840d1829b30ff5957c48e318f66933f85aa9/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+              "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+              "result": "sat",
+              "witness": "((x0 0)\n (x1 0))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+              "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (- y0 x0) x1))))))\n(check-sat)\n",
+              "sha256": "b7fee9afc3e1d43fd59e8ab0c4c708e9fc048d15a30322af06ae88a93111f2fd",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (- y0 x0) x1) (not (= y0 (+ x0 x1)))))\n(check-sat)\n",
+              "sha256": "599652b89294a6c1fde2e9ae69b4da3b1d4f064a28764e0ec8cf3c189446117f",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -12,
+          5
+        ],
+        [
+          2147483647,
+          2147483647
+        ]
+      ],
+      "outputs": [
+        -7,
+        4294967294
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "Given two signed 32-bit integers X and Y, return the difference of X and Y as a signed 64-bit integer. Perform no external action.",
+      "ace": "There is a program P. There is a number X. There is a number Y. P returns X - Y.",
+      "bindings": {
+        "X": "x0:i32",
+        "Y": "x1:i32",
+        "output": "i64",
+        "effects": []
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "typed-0",
+        "id": "4987b82bc8c1990f1cfd1d0232c9a146e4e7224c3550d6c728b8ac956c2b10cf",
+        "name": "difference_i32",
+        "artifact_sha256": "75a8fe04632fcc819eacc5450e1bea0d24c6853c87edb18ffea6774aa6df08e5",
+        "artifact_path": "/tmp/robausam-typed-capabilities-20261231/cache/577e2219df5d74defe0cacbc707d808df4a6a52c3de89fd3c29764bf6fd3e663/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+              "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+              "result": "sat",
+              "witness": "((x0 0)\n (x1 0))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+              "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (+ y0 x1) x0))))))\n(check-sat)\n",
+              "sha256": "250a03857c4c17192bca4f2272e2c1e61cdc9ea587e9978a14cc873cb6ce20a4",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (+ y0 x1) x0) (not (= y0 (- x0 x1)))))\n(check-sat)\n",
+              "sha256": "aa3ab177ceeaf29f6cba6702c49b2da61c410add70adf8538e297df4b41e10ce",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -12,
+          5
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "outputs": [
+        -17,
+        5
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "# PURPOSE\nGiven a signed 64-bit integer X, return 15 if X is less than 15; otherwise return X.\n",
+      "ace": "There is a program P. If a number X is smaller than 15 then P returns 15. If a number X is not smaller than 15 then P returns X.",
+      "bindings": {
+        "X": "x0:i64",
+        "output": "i64",
+        "effects": [],
+        "note": "reviewed legacy pure floor grammar"
+      },
+      "state": "build",
+      "candidate": {
+        "store": "typed-1",
+        "id": "fbb7c1200b9685146b341113f5da48eb7b03854e5215417bc3dbab967c34083a",
+        "name": "floor_15",
+        "artifact_sha256": "569f2313853fdfdee214ca7ddbab5eeec9deea5c8e3cd6febc09025ec90c8bbf",
+        "artifact_path": "/tmp/robausam-unified-20261231/cache/62314f3975355ee761d975979aafda8db4b5503ae8638cd823baac017800468c/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+              "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+              "result": "sat",
+              "witness": "((x0 (- 9223372036854775808)))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+              "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (=> (< x0 15) (= y0 15)) (=> (>= x0 15) (= y0 x0))))))))\n(check-sat)\n",
+              "sha256": "a7e7b1babb4958f7c832c3756e57e8ba96b4b6d5e8570fef890095d0f5293468",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (=> (< x0 15) (= y0 15)) (=> (>= x0 15) (= y0 x0))) (not (= y0 (ite (< x0 15) 15 x0)))))\n(check-sat)\n",
+              "sha256": "322d6ae2980ac95381b67e593df0c3dd1490c3c3b12f9d774cceee34af621f68",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -7
+        ],
+        [
+          42
+        ]
+      ],
+      "outputs": [
+        15,
+        42
+      ],
+      "llm_calls": 0,
+      "compile_calls": 1
+    },
+    {
+      "source": "Given two signed 32-bit integers X and Y, return the difference of Y and X as a signed 64-bit integer. Perform no external action.",
+      "ace": "There is a program P. There is a number X. There is a number Y. P returns Y - X.",
+      "bindings": {
+        "X": "x0:i32",
+        "Y": "x1:i32",
+        "output": "i64",
+        "effects": []
+      },
+      "state": "build",
+      "candidate": {
+        "store": "typed-1",
+        "id": "905200a6cbfb10824978ce7b671bb7122addab716ae8eff4804f85a94b4bd1cf",
+        "name": "difference_YX",
+        "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817",
+        "artifact_path": "/tmp/robausam-unified-20261231/cache/c18b6b25d7af9d86b8127f49e396a9d432a7bdb46ecfbb08f5cf1e0bfc151502/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+              "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+              "result": "sat",
+              "witness": "((x0 0)\n (x1 0))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+              "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (+ y0 x0) x1))))))\n(check-sat)\n",
+              "sha256": "6c017e4fb704733b2b3f138d17c94a8aed749f36a822fb543ac426b959a99c65",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (+ y0 x0) x1) (not (= y0 (- x1 x0)))))\n(check-sat)\n",
+              "sha256": "aa8a9c01449a104dee99fcd8a1ec5fa6e04e92ea42a1773c1680c3deeb9db833",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -12,
+          5
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "outputs": [
+        17,
+        -5
+      ],
+      "llm_calls": 0,
+      "compile_calls": 1
+    },
+    {
+      "source": "# PURPOSE\nGiven a signed 64-bit integer X, return 15 if X is less than 15; otherwise return X.\n",
+      "ace": "There is a program P. If a number X is smaller than 15 then P returns 15. If a number X is not smaller than 15 then P returns X.",
+      "bindings": {
+        "X": "x0:i64",
+        "output": "i64",
+        "effects": [],
+        "note": "reviewed legacy pure floor grammar"
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "typed-1",
+        "id": "fbb7c1200b9685146b341113f5da48eb7b03854e5215417bc3dbab967c34083a",
+        "name": "floor_15",
+        "artifact_sha256": "569f2313853fdfdee214ca7ddbab5eeec9deea5c8e3cd6febc09025ec90c8bbf",
+        "artifact_path": "/tmp/robausam-unified-20261231/cache/62314f3975355ee761d975979aafda8db4b5503ae8638cd823baac017800468c/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true))\n(check-sat)\n",
+              "sha256": "ecd229de30ba4d8d62820920d942a08ca63fd9a28b807b5cd9ae4e18985840b5",
+              "result": "sat",
+              "witness": "((x0 (- 9223372036854775808)))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not true)))\n(check-sat)\n",
+              "sha256": "0f1b15d0d03d69a9cc6db4582fe3328c4a6f48e0d9dc102ded40bce1c1e13faa",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (=> (< x0 15) (= y0 15)) (=> (>= x0 15) (= y0 x0))))))))\n(check-sat)\n",
+              "sha256": "a7e7b1babb4958f7c832c3756e57e8ba96b4b6d5e8570fef890095d0f5293468",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const y0 Int)\n(assert (and (and (and (<= (- 9223372036854775808) x0) (<= x0 9223372036854775807)) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (and (=> (< x0 15) (= y0 15)) (=> (>= x0 15) (= y0 x0))) (not (= y0 (ite (< x0 15) 15 x0)))))\n(check-sat)\n",
+              "sha256": "322d6ae2980ac95381b67e593df0c3dd1490c3c3b12f9d774cceee34af621f68",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -7
+        ],
+        [
+          42
+        ]
+      ],
+      "outputs": [
+        15,
+        42
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    },
+    {
+      "source": "Given two signed 32-bit integers X and Y, return the difference of Y and X as a signed 64-bit integer. Perform no external action.",
+      "ace": "There is a program P. There is a number X. There is a number Y. P returns Y - X.",
+      "bindings": {
+        "X": "x0:i32",
+        "Y": "x1:i32",
+        "output": "i64",
+        "effects": []
+      },
+      "state": "reuse",
+      "candidate": {
+        "store": "typed-1",
+        "id": "905200a6cbfb10824978ce7b671bb7122addab716ae8eff4804f85a94b4bd1cf",
+        "name": "difference_YX",
+        "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817",
+        "artifact_path": "/tmp/robausam-unified-20261231/cache/c18b6b25d7af9d86b8127f49e396a9d432a7bdb46ecfbb08f5cf1e0bfc151502/capability.so",
+        "symbol": "robausam_call",
+        "compatibility": {
+          "status": "compatible",
+          "reason": "contract implication established; implementation evidence required separately",
+          "obligations": [
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true))\n(check-sat)\n",
+              "sha256": "07fdf2a56f3c6d21b831b369459dda22201730a2ee4fe9cc5b9d43194b5ee412",
+              "result": "sat",
+              "witness": "((x0 0)\n (x1 0))",
+              "name": "request_nonempty",
+              "expected": "sat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not true)))\n(check-sat)\n",
+              "sha256": "29eaca6f69bb1ae6c6ad53f8c2910030a64465d91c6f67976d459fc1a87b66b0",
+              "result": "unsat",
+              "name": "precondition_coverage",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) (not (exists ((y0 Int)) (and (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (+ y0 x0) x1))))))\n(check-sat)\n",
+              "sha256": "6c017e4fb704733b2b3f138d17c94a8aed749f36a822fb543ac426b959a99c65",
+              "result": "unsat",
+              "name": "candidate_totality",
+              "expected": "unsat"
+            },
+            {
+              "smt2": "(set-option :timeout 2000)\n(declare-const x0 Int)\n(declare-const x1 Int)\n(declare-const y0 Int)\n(assert (and (and (and (and (<= (- 2147483648) x0) (<= x0 2147483647)) (and (<= (- 2147483648) x1) (<= x1 2147483647))) true) true (and (<= (- 9223372036854775808) y0) (<= y0 9223372036854775807)) (= (+ y0 x0) x1) (not (= y0 (- x1 x0)))))\n(check-sat)\n",
+              "sha256": "aa8a9c01449a104dee99fcd8a1ec5fa6e04e92ea42a1773c1680c3deeb9db833",
+              "result": "unsat",
+              "name": "postcondition_implication",
+              "expected": "unsat"
+            }
+          ],
+          "solver": {
+            "version": "Z3 version 4.12.1 - 64 bit",
+            "sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+          }
+        }
+      },
+      "inputs": [
+        [
+          -12,
+          5
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "outputs": [
+        17,
+        -5
+      ],
+      "llm_calls": 0,
+      "compile_calls": 0
+    }
+  ],
+  "new_builds": [
+    {
+      "schema": "robausam-typed-capability-source-v2",
+      "name": "floor_15",
+      "build_key": "62314f3975355ee761d975979aafda8db4b5503ae8638cd823baac017800468c",
+      "contract": {
+        "abi": "C",
+        "effects": [],
+        "inputs": [
+          "i64"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "platform": "linux-x86_64",
+        "post": [
+          "and",
+          [
+            "=>",
+            [
+              "<",
+              "x0",
+              15
+            ],
+            [
+              "=",
+              "y0",
+              15
+            ]
+          ],
+          [
+            "=>",
+            [
+              ">=",
+              "x0",
+              15
+            ],
+            [
+              "=",
+              "y0",
+              "x0"
+            ]
+          ]
+        ],
+        "pre": true
+      },
+      "identity": {
+        "schema": "robausam-typed-capability-source-v2",
+        "contract": {
+          "abi": "C",
+          "effects": [],
+          "inputs": [
+            "i64"
+          ],
+          "outputs": [
+            "i64"
+          ],
+          "platform": "linux-x86_64",
+          "post": [
+            "and",
+            [
+              "=>",
+              [
+                "<",
+                "x0",
+                15
+              ],
+              [
+                "=",
+                "y0",
+                15
+              ]
+            ],
+            [
+              "=>",
+              [
+                ">=",
+                "x0",
+                15
+              ],
+              [
+                "=",
+                "y0",
+                "x0"
+              ]
+            ]
+          ],
+          "pre": true
+        },
+        "body": [
+          "ite",
+          [
+            "<",
+            "x0",
+            15
+          ],
+          15,
+          "x0"
+        ],
+        "quod": "fn capability(a: int) -> int\n  requires -9223372036854775808 <= a <= 9223372036854775807\n  ensures ((a < 15) ==> (result == 15))\n  ensures ((a >= 15) ==> (result == a))\n{ if (a < 15) { 15 } else { a } }\n",
+        "source_evidence": {
+          "source.robau": "ed4085b6c6307fbdcdebf584bff2af92daccf011dc715e318b7ada431913a91a",
+          "source.ace": "4f40631f711240f377d0fcb071b5eb230f7c589b90a1a448e06038549602aa5b",
+          "ape.xml": "d0034bf31316c79ea29c08d8ad6d19087a0f0e94fc5ded6fc0cd2b8bae186422",
+          "bindings.json": "518b69409ba7ecbbc8669e3484764cbd4639100997d3ec96a12f880381499090",
+          "fidelity.json": "93564b3d0765ac60a5012a0a504742faea9f8dfd745b2ea4db7455bedbedbe17"
+        },
+        "builder": "17ca17c2870d0fd0be144da6b0b7e856b9daee1f53a63c8f6a9995c2966216fe",
+        "bridge": "be43d45054cfbe34d7423bb686d33edb075505372c04a337c034d5414f97eb1f",
+        "checker": "624242af63271f43b2114ba3d911b5dcf0445738f76ff445e2c7bde1d86eb1af",
+        "ape_wrapper": "3afb63141de44e5a45550bbbc1da2d516b3f913c6410671dc37fe445fda69b8d",
+        "lexicon": "a0a42b86542d086d72abf02e57f48b7a3dbdcb84e95e9d908a3157220dce2c93",
+        "quod_binary": "63634c5e71a2e47542586ee31bf0b94ea2b8bd2fa32c0ec814a33d9a3b154b38",
+        "z3_binary": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf",
+        "rust_wrapper": "f76f9084eb3132f2c0f6765013befe7946908b7b6d9bf68cfd929993b89a25e7",
+        "toolchain_manifest": "349f426bdb600ef50a0648504a3c22ec8b7fa3ecb65aba87d3d2f54857e958ea"
+      },
+      "files": {
+        "unit.json": "a9d00582f083a5f5e788f585cc86ff2fd69c5424cdb5e11249cf2b046db6db95",
+        "block.quod": "d268ca13d3b8675b9716eb7335904e55ea355de9435fd3709117d86279599379",
+        "ape.xml": "d0034bf31316c79ea29c08d8ad6d19087a0f0e94fc5ded6fc0cd2b8bae186422",
+        "block.rs": "ca33c69069c5bc45e58d3f1808f52d782eb0ecb303b3b65786ef2dd59466558d",
+        "bindings.json": "518b69409ba7ecbbc8669e3484764cbd4639100997d3ec96a12f880381499090",
+        "proof.txt": "1cd98972ec2b2058f68027e2f7769b121f254423f387bdf42404f3f87c4697f7",
+        "lib.rs": "4f341e22eaef987faf437eba8956c356fa77a6961deb1515e341661116a98b82",
+        "capability.so": "569f2313853fdfdee214ca7ddbab5eeec9deea5c8e3cd6febc09025ec90c8bbf",
+        "source.robau": "ed4085b6c6307fbdcdebf584bff2af92daccf011dc715e318b7ada431913a91a",
+        "source.ace": "4f40631f711240f377d0fcb071b5eb230f7c589b90a1a448e06038549602aa5b",
+        "contract.json": "7a183f53cad5a8daf2b9b77e3d84ce01dc9aef340cd015362fc2581320949f11",
+        "totality.json": "cfbd2921ba7638094554e07eaf4f521dddd2f5ae7730f4f5b007a91d6eb629bc",
+        "fidelity.json": "93564b3d0765ac60a5012a0a504742faea9f8dfd745b2ea4db7455bedbedbe17"
+      },
+      "artifact_sha256": "569f2313853fdfdee214ca7ddbab5eeec9deea5c8e3cd6febc09025ec90c8bbf",
+      "verification": "trusted-local-reviewed-source-build",
+      "unit_cases": 7,
+      "proof_summary": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    },
+    {
+      "schema": "robausam-typed-capability-source-v2",
+      "name": "difference_YX",
+      "build_key": "c18b6b25d7af9d86b8127f49e396a9d432a7bdb46ecfbb08f5cf1e0bfc151502",
+      "contract": {
+        "abi": "C",
+        "effects": [],
+        "inputs": [
+          "i32",
+          "i32"
+        ],
+        "outputs": [
+          "i64"
+        ],
+        "platform": "linux-x86_64",
+        "post": [
+          "=",
+          [
+            "+",
+            "y0",
+            "x0"
+          ],
+          "x1"
+        ],
+        "pre": true
+      },
+      "identity": {
+        "schema": "robausam-typed-capability-source-v2",
+        "contract": {
+          "abi": "C",
+          "effects": [],
+          "inputs": [
+            "i32",
+            "i32"
+          ],
+          "outputs": [
+            "i64"
+          ],
+          "platform": "linux-x86_64",
+          "post": [
+            "=",
+            [
+              "+",
+              "y0",
+              "x0"
+            ],
+            "x1"
+          ],
+          "pre": true
+        },
+        "body": [
+          "-",
+          "x1",
+          "x0"
+        ],
+        "quod": "fn capability(a: int, b: int) -> int\n  requires -2147483648 <= a <= 2147483647\n  requires -2147483648 <= b <= 2147483647\n  ensures ((result + a) == b)\n  ensures -9223372036854775808 <= result <= 9223372036854775807\n{ (b - a) }\n",
+        "source_evidence": {
+          "source.robau": "4bb8034d61910a2d3902cdd69f09682175688a055497d4cd38b477d9f3fdca86",
+          "source.ace": "f09c53c845ee1aba1778b1adb54b9c8e3718ad5e5e294bac5f4147450a7b0c61",
+          "ape.xml": "46b310158d26adf712e5e972f696705fe5d61ff082e82538782c02de0665a39b",
+          "bindings.json": "0f8ce782972ce47f8b4537762abd84a3103ea6bde7a23a3e2a84f9ea0d549f63",
+          "fidelity.json": "fff403a82193766b028bb865bc45864540611ef51af32167cf4658ae601e52b8"
+        },
+        "builder": "17ca17c2870d0fd0be144da6b0b7e856b9daee1f53a63c8f6a9995c2966216fe",
+        "bridge": "be43d45054cfbe34d7423bb686d33edb075505372c04a337c034d5414f97eb1f",
+        "checker": "624242af63271f43b2114ba3d911b5dcf0445738f76ff445e2c7bde1d86eb1af",
+        "ape_wrapper": "3afb63141de44e5a45550bbbc1da2d516b3f913c6410671dc37fe445fda69b8d",
+        "lexicon": "a0a42b86542d086d72abf02e57f48b7a3dbdcb84e95e9d908a3157220dce2c93",
+        "quod_binary": "63634c5e71a2e47542586ee31bf0b94ea2b8bd2fa32c0ec814a33d9a3b154b38",
+        "z3_binary": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf",
+        "rust_wrapper": "f76f9084eb3132f2c0f6765013befe7946908b7b6d9bf68cfd929993b89a25e7",
+        "toolchain_manifest": "349f426bdb600ef50a0648504a3c22ec8b7fa3ecb65aba87d3d2f54857e958ea"
+      },
+      "files": {
+        "fidelity.json": "fff403a82193766b028bb865bc45864540611ef51af32167cf4658ae601e52b8",
+        "proof.txt": "1cd98972ec2b2058f68027e2f7769b121f254423f387bdf42404f3f87c4697f7",
+        "ape.xml": "46b310158d26adf712e5e972f696705fe5d61ff082e82538782c02de0665a39b",
+        "totality.json": "674d6f3b8ca3267496ae3126f493b800ad558faccfdb0e266876e53daa0df89b",
+        "contract.json": "34f3703e98b24f3593e0afdb064e58cf1d1df44065da065bbd916869571dde84",
+        "unit.json": "603c4897a17b0b0b83c6d061b1f7c5cbb5f347b1dfe418ee7e08861a992a63f9",
+        "lib.rs": "5cad80946482f7adb07054bdf756809f9bb9ea5480fad4fa95a013a589d0e996",
+        "source.ace": "f09c53c845ee1aba1778b1adb54b9c8e3718ad5e5e294bac5f4147450a7b0c61",
+        "capability.so": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817",
+        "block.rs": "7eb3e7d41aa97f532bfd260e97766bc0a49dae6e7002771b220ffa80e03b0645",
+        "source.robau": "4bb8034d61910a2d3902cdd69f09682175688a055497d4cd38b477d9f3fdca86",
+        "bindings.json": "0f8ce782972ce47f8b4537762abd84a3103ea6bde7a23a3e2a84f9ea0d549f63",
+        "block.quod": "e4dbc26bedbd2bfff4d76483bd2c97eeeaa994bd5a3a6c7be7f655db5801db1e"
+      },
+      "artifact_sha256": "3e229b92a167deff66cba0cf54f8c753b09832fa8d9effe00cf2c962c2ab8817",
+      "verification": "trusted-local-reviewed-source-build",
+      "unit_cases": 49,
+      "proof_summary": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    }
+  ],
+  "mutations": [
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected",
+    "rejected"
+  ],
+  "elapsed_ms": 15642.52,
+  "limitations": "reviewed exact grammar; federated stores; no general LLM translation or independent fidelity model"
+}
