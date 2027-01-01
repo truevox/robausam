@@ -1,0 +1,10 @@
+[
+ {"id":"sum","inputs":["i32","i32"],"output":"i64","requires":"true","ensures":"result - a == b","post":["=",["-","y0","x0"],"x1"],"reference":["+","x0","x1"]},
+ {"id":"reverse_difference","inputs":["i32","i32"],"output":"i64","requires":"true","ensures":"result + a == b","post":["=",["+","y0","x0"],"x1"],"reference":["-","x1","x0"]},
+ {"id":"max","inputs":["i32","i32"],"output":"i64","requires":"true","ensures":"result >= a and result >= b and (result == a or result == b)","post":["and",[">=","y0","x0"],[">=","y0","x1"],["or",["=","y0","x0"],["=","y0","x1"]]],"reference":["ite",[">=","x0","x1"],"x0","x1"]},
+ {"id":"min","inputs":["i32","i32"],"output":"i64","requires":"true","ensures":"result <= a and result <= b and (result == a or result == b)","post":["and",["<=","y0","x0"],["<=","y0","x1"],["or",["=","y0","x0"],["=","y0","x1"]]],"reference":["ite",["<=","x0","x1"],"x0","x1"]},
+ {"id":"magnitude","inputs":["i32"],"output":"i64","requires":"true","ensures":"result >= 0 and (result == a or result + a == 0)","post":["and",[">=","y0",0],["or",["=","y0","x0"],["=",["+","y0","x0"],0]]],"reference":["ite",[">=","x0",0],"x0",["-",0,"x0"]]},
+ {"id":"exclusive_or","inputs":["bool","bool"],"output":"bool","requires":"true","ensures":"(a == b) implies not result; (a != b) implies result","post":["and",["=>",["=","x0","x1"],["not","y0"]],["=>",["!=","x0","x1"],"y0"]],"reference":["!=","x0","x1"]},
+ {"id":"implication","inputs":["bool","bool"],"output":"bool","requires":"true","ensures":"a and not b implies not result; (not a or b) implies result","post":["and",["=>",["and","x0",["not","x1"]],["not","y0"]],["=>",["or",["not","x0"],"x1"],"y0"]],"reference":["or",["not","x0"],"x1"]},
+ {"id":"floor_zero","inputs":["i64"],"output":"i64","requires":"true","ensures":"a < 0 implies result == 0; a >= 0 implies result == a","post":["and",["=>",["<","x0",0],["=","y0",0]],["=>",[">=","x0",0],["=","y0","x0"]]],"reference":["ite",["<","x0",0],0,"x0"]}
+]
