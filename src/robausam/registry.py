@@ -154,3 +154,20 @@ class Registry:
 				if contract_matches(q,m): results.append({'id':ident,**m})
 			except (ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError) as e: rejected.append({'id':ident,'reason':str(e)})
 		return sorted(results,key=lambda m:(m['artifact_bytes'],m['id'])),rejected
+
+	def search_typed(self, request, solver):
+		"""General contract query over the existing reviewed floor-only importer.
+
+		Never promote arbitrary contracts to signed capabilities. First reuse the
+		legacy signature/evidence checks, then prove contract compatibility.
+		"""
+		from .contracts import compatibility, floor_contract
+		if len(request.inputs)!=1 or len(request.outputs)!=1:
+			return [],[{'reason':'no registered component of this signature'}]
+		query=Query(input_type=request.inputs[0],output_type=request.outputs[0],platform=request.platform,abi=request.abi,allowed_effects=request.effects)
+		candidates,rejected=self.search(query); accepted=[]
+		for m in candidates:
+			proof=compatibility(request,floor_contract(m['threshold']),solver)
+			if proof['status']=='compatible':accepted.append({'manifest':m,'compatibility':proof})
+			else:rejected.append({'id':m['id'],'compatibility':proof})
+		return accepted,rejected
