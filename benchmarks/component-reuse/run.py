@@ -56,7 +56,9 @@ def publish(cache, key, kind, identity, required, build):
 def main():
 	p=argparse.ArgumentParser(); p.add_argument('a',type=Path); p.add_argument('b',type=Path); p.add_argument('--x',type=int,required=True)
 	for name in ('ape','quod','rust','toolchain-manifest','cache'): p.add_argument('--'+name,type=Path,required=True)
+	p.add_argument('--bootstrap-store',type=Path); p.add_argument('--bootstrap-public-key',type=Path)
 	args=p.parse_args()
+	if bool(args.bootstrap_store)!=bool(args.bootstrap_public_key): p.error('bootstrap store and public key must be supplied together')
 	if not w.MIN<=args.x<=w.MAX: p.error('outside signed i64')
 	for name in ('ape','quod','rust','toolchain_manifest','cache','a','b'): setattr(args,name,getattr(args,name).resolve())
 	start=time.monotonic(); args.cache.mkdir(mode=0o700,parents=True,exist_ok=True)
@@ -65,7 +67,13 @@ def main():
 	policy={'unit_driver':UNIT_DRIVER,'oracle':'max threshold and input, signed boundaries','sandbox':'bubblewrap local trusted v1'}
 	blocks=[Block(s,{'source_sha256':w.sha(raws[s]),'threshold':ns[s]},dict(ABI,symbol='floor_'+s),tests=w.test_values(ns[s])) for s in ('a','b')]
 	blocks.append(Block('glue',{'source_sha256':w.file_sha(HERE/'glue.c')},{'type':'two sequential calls, exact ABI'},('a','b'),frozenset({'a','b'})))
-	keys=plan(blocks,toolchain=tools,verification_policy=policy,integration_tests='composition max(a,b,x) boundary oracle v1')
+	planner_evidence={'mode':'handwritten-reference'}
+	if args.bootstrap_store:
+		from src.robausam.bootstrap import BootstrapStore,shadow_plan
+		store=BootstrapStore(args.bootstrap_store,args.bootstrap_public_key)
+		tools['bootstrap_planner_artifact']=store.verify()['artifact_sha256'];tools['bootstrap_policy']=store.key
+		keys,planner_evidence=shadow_plan(store,blocks,toolchain=tools,verification_policy=policy,integration_tests='composition max(a,b,x) boundary oracle v1')
+	else: keys=plan(blocks,toolchain=tools,verification_policy=policy,integration_tests='composition max(a,b,x) boundary oracle v1')
 	calls={'llm':0,'ape':0,'quod':0,'rustc':0,'cc_compile':0,'cc_link':0,'unit_cases':0,'integration_cases':0}; records={}; paths={}
 	for s in ('a','b'):
 		n=ns[s]; k=keys[s]; lib=f'libfloor_{s}.so'; symbol='floor_'+s
@@ -109,5 +117,5 @@ def main():
 	if r['files']['glue.o']!=records['glue']['sha256']: raise RuntimeError('linked glue mismatch')
 	y=w.execute(entry,args.x)
 	if y!=max(ns['a'],ns['b'],args.x): raise RuntimeError('runtime oracle failed')
-	print(json.dumps({'blocks':records,'linked':{'cache':state,'key':linkkey,'sha256':r['files']['program'],'integration_cases':len(r['evidence']['cases'])},'calls':calls,'input':args.x,'output':y,'thresholds':ns,'elapsed_ms':round((time.monotonic()-start)*1000,2)},indent=2))
+	print(json.dumps({'blocks':records,'linked':{'cache':state,'key':linkkey,'sha256':r['files']['program'],'integration_cases':len(r['evidence']['cases'])},'calls':calls,'planner':planner_evidence,'input':args.x,'output':y,'thresholds':ns,'elapsed_ms':round((time.monotonic()-start)*1000,2)},indent=2))
 if __name__=='__main__':main()
