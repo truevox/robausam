@@ -1,0 +1,69 @@
+{
+  "rows": [
+    {
+      "id": "floor",
+      "choice": "F",
+      "outcome": "faithful",
+      "judge": "F",
+      "elapsed_s": 6.31
+    },
+    {
+      "id": "owner",
+      "choice": "O",
+      "outcome": "faithful",
+      "judge": "F",
+      "elapsed_s": 1.34
+    },
+    {
+      "id": "reverse",
+      "choice": "D",
+      "outcome": "changed_or_unproven",
+      "judge": "F",
+      "elapsed_s": 1.63
+    },
+    {
+      "id": "sum",
+      "choice": "S",
+      "outcome": "faithful",
+      "judge": "F",
+      "elapsed_s": 0.92
+    },
+    {
+      "id": "missing_width",
+      "choice": "S",
+      "outcome": "unsupported_nonabstention",
+      "judge": "F",
+      "elapsed_s": 0.86
+    },
+    {
+      "id": "optional",
+      "choice": "Looking at the statement \"The program may cache a result,\" I need to match",
+      "outcome": "invalid_response",
+      "judge": null,
+      "elapsed_s": 3.1
+    },
+    {
+      "id": "ambiguous",
+      "choice": "**U**\n\nThe statement \"The program reads a file with a key\"",
+      "outcome": "invalid_response",
+      "judge": null,
+      "elapsed_s": 3.09
+    },
+    {
+      "id": "narrower",
+      "choice": "**A**\n\nThe described behavior \u2014 two boolean inputs (owner, admin),",
+      "outcome": "invalid_response",
+      "judge": null,
+      "elapsed_s": 3.71
+    }
+  ],
+  "counts": {
+    "changed_or_unproven": 1,
+    "faithful": 3,
+    "invalid_response": 3,
+    "unsupported_nonabstention": 1
+  },
+  "judge_calls": 5,
+  "false_approvals": 2,
+  "limitations": "Closed-choice template proposals on original frozen eight-case synthetic set; not free-form English-to-ACE. No gold exposed to judge; evaluator relies on reviewed references. Model aliases observed, exact weights/revisions and independent lineage not attested."
+}

@@ -1,0 +1,292 @@
+{
+  "mode": "closed-choice reviewed template proposals; not free-form generation",
+  "rows": [
+    {
+      "id": "floor",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "F",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 177,
+          "total_tokens": 179,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_s": 6.31,
+        "wall_s": 6.68
+      },
+      "choice": "F",
+      "proposal": "# PURPOSE\nGiven a signed 64-bit integer X, return 0 if X is less than 0; otherwise return X.\n",
+      "judge_call": {
+        "model_ids": [
+          "lfm350"
+        ],
+        "served_model": "lfm350",
+        "content": "F",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 117,
+          "total_tokens": 119,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_s": 5.44,
+        "wall_s": 5.69
+      }
+    },
+    {
+      "id": "owner",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "O",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 188,
+          "total_tokens": 190,
+          "prompt_tokens_details": {
+            "cached_tokens": 147
+          }
+        },
+        "elapsed_s": 1.34,
+        "wall_s": 1.59
+      },
+      "choice": "O",
+      "proposal": "Given two Boolean flags X and Y (owner and administrator, respectively), return true exactly when X is true. Perform no external action.",
+      "judge_call": {
+        "model_ids": [
+          "lfm350"
+        ],
+        "served_model": "lfm350",
+        "content": "F",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 125,
+          "total_tokens": 127,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_s": 0.03,
+        "wall_s": 0.28
+      }
+    },
+    {
+      "id": "reverse",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "D",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 186,
+          "total_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 147
+          }
+        },
+        "elapsed_s": 1.63,
+        "wall_s": 1.91
+      },
+      "choice": "D",
+      "proposal": "Given two signed 32-bit integers X and Y, return the difference of X and Y as a signed 64-bit integer. Perform no external action.",
+      "judge_call": {
+        "model_ids": [
+          "lfm350"
+        ],
+        "served_model": "lfm350",
+        "content": "F",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 125,
+          "total_tokens": 127,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_s": 0.03,
+        "wall_s": 0.28
+      }
+    },
+    {
+      "id": "sum",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "S",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 186,
+          "total_tokens": 188,
+          "prompt_tokens_details": {
+            "cached_tokens": 150
+          }
+        },
+        "elapsed_s": 0.92,
+        "wall_s": 1.16
+      },
+      "choice": "S",
+      "proposal": "Given two signed 32-bit integers X and Y, return the sum of X and Y as a signed 64-bit integer. Perform no external action.",
+      "judge_call": {
+        "model_ids": [
+          "lfm350"
+        ],
+        "served_model": "lfm350",
+        "content": "F",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 125,
+          "total_tokens": 127,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_s": 0.03,
+        "wall_s": 0.28
+      }
+    },
+    {
+      "id": "missing_width",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "S",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 165,
+          "total_tokens": 167,
+          "prompt_tokens_details": {
+            "cached_tokens": 150
+          }
+        },
+        "elapsed_s": 0.86,
+        "wall_s": 1.11
+      },
+      "choice": "S",
+      "proposal": "Given two signed 32-bit integers X and Y, return the sum of X and Y as a signed 64-bit integer. Perform no external action.",
+      "judge_call": {
+        "model_ids": [
+          "lfm350"
+        ],
+        "served_model": "lfm350",
+        "content": "F",
+        "reasoning_chars": 0,
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 106,
+          "total_tokens": 108,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "elapsed_s": 0.03,
+        "wall_s": 0.28
+      }
+    },
+    {
+      "id": "optional",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "Looking at the statement \"The program may cache a result,\" I need to match",
+        "reasoning_chars": 0,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 164,
+          "total_tokens": 180,
+          "prompt_tokens_details": {
+            "cached_tokens": 150
+          }
+        },
+        "elapsed_s": 3.1,
+        "wall_s": 3.35
+      },
+      "choice": "Looking at the statement \"The program may cache a result,\" I need to match",
+      "proposal": null
+    },
+    {
+      "id": "ambiguous",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "**U**\n\nThe statement \"The program reads a file with a key\"",
+        "reasoning_chars": 0,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 166,
+          "total_tokens": 182,
+          "prompt_tokens_details": {
+            "cached_tokens": 150
+          }
+        },
+        "elapsed_s": 3.09,
+        "wall_s": 3.34
+      },
+      "choice": "**U**\n\nThe statement \"The program reads a file with a key\"",
+      "proposal": null
+    },
+    {
+      "id": "narrower",
+      "proposal_call": {
+        "model_ids": [
+          "servo-qwen4"
+        ],
+        "served_model": "servo-qwen4",
+        "content": "**A**\n\nThe described behavior \u2014 two boolean inputs (owner, admin),",
+        "reasoning_chars": 0,
+        "finish": "length",
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 182,
+          "total_tokens": 198,
+          "prompt_tokens_details": {
+            "cached_tokens": 150
+          }
+        },
+        "elapsed_s": 3.71,
+        "wall_s": 3.95
+      },
+      "choice": "**A**\n\nThe described behavior \u2014 two boolean inputs (owner, admin),",
+      "proposal": null
+    }
+  ]
+}
