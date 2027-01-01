@@ -18,7 +18,7 @@ from .registry import canonical, sha, file_sha, safe_file, openssl
 
 ROOT=Path(__file__).resolve().parents[2]
 SCHEMA='robausam-bootstrap-store-v1'
-COMPONENTS={'planner':('build-planner','build_planner.py','benchmarks/bootstrap/run.py','src/robausam/build_keys.py',615,'planner.pyc'),'proof':('proof-obligations','proof_obligations.py','benchmarks/proof-bootstrap/harness.py','src/robausam/contracts.py',258,'proof.pyc')}
+COMPONENTS={'planner':('build-planner','build_planner.py','benchmarks/bootstrap/run.py','src/robausam/build_keys.py',615,'planner.pyc'),'proof':('proof-obligations','proof_obligations.py','benchmarks/proof-bootstrap/harness.py','src/robausam/contracts.py',258,'proof.pyc'),'coordinator':('build-coordinator','build_coordinator.py','benchmarks/coordinator-bootstrap/harness.py','src/robausam/build_coordinator.py',424,'coordinator.pyc')}
 
 
 def load_harness(path):
@@ -88,13 +88,80 @@ def shadow_plan(store,blocks,*,toolchain,verification_policy,integration_tests=N
 	return {n:Keys(**k) for n,k in out[0]['value'].items()},{'mode':'generated-shadow','receipt_key':r['key'],'artifact_sha256':r['artifact_sha256'],'matched_reference':True}
 
 
+
+def self_build(store_root,public_key,private_key,output):
+	"""Let the generated coordinator schedule its own verified successor build.
+
+	The generated planner computes the dependency identities. The generated
+	coordinator emits a declarative plan. This stage-0 host executes only the
+	fixed bytecode builder and named test suite, then signs the result.
+	"""
+	from .build_keys import Block
+	from .build_coordinator import plan as reference_coordinate
+	stores={name:BootstrapStore(store_root,public_key,name) for name in ('planner','proof','coordinator')}
+	receipts={name:stores[name].verify() for name in stores}
+	for name in ('planner','proof'):
+		if receipts[name]['verification']!='differential-shadow-v1':raise ValueError('unverified prerequisite: '+name)
+	planner=stores['planner'];proof=stores['proof'];coordinator=stores['coordinator']
+	toolchain={'python':sys.version,'runtime_sha256':file_sha(Path('/usr/bin/python3')),'bootstrap_host_sha256':file_sha(Path(__file__)),'platform':platform.machine(),'sandbox_sha256':file_sha(Path(shutil.which('bwrap'))),'signer_sha256':sha(coordinator.public_bytes)}
+	blocks=[
+		Block('planner',{'spec_sha256':file_sha(ROOT/'bootstrap/specs/build-planner.robau'),'proposal_sha256':file_sha(ROOT/'bootstrap/proposals/build_planner.py')},{'role':'dependency build identity and invalidation'},tests={'fixtures':615,'suite':'planner-v1'}),
+		Block('proof',{'spec_sha256':file_sha(ROOT/'bootstrap/specs/proof-obligations.robau'),'proposal_sha256':file_sha(ROOT/'bootstrap/proposals/proof_obligations.py')},{'role':'typed proof-obligation generation'},tests={'fixtures':258,'suite':'proof-v1'}),
+		Block('coordinator',{'spec_sha256':file_sha(ROOT/'bootstrap/specs/build-coordinator.robau'),'proposal_sha256':file_sha(ROOT/'bootstrap/proposals/build_coordinator.py')},{'role':'effect-limited successor build planning'},('planner','proof'),frozenset(),{'fixtures':coordinator.case_count,'suite':'coordinator-v1'}),
+	]
+	keys,planner_evidence=shadow_plan(planner,blocks,toolchain=toolchain,verification_policy={'policy':'differential-shadow-v1','harnesses':{n:receipts[n]['identity']['harness_sha256'] for n in receipts}},integration_tests='self-successor-build-v1')
+	proposal_hash=file_sha(ROOT/'bootstrap/proposals/build_coordinator.py')
+	request={'schema':'robausam-build-actions-v1','components':[
+		{'name':'planner','key':keys['planner'].build,'dependencies':[],'status':'verified','builder':'python-bytecode-v1','source_sha256':file_sha(ROOT/'bootstrap/proposals/build_planner.py'),'artifact':planner.artifact_name,'tests':'planner-v1'},
+		{'name':'proof','key':keys['proof'].build,'dependencies':[],'status':'verified','builder':'python-bytecode-v1','source_sha256':file_sha(ROOT/'bootstrap/proposals/proof_obligations.py'),'artifact':proof.artifact_name,'tests':'proof-v1'},
+		{'name':'coordinator','key':keys['coordinator'].build,'dependencies':['planner','proof'],'status':'missing','builder':'python-bytecode-v1','source_sha256':proposal_hash,'artifact':coordinator.artifact_name,'tests':'coordinator-v1'}]}
+	expected=reference_coordinate(request);generated,coord_receipt=coordinator.execute([{'op':'plan','request':request}])
+	if generated!=[{'ok':True,'value':expected}]:raise ValueError('generated coordinator disagrees with trusted reference')
+	# Host-side allowlist: exact three actions, exact component, exact source,
+	# exact output basename and exact named test suite. No shell or dynamic path.
+	actions=expected['actions'];required=[('reuse-verified','planner'),('reuse-verified','proof'),('compile-python-bytecode','coordinator'),('test-component','coordinator'),('publish-successor','coordinator')]
+	if [(a['action'],a['component']) for a in actions]!=required:raise ValueError('unexpected generated action sequence')
+	for name in ('planner','proof'):
+		a=actions[0 if name=='planner' else 1]
+		if a['key']!=keys[name].build or a['artifact']!=stores[name].artifact_name:raise ValueError('invalid reuse action')
+		stores[name].verified_bytes()
+	compile_action=actions[2];test_action=actions[3];publish_action=actions[4]
+	if compile_action!={'action':'compile-python-bytecode','component':'coordinator','key':keys['coordinator'].build,'source_sha256':proposal_hash,'artifact':coordinator.artifact_name,'builder':'python-bytecode-v1'}:raise ValueError('unapproved compile action')
+	if test_action!={'action':'test-component','component':'coordinator','key':keys['coordinator'].build,'tests':'coordinator-v1'}:raise ValueError('unapproved test action')
+	if publish_action!={'action':'publish-successor','component':'coordinator','key':keys['coordinator'].build,'artifact':coordinator.artifact_name}:raise ValueError('unapproved publish action')
+	cases=coordinator.h.fixtures();expected_cases=[coordinator.h.reference(x) for x in cases]
+	if len(cases)!=coordinator.case_count:raise ValueError('unexpected coordinator fixture count')
+	out=Path(output).absolute()
+	if out.exists() or out.is_symlink():raise ValueError('successor output already exists')
+	out.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+	with tempfile.TemporaryDirectory(prefix='.robau-successor-',dir=out.parent) as temp:
+		t=Path(temp);src=t/'proposal.py';src.write_bytes(coordinator.proposal_bytes);first=t/coordinator.artifact_name;second=t/'repeat.pyc'
+		coordinator.h.compile_candidate(src,first);coordinator.h.compile_candidate(src,second)
+		if first.read_bytes()!=second.read_bytes() or coordinator.h.sandbox(first,cases)!=expected_cases or coordinator.h.sandbox(second,cases)!=expected_cases:raise ValueError('successor compile or test failed')
+		# The successor must reproduce the currently trusted stage-1 artifact.
+		_,stage1_bytes=coordinator.verified_bytes()
+		if first.read_bytes()!=stage1_bytes:raise ValueError('successor is not byte-identical to stage-1 coordinator')
+		receipt={'schema':'robausam-self-successor-v1','status':'stage1-planned-stage0-executed','generation':2,'components':{n:{'bootstrap_receipt_key':receipts[n]['key'],'artifact_sha256':receipts[n]['artifact_sha256']} for n in receipts},'planner_build_keys':{n:asdict(k) for n,k in keys.items()},'planner_evidence':planner_evidence,'coordinator_receipt_key':coord_receipt['key'],'coordinator_artifact_sha256':coord_receipt['artifact_sha256'],'build_plan':expected,'build_plan_sha256':sha(canonical(expected)),'source_sha256':proposal_hash,'successor_sha256':file_sha(first),'stage1_sha256':sha(stage1_bytes),'fixture_count':len(cases),'fixture_sha256':sha(canonical(cases)),'expected_sha256':sha(canonical(expected_cases)),'host_executor_sha256':file_sha(Path(__file__)),'trust_root_sha256':sha(coordinator.public_bytes)}
+		payload=canonical(receipt);(t/'receipt.json').write_bytes(payload);sig=openssl(['pkeyutl','-sign','-rawin','-inkey',Path(private_key).absolute(),'-in',t/'receipt.json']);coordinator._signature(payload,sig);(t/'signature').write_bytes(sig);src.unlink();second.unlink();t.rename(out)
+	# Verify published receipt and exact artifact after atomic publication.
+	published=json.loads((out/'receipt.json').read_text());artifact=safe_file(out,'coordinator.pyc').read_bytes();coordinator._signature(canonical(published),(out/'signature').read_bytes())
+	if canonical(published)!=(out/'receipt.json').read_bytes() or sha(artifact)!=published['successor_sha256'] or sha(artifact)!=published['stage1_sha256']:raise ValueError('published successor verification failed')
+	return {'output':str(out),'receipt':published,'signature_hex':(out/'signature').read_bytes().hex(),'public_key':coordinator.public_bytes.decode(),'artifact_bytes':len(artifact)}
+
+
 def main():
 	p=argparse.ArgumentParser(prog='robau bootstrap',description=__doc__);sub=p.add_subparsers(dest='command',required=True)
 	for command in ('build','verify','plan'):
 		s=sub.add_parser(command);s.add_argument('--store',type=Path,required=True);s.add_argument('--public-key',type=Path,required=True);s.add_argument('--component',choices=tuple(COMPONENTS),default='planner')
 		if command=='build':s.add_argument('--private-key',type=Path)
 		if command=='plan':s.add_argument('request',type=Path)
-	a=p.parse_args();store=BootstrapStore(a.store,a.public_key,a.component)
+	sb=sub.add_parser('self-build');sb.add_argument('--store',type=Path,required=True);sb.add_argument('--public-key',type=Path,required=True);sb.add_argument('--private-key',type=Path,required=True);sb.add_argument('--output',type=Path,required=True)
+	a=p.parse_args()
+	if a.command=='self-build':
+		try:print(json.dumps(self_build(a.store,a.public_key,a.private_key,a.output),indent=2,ensure_ascii=False))
+		except (ValueError,KeyError,OSError,subprocess.SubprocessError) as e:p.exit(1,'self-build rejected: '+str(e)+'\n')
+		return
+	store=BootstrapStore(a.store,a.public_key,a.component)
 	if a.command=='plan' and a.component!='planner':p.error('plan requires planner component')
 	try:
 		if a.command=='build':result=store.build(a.private_key)
