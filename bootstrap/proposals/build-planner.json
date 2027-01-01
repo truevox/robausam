@@ -1,0 +1,11 @@
+{
+  "schema": "robausam-bootstrap-proposal-v1",
+  "source": "bootstrap/specs/build-planner.robau",
+  "source_sha256": "36b488636faf9bf387717cd558a8be99b0440ffb156ba8c685db149ee0239bf7",
+  "proposal": "bootstrap/proposals/build_planner.py",
+  "proposal_sha256": "fc69492c9ce30a9bb232b41d0b01551270e1de838efce6a7a379bb8e1219bbd5",
+  "provider": "GPT-6.2 interactive frontier assistant",
+  "target": "python-bootstrap",
+  "approval": "experimental proposal; user authorized self-hosting work, not a general source-fidelity certificate",
+  "limitations": "graph and JSON behavior checked differentially, not mechanically proven from unrestricted English"
+}
