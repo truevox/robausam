@@ -40,3 +40,7 @@ Exact claim: **full generated compiler-graph, stage-0-executed successor build**
 ## Next concrete milestone
 
 Move one generated component from Python proposal bytecode to an approved Robausam target implementation, with source-fidelity and end-to-end executable checks. Exercise one-component change/revert through the full generated graph and effect policy to demonstrate selective invalidation and zero unnecessary builds. Independently review the host adapter, grant policy, receipt binding and recovery path before considering any production default change. Keep stage 0 as the recovery trust anchor.
+
+## Stage 2: first native executable component
+
+2027-01-01: Marvin approved Rust as first generated executable target (ACE remains the linguistic IR; compiler implementation language separate). Native proof-obligation generator built from a source-bound frontier Rust proposal, with a bounded frame adapter and no third-party crates. 258/258 differential cases in two byte-identical ELF builds, signed store/public-key reuse, 33 actual Z3/registry plans and 132 matching records, 26/26 expected statuses, 40/40 regressions. See `benchmarks/native-proof`. Native proof generation is opt-in and stage 0 still builds/signs. The full generated graph still uses Python bytecode; extend its typed builder/effect policy to permit fixed Rust compilation before native graph change/revert. No production promotion.

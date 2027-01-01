@@ -14,7 +14,7 @@ Maintain distinct identities: exact source and translation context; approved IR 
 
 ## Implementation language — open decision
 
-Python prototype demonstrates dependency-key logic. Rust is a serious candidate for the typed IR, compiler/runtime core, and primary generated target because of exhaustive enums, ownership, traits, explicit errors, Cargo and formal-verification tooling. Explore Rust-to-Wasm/WASI with WIT component interfaces for independently linked, capability-limited generated blocks. Rust is not itself a sandbox or proof of user intent; Kani/Verus and independent contract tests would be additional gates. Python can remain research/provider glue; JS/TS useful for browser targets. No multi-target implementation promised until a walking skeleton passes tests. Benchmark compile latency, verification effort and warm reuse; no final language commitment until Marvin decides.
+Python prototype demonstrates dependency-key logic. Marvin approved Rust as the first generated executable target on 2027-01-01. Rust remains a candidate for the separate typed IR/compiler/runtime implementation language because of exhaustive enums, ownership, traits, explicit errors, Cargo and formal-verification tooling. Explore Rust-to-Wasm/WASI with WIT component interfaces for independently linked, capability-limited generated blocks. Rust is not itself a sandbox or proof of user intent; Kani/Verus and independent contract tests would be additional gates. Python can remain research/provider glue; JS/TS useful for browser targets. No multi-target implementation promised until a walking skeleton passes tests. Benchmark compile latency, verification effort and warm reuse; the compiler implementation language remains a separate open decision.
 
 ## Prototype
 

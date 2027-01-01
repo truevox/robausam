@@ -14,12 +14,17 @@ from src.robausam.registry import Registry
 from cases import cases
 
 def main():
-	p=argparse.ArgumentParser();p.add_argument('--z3',required=True);p.add_argument('--cache',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--bootstrap-store',type=Path);p.add_argument('--bootstrap-public-key',type=Path);a=p.parse_args();s=Solver(a.z3);start=time.monotonic();rows=[]
+	p=argparse.ArgumentParser();p.add_argument('--z3',required=True);p.add_argument('--cache',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--bootstrap-store',type=Path);p.add_argument('--bootstrap-public-key',type=Path);p.add_argument('--native-proof-rust',type=Path);a=p.parse_args();s=Solver(a.z3);start=time.monotonic();rows=[]
 	if bool(a.bootstrap_store)!=bool(a.bootstrap_public_key):p.error('bootstrap store and public key required together')
 	if a.bootstrap_store:
 		from src.robausam.bootstrap import BootstrapStore
 		from src.robausam.proof_shadow import ObligationShadow
-		s.obligation_shadow=ObligationShadow(BootstrapStore(a.bootstrap_store,a.bootstrap_public_key,'proof'))
+		if a.native_proof_rust:
+			from src.robausam.native_proof import NativeProofStore
+			store=NativeProofStore(a.bootstrap_store,a.bootstrap_public_key,a.native_proof_rust)
+		else:store=BootstrapStore(a.bootstrap_store,a.bootstrap_public_key,'proof')
+		s.obligation_shadow=ObligationShadow(store)
+	elif a.native_proof_rust:p.error('native proof requires bootstrap store and public key')
 	for name,r,c,expected in cases():
 		proof=compatibility(r,c,s);rows.append({'id':name,'request':asdict(r),'candidate':asdict(c),'expected':expected,'proof':proof});assert proof['status']==expected,(name,proof)
 	with tempfile.TemporaryDirectory(prefix='robausam-contract-') as t:
@@ -38,6 +43,6 @@ def main():
 		cmd=['bwrap','--unshare-all','--die-with-parent','--new-session','--ro-bind','/usr','/usr','--ro-bind','/lib','/lib','--ro-bind','/lib64','/lib64','--proc','/proc','--dev','/dev','--tmpfs','/tmp','--clearenv','--ro-bind',str(lib),'/tmp/block.so','/usr/bin/python3','-c',script]
 		outputs=json.loads(subprocess.run(cmd,capture_output=True,text=True,check=True,timeout=10).stdout);assert outputs==[10,10,10,10,11,42]
 	r={'solver':{'version':s.version,'sha256':s.sha256},'cases':rows,'registry':registry,'consumer':{'inputs':[-7,0,7,10,11,42],'outputs':outputs,'artifact_sha256':m['artifact_sha256'],'compile_calls':0,'llm_calls':0},'elapsed_ms':round((time.monotonic()-start)*1000,2)}
-	if a.bootstrap_store:r['generated_obligations']={'plans':s.obligation_shadow.calls,'records':s.obligation_shadow.records,'receipt_key':s.obligation_shadow.store.key}
+	if a.bootstrap_store:r['generated_obligations']={'plans':s.obligation_shadow.calls,'records':s.obligation_shadow.records,'receipt_key':s.obligation_shadow.store.key,'target':s.obligation_shadow.store.identity.get('target','python-bootstrap')}
 	a.out.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({'cases':len(rows),'statuses':{v:sum(x['proof']['status']==v for x in rows) for v in ('compatible','incompatible','unsupported','unknown')},'registry_queries':len(registry),'consumer':r['consumer'],'elapsed_ms':r['elapsed_ms']},indent=2))
 if __name__=='__main__':main()
