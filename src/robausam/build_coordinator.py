@@ -9,7 +9,7 @@ KEY=re.compile(r'[0-9a-f]{64}\Z')
 NAME=re.compile(r'[a-z][a-z0-9_-]{0,63}\Z')
 ARTIFACT=re.compile(r'[a-zA-Z0-9_.-]{1,80}\Z')
 BUILDERS={'python-bytecode-v1'}
-TESTS={'coordinator-v1','planner-v1','proof-v1'}
+TESTS={'coordinator-v1','planner-v1','proof-v1','effects-v1'}
 SCHEMA='robausam-build-actions-v1'
 
 def plan(request):

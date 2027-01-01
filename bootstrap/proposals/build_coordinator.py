@@ -7,7 +7,7 @@ H='[0-9a-f]{64}'
 N='[a-z][a-z0-9_-]{0,63}'
 A='[a-zA-Z0-9_.-]{1,80}'
 BUILDERS={'python-bytecode-v1'}
-TESTS={'coordinator-v1','planner-v1','proof-v1'}
+TESTS={'coordinator-v1','planner-v1','proof-v1','effects-v1'}
 SCHEMA='robausam-build-actions-v1'
 
 def plan(r):

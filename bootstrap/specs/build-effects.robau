@@ -1,0 +1,23 @@
+# PURPOSE
+Authorize a deterministic build plan only when every requested host effect is declared in the component's source IR and explicitly granted by the trusted host policy. This component plans effects; it does not execute them.
+
+# INPUT
+Exact JSON schema robausam-effect-request-v1: plan (robausam-build-actions-v1), source_effects (robausam-source-effects-v1 with component, source_sha256 and capability descriptors), host_grants (robausam-host-grants-v1), verified (component -> signed receipt and artifact hashes for reuse actions), and sandbox_policy_sha256. Reject unknown fields, unknown components, malformed hashes, duplicate declarations/grants, duplicate effects, extra host grants not declared by source IR, missing grants, stale source hashes, invalid action order, unknown builders/test suites/sandbox policies/receipt schemas, unverified cache reuse, and any extra action.
+
+# TYPED CAPABILITIES
+- cache.read: component + signed-bootstrap-cache-v1 profile + exact verified receipt/artifact SHA-256 values.
+- compiler.invoke: component + python-bytecode-v1 builder + exact build key/source SHA-256/artifact basename.
+- sandbox.execute: component + named test suite + network-none-v1 sandbox + exact build key/artifact/sandbox-policy SHA-256.
+- artifact.publish: component + robausam-bootstrap-store-v1 receipt schema + exact build key/artifact basename.
+
+# ORDER
+A reused component has exactly one cache.read effect and requires verified receipt/artifact hashes. A missing component has exactly compiler.invoke, sandbox.execute, artifact.publish in that order, all bound to one build key and artifact. Publication before successful testing, source substitution, dependency/action reordering, or reuse of an unverified artifact is rejected. Paths, commands, executable names, environment variables, URLs, network permissions, private keys and signer choices are not representable.
+
+# OUTPUT
+A deterministic effect plan containing hashes of the build plan, source-effect declarations, host-grant policy and sandbox policy, plus one typed effect record per action in the same order. Effect records contain logical component/artifact identifiers and hashes, never filesystem paths or command strings.
+
+# AUTHORITY AND EFFECTS
+Pure planning only. The trusted stage-0 host owns cache reads, source-path resolution, executable identity, CPython invocation, sandbox setup, artifact writes, publication and signing. Generated IR cannot authorize itself: the host supplies grants from a separately hashed policy. The host independently compares this plan with a reference and checks the fixed capability allowlist before executing. Signing keys never enter the generated plan or effect trace.
+
+# VERIFICATION
+Use an independently implemented reference and generated proposal. Compare exact canonical outputs across fixed valid plans, mixed reuse/build plans, malformed and adversarial requests, denied/missing/excess grants, source/hash substitution, action reordering, path/command injection attempts and at least 400 seeded plans. Compile twice and require byte-identical artifacts. Execute the generated effect planner in a network-disabled sandbox. Record source, plan, policy, component, effect and artifact provenance.

@@ -1,0 +1,7 @@
+{
+  "schema": "robausam-sandbox-policy-v1",
+  "id": "network-none-v1",
+  "network": "none",
+  "filesystem": "read-only-runtime+private-tmpfs",
+  "process": "pinned-python-bytecode-and-named-tests"
+}

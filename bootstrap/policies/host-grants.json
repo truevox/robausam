@@ -1,0 +1,109 @@
+{
+  "schema": "robausam-host-grants-v1",
+  "components": [
+    {
+      "component": "planner",
+      "capabilities": [
+        {
+          "kind": "cache.read",
+          "component": "planner",
+          "profile": "signed-bootstrap-cache-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "planner",
+          "builder": "python-bytecode-v1"
+        },
+        {
+          "kind": "sandbox.execute",
+          "component": "planner",
+          "suite": "planner-v1",
+          "sandbox": "network-none-v1"
+        },
+        {
+          "kind": "artifact.publish",
+          "component": "planner",
+          "receipt_schema": "robausam-bootstrap-store-v1"
+        }
+      ]
+    },
+    {
+      "component": "proof",
+      "capabilities": [
+        {
+          "kind": "cache.read",
+          "component": "proof",
+          "profile": "signed-bootstrap-cache-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "proof",
+          "builder": "python-bytecode-v1"
+        },
+        {
+          "kind": "sandbox.execute",
+          "component": "proof",
+          "suite": "proof-v1",
+          "sandbox": "network-none-v1"
+        },
+        {
+          "kind": "artifact.publish",
+          "component": "proof",
+          "receipt_schema": "robausam-bootstrap-store-v1"
+        }
+      ]
+    },
+    {
+      "component": "effects",
+      "capabilities": [
+        {
+          "kind": "cache.read",
+          "component": "effects",
+          "profile": "signed-bootstrap-cache-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "effects",
+          "builder": "python-bytecode-v1"
+        },
+        {
+          "kind": "sandbox.execute",
+          "component": "effects",
+          "suite": "effects-v1",
+          "sandbox": "network-none-v1"
+        },
+        {
+          "kind": "artifact.publish",
+          "component": "effects",
+          "receipt_schema": "robausam-bootstrap-store-v1"
+        }
+      ]
+    },
+    {
+      "component": "coordinator",
+      "capabilities": [
+        {
+          "kind": "cache.read",
+          "component": "coordinator",
+          "profile": "signed-bootstrap-cache-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "coordinator",
+          "builder": "python-bytecode-v1"
+        },
+        {
+          "kind": "sandbox.execute",
+          "component": "coordinator",
+          "suite": "coordinator-v1",
+          "sandbox": "network-none-v1"
+        },
+        {
+          "kind": "artifact.publish",
+          "component": "coordinator",
+          "receipt_schema": "robausam-bootstrap-store-v1"
+        }
+      ]
+    }
+  ]
+}
