@@ -1,0 +1,1 @@
+Given a signed 64-bit integer X, return 100 if X is greater than 100; otherwise return X as a signed 64-bit integer. Perform no external action.

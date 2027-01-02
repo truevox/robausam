@@ -1,0 +1,305 @@
+{
+  "runs": {
+    "cold": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "conditional_binary",
+          "resolution": "built",
+          "source_key": "e2b797adf34dc881984fc0f36c0b639c691603aff95226ee6aa63e83504d3dd1",
+          "manifest_id": "296890949353de82d1ad62b632521cef450c03ac763a637cfaa1f7334451cede",
+          "artifact_sha256": "d6b1ebfb272ae0a12ee027f5587e6d53babb64df4686ed06640b851c0d1520d4",
+          "graph_build_key": "fd29bd9449298c8ecf761007805d94811b7effd712dd04d67f38c54c54bca097",
+          "native_compile_calls": 1
+        },
+        {
+          "step": 1,
+          "name": "conditional_unary",
+          "resolution": "built",
+          "source_key": "31c4d617596b6ae5c185cd7b5fd2ffa338b3ed1f67b300e88b34afc23c2c42cc",
+          "manifest_id": "67dbea263a60b366d41ac2130b24d25b1ee278322525a5cfcf3a647596cd3f27",
+          "artifact_sha256": "e4ddd05dae152f1b267cc0f1d6d01c0d9879c31dcd9762a7a82a96527cd998bd",
+          "graph_build_key": "22bbe642b5b596418a74fb0e79bc348dadffad50a1943f31a1b9c21af8406be7",
+          "native_compile_calls": 1
+        },
+        {
+          "step": 2,
+          "name": "conditional_unary",
+          "resolution": "built",
+          "source_key": "b0d35a87e8a8c5ada473c2f038ca6d3a80fda8c01d0c2f39d9e25bb9da6149ea",
+          "manifest_id": "eb16ec91c1534ec03ee67b241c8f53bac1278294bb336f2a7887ab1bc212d5ab",
+          "artifact_sha256": "19026534b63791a360313a77011369111cc02dbb03f56857da908cd42df24b3b",
+          "graph_build_key": "a6fe5bb1049405ee4d2cede6298367f979a4ddcc0e3b08499efb9ff23738c10d",
+          "native_compile_calls": 1
+        }
+      ],
+      "outputs": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "880cd882dc11005f6a624c23c6040f26f34dacf5fd4a2ea854f010917b36d298",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "aa5219709626d6b2df03b5b6612dc856a1420a2f64921b8af3dcd9a1ddcc3beb",
+      "solver_checks": 48,
+      "native_proof_records": 48,
+      "llm_calls": 0,
+      "elapsed_ms": 4107.73
+    },
+    "warm": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "conditional_binary",
+          "resolution": "exact-hit",
+          "source_key": "e2b797adf34dc881984fc0f36c0b639c691603aff95226ee6aa63e83504d3dd1",
+          "manifest_id": "296890949353de82d1ad62b632521cef450c03ac763a637cfaa1f7334451cede",
+          "artifact_sha256": "d6b1ebfb272ae0a12ee027f5587e6d53babb64df4686ed06640b851c0d1520d4",
+          "graph_build_key": "fd29bd9449298c8ecf761007805d94811b7effd712dd04d67f38c54c54bca097",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 1,
+          "name": "conditional_unary",
+          "resolution": "exact-hit",
+          "source_key": "31c4d617596b6ae5c185cd7b5fd2ffa338b3ed1f67b300e88b34afc23c2c42cc",
+          "manifest_id": "67dbea263a60b366d41ac2130b24d25b1ee278322525a5cfcf3a647596cd3f27",
+          "artifact_sha256": "e4ddd05dae152f1b267cc0f1d6d01c0d9879c31dcd9762a7a82a96527cd998bd",
+          "graph_build_key": "22bbe642b5b596418a74fb0e79bc348dadffad50a1943f31a1b9c21af8406be7",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 2,
+          "name": "conditional_unary",
+          "resolution": "exact-hit",
+          "source_key": "b0d35a87e8a8c5ada473c2f038ca6d3a80fda8c01d0c2f39d9e25bb9da6149ea",
+          "manifest_id": "eb16ec91c1534ec03ee67b241c8f53bac1278294bb336f2a7887ab1bc212d5ab",
+          "artifact_sha256": "19026534b63791a360313a77011369111cc02dbb03f56857da908cd42df24b3b",
+          "graph_build_key": "a6fe5bb1049405ee4d2cede6298367f979a4ddcc0e3b08499efb9ff23738c10d",
+          "native_compile_calls": 0
+        }
+      ],
+      "outputs": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "880cd882dc11005f6a624c23c6040f26f34dacf5fd4a2ea854f010917b36d298",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "aa5219709626d6b2df03b5b6612dc856a1420a2f64921b8af3dcd9a1ddcc3beb",
+      "solver_checks": 0,
+      "native_proof_records": 0,
+      "llm_calls": 0,
+      "elapsed_ms": 153.01
+    },
+    "minimum": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "conditional_binary",
+          "resolution": "built",
+          "source_key": "13b8cdc5547a38f4f0173a033db888ebdec06474f8423841214d1e0fb5b099d9",
+          "manifest_id": "8af9364ca0e319a674dc35c408497a32662ddbf8266a8eb80faf08ef8334c2bd",
+          "artifact_sha256": "8ee49914dfb6226e0fbf6dcf561e19f5e5f4f313a5a3a5f121e1713affe5dfd8",
+          "graph_build_key": "678b75480a0c5e6926e534269d0995b333bec2e50b391f5f6cc493c67c7a6532",
+          "native_compile_calls": 1
+        }
+      ],
+      "outputs": [
+        3,
+        3,
+        0,
+        -2147483648
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "880cd882dc11005f6a624c23c6040f26f34dacf5fd4a2ea854f010917b36d298",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "4141097dde79cb7a37c62054ce48ac4ce0cacb8fa376b4fa120ebebf87e7a289",
+      "solver_checks": 24,
+      "native_proof_records": 24,
+      "llm_calls": 0,
+      "elapsed_ms": 4533.44
+    },
+    "reused": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "conditional_binary",
+          "resolution": "registry-reuse",
+          "source_key": "30587f54bad9bd04a076779ed8490a2eda030a224838ea6daf989932822c3b1c",
+          "manifest_id": "296890949353de82d1ad62b632521cef450c03ac763a637cfaa1f7334451cede",
+          "artifact_sha256": "d6b1ebfb272ae0a12ee027f5587e6d53babb64df4686ed06640b851c0d1520d4",
+          "graph_build_key": "c886e1c9e598c511e2773af2b86602729567454456a8130dcc54f393e8406c98",
+          "native_compile_calls": 0
+        }
+      ],
+      "outputs": [
+        4,
+        4,
+        4294967295
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "880cd882dc11005f6a624c23c6040f26f34dacf5fd4a2ea854f010917b36d298",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "73caa04c1b775f5cc632de21e98353e143a37b984de91c08121ef92e427702a4",
+      "solver_checks": 8,
+      "native_proof_records": 8,
+      "llm_calls": 0,
+      "elapsed_ms": 450.17
+    },
+    "changed": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "conditional_binary",
+          "resolution": "exact-hit",
+          "source_key": "e2b797adf34dc881984fc0f36c0b639c691603aff95226ee6aa63e83504d3dd1",
+          "manifest_id": "296890949353de82d1ad62b632521cef450c03ac763a637cfaa1f7334451cede",
+          "artifact_sha256": "d6b1ebfb272ae0a12ee027f5587e6d53babb64df4686ed06640b851c0d1520d4",
+          "graph_build_key": "fd29bd9449298c8ecf761007805d94811b7effd712dd04d67f38c54c54bca097",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 1,
+          "name": "conditional_unary",
+          "resolution": "exact-hit",
+          "source_key": "31c4d617596b6ae5c185cd7b5fd2ffa338b3ed1f67b300e88b34afc23c2c42cc",
+          "manifest_id": "67dbea263a60b366d41ac2130b24d25b1ee278322525a5cfcf3a647596cd3f27",
+          "artifact_sha256": "e4ddd05dae152f1b267cc0f1d6d01c0d9879c31dcd9762a7a82a96527cd998bd",
+          "graph_build_key": "22bbe642b5b596418a74fb0e79bc348dadffad50a1943f31a1b9c21af8406be7",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 2,
+          "name": "conditional_unary",
+          "resolution": "built",
+          "source_key": "774e13be012905028866e6da4ca4494f36c058b292d68134a1f8bb71089fb9be",
+          "manifest_id": "fb84f1194bc4eb098f509aa4061a2486cf45d532fc2a7c91c399462f2a14ad42",
+          "artifact_sha256": "10ec8d948a28cd53e3bc8851ccbaca2cd1edd25bd80e0586b2fc463cdb6f0243",
+          "graph_build_key": "c8001612e32f20b268d058b221ade521064bbc25977f6d6dd5b992fa29114750",
+          "native_compile_calls": 1
+        }
+      ],
+      "outputs": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "880cd882dc11005f6a624c23c6040f26f34dacf5fd4a2ea854f010917b36d298",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "83325b854ee8ec7250ecc2ace98d8be34fab06538deb1633b682cd5fd80f42b9",
+      "solver_checks": 24,
+      "native_proof_records": 24,
+      "llm_calls": 0,
+      "elapsed_ms": 1453.06
+    },
+    "reverted": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "conditional_binary",
+          "resolution": "exact-hit",
+          "source_key": "e2b797adf34dc881984fc0f36c0b639c691603aff95226ee6aa63e83504d3dd1",
+          "manifest_id": "296890949353de82d1ad62b632521cef450c03ac763a637cfaa1f7334451cede",
+          "artifact_sha256": "d6b1ebfb272ae0a12ee027f5587e6d53babb64df4686ed06640b851c0d1520d4",
+          "graph_build_key": "fd29bd9449298c8ecf761007805d94811b7effd712dd04d67f38c54c54bca097",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 1,
+          "name": "conditional_unary",
+          "resolution": "exact-hit",
+          "source_key": "31c4d617596b6ae5c185cd7b5fd2ffa338b3ed1f67b300e88b34afc23c2c42cc",
+          "manifest_id": "67dbea263a60b366d41ac2130b24d25b1ee278322525a5cfcf3a647596cd3f27",
+          "artifact_sha256": "e4ddd05dae152f1b267cc0f1d6d01c0d9879c31dcd9762a7a82a96527cd998bd",
+          "graph_build_key": "22bbe642b5b596418a74fb0e79bc348dadffad50a1943f31a1b9c21af8406be7",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 2,
+          "name": "conditional_unary",
+          "resolution": "exact-hit",
+          "source_key": "b0d35a87e8a8c5ada473c2f038ca6d3a80fda8c01d0c2f39d9e25bb9da6149ea",
+          "manifest_id": "eb16ec91c1534ec03ee67b241c8f53bac1278294bb336f2a7887ab1bc212d5ab",
+          "artifact_sha256": "19026534b63791a360313a77011369111cc02dbb03f56857da908cd42df24b3b",
+          "graph_build_key": "a6fe5bb1049405ee4d2cede6298367f979a4ddcc0e3b08499efb9ff23738c10d",
+          "native_compile_calls": 0
+        }
+      ],
+      "outputs": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "880cd882dc11005f6a624c23c6040f26f34dacf5fd4a2ea854f010917b36d298",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "aa5219709626d6b2df03b5b6612dc856a1420a2f64921b8af3dcd9a1ddcc3beb",
+      "solver_checks": 0,
+      "native_proof_records": 0,
+      "llm_calls": 0,
+      "elapsed_ms": 152.65
+    }
+  },
+  "unit_evidence": [
+    {
+      "manifest_id": "296890949353de82d1ad62b632521cef450c03ac763a637cfaa1f7334451cede",
+      "unit_cases": 49,
+      "proof_summary": "built /work/block.rs (3 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    },
+    {
+      "manifest_id": "67dbea263a60b366d41ac2130b24d25b1ee278322525a5cfcf3a647596cd3f27",
+      "unit_cases": 8,
+      "proof_summary": "built /work/block.rs (3 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    },
+    {
+      "manifest_id": "eb16ec91c1534ec03ee67b241c8f53bac1278294bb336f2a7887ab1bc212d5ab",
+      "unit_cases": 8,
+      "proof_summary": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    },
+    {
+      "manifest_id": "8af9364ca0e319a674dc35c408497a32662ddbf8266a8eb80faf08ef8334c2bd",
+      "unit_cases": 49,
+      "proof_summary": "built /work/block.rs (4 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    },
+    {
+      "manifest_id": "fb84f1194bc4eb098f509aa4061a2486cf45d532fc2a7c91c399462f2a14ad42",
+      "unit_cases": 8,
+      "proof_summary": "built /work/block.rs (2 proof obligation(s) proved; 1 of 1 contract(s) determine their result; how the contracts are stated: 1 by properties)"
+    }
+  ],
+  "negative_checks": {
+    "missing_branch": "robausam: source outside reviewed dialect; no silent interpretation",
+    "mixed_type": "robausam: conditional branch type mismatch",
+    "missing_effect_declaration": "robausam: source outside reviewed dialect; no silent interpretation",
+    "unsupported_negative_literal": "robausam: source outside reviewed dialect; no silent interpretation"
+  },
+  "public_key_only_after_key_deletion": true,
+  "work": "/tmp/robau-conditional.N2eshk",
+  "private_key_deleted": true
+}

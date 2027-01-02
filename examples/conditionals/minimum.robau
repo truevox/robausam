@@ -1,0 +1,1 @@
+Given two signed 32-bit integers X and Y, return X if X is less than Y; otherwise return Y as a signed 64-bit integer. Perform no external action.

@@ -1,0 +1,1 @@
+Given a signed 64-bit integer X, return true if X is less than 10; otherwise return false as a Boolean. Perform no external action.

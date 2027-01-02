@@ -62,4 +62,4 @@ class SourceCache:
 def local_policy(registry,ape,lexicon,z3,toolchain_manifest,context='reviewed-source-v1'):
 	"""Exact local policy fingerprint, not a hermetic dependency closure."""
 	here=Path(__file__).resolve().parent;stores=[registry.legacy,*registry.typed]
-	return {'context':context,'code':{n:file_sha(here/n) for n in ('source_cache.py','ace_bridge.py','contracts.py','registry.py','typed_registry.py','unified.py','source_build.py')},'ape_wrapper_sha256':file_sha(Path(ape)),'lexicon_sha256':file_sha(Path(lexicon)),'z3_sha256':file_sha(Path(z3)),'toolchain_manifest_sha256':file_sha(Path(toolchain_manifest)),'store_keys':[file_sha(s.public_key) for s in stores]}
+	return {'context':context,'code':{n:file_sha(here/n) for n in ('source_cache.py','ace_bridge.py','contracts.py','registry.py','typed_registry.py','unified.py','source_build.py','conditional_oracle.py')},'ape_wrapper_sha256':file_sha(Path(ape)),'lexicon_sha256':file_sha(Path(lexicon)),'z3_sha256':file_sha(Path(z3)),'toolchain_manifest_sha256':file_sha(Path(toolchain_manifest)),'store_keys':[file_sha(s.public_key) for s in stores]}

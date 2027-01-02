@@ -34,6 +34,25 @@ def proof_contract(l):
 	b=l.body
 	if l.name.startswith('floor_'):
 		k=int(l.name[6:]);post=('and',('=>',('<','x0',k),('=','y0',k)),('=>',('>=','x0',k),('=','y0','x0')))
+	elif l.name.startswith('conditional_'):
+		_,condition,yes,no=b;op,left,right=condition
+		# Independent result properties for extrema, distance and classifiers.
+		if yes==left and no==right or yes==right and no==left:
+			minimum=(yes==left and op=='<') or (yes==right and op=='>')
+			cmp='<=' if minimum else '>='
+			post=('and',(cmp,'y0',left),(cmp,'y0',right),('or',('=','y0',left),('=','y0',right)))
+		elif yes==('-',left,right) and no==('-',right,left) and op=='>':
+			post=('and',('>=','y0',0),('or',('=','y0',('-',left,right)),('=','y0',('-',right,left))))
+		elif yes is True and no is False:
+			post=('and',('=>',condition,'y0'),('=>','y0',condition))
+		elif yes is False and no is True:
+			post=('and',('=>',('not',condition),'y0'),('=>','y0',('not',condition)))
+		else:
+			def relation(v):
+				if isinstance(v,tuple) and v[0]=='+':return ('=',('-','y0',v[1]),v[2])
+				if isinstance(v,tuple) and v[0]=='-':return ('=',('+','y0',v[2]),v[1])
+				return ('=','y0',v)
+			post=('and',('=>',condition,relation(yes)),('=>',('not',condition),relation(no)))
 	elif l.name=='owner_or_admin':post=('and',('=>','x0','y0'),('=>','x1','y0'),('=>','y0',('or','x0','x1')))
 	elif isinstance(b,tuple) and b[0]=='+':post=('=',('-','y0',b[1]),b[2])
 	elif isinstance(b,tuple) and b[0]=='-':post=('=',('+','y0',b[2]),b[1])
@@ -72,7 +91,7 @@ def build(source,args,solver,cache):
 	body=l.body
 	if l.name=='owner_or_admin':body=('ite','x0',True,'x1')
 	q=emit(c,body);cd=json.loads(canonical(asdict(c)));evidence={'source.robau':source.encode(),'source.ace':(l.ace+'\n').encode(),'ape.xml':xml.encode(),'bindings.json':canonical(l.bindings),'fidelity.json':canonical({'reviewed_mapping':asdict(l.contract),'forward':f1,'reverse':f2})}
-	identity={'schema':SOURCE_SCHEMA,'contract':cd,'body':body,'quod':q,'source_evidence':{n:sha(v) for n,v in evidence.items()},'builder':file_sha(Path(__file__)),'bridge':file_sha(Path(__file__).with_name('ace_bridge.py')),'checker':file_sha(Path(__file__).with_name('contracts.py')),'ape_wrapper':file_sha(args.ape),'lexicon':file_sha(args.lexicon),'quod_binary':file_sha(args.quod/'quod'),'z3_binary':solver.sha256,'rust_wrapper':file_sha(args.rust),'toolchain_manifest':file_sha(args.manifest)};key=sha(canonical(identity));total=compatibility(c,c,solver)
+	identity={'schema':SOURCE_SCHEMA,'contract':cd,'body':body,'quod':q,'source_evidence':{n:sha(v) for n,v in evidence.items()},'builder':file_sha(Path(__file__)),'conditional_oracle':file_sha(Path(__file__).with_name('conditional_oracle.py')),'bridge':file_sha(Path(__file__).with_name('ace_bridge.py')),'checker':file_sha(Path(__file__).with_name('contracts.py')),'ape_wrapper':file_sha(args.ape),'lexicon':file_sha(args.lexicon),'quod_binary':file_sha(args.quod/'quod'),'z3_binary':solver.sha256,'rust_wrapper':file_sha(args.rust),'toolchain_manifest':file_sha(args.manifest)};key=sha(canonical(identity));total=compatibility(c,c,solver)
 	if total['status']!='compatible':raise ValueError('totality failure')
 	with tempfile.TemporaryDirectory(prefix='.stage-',dir=cache) as t:
 		work=Path(t)
@@ -82,7 +101,10 @@ def build(source,args,solver,cache):
 		if not re.search(r'\b[1-9][0-9]* proof obligation\(s\) proved\b',log) or '1 of 1 contract(s) determine their result' not in log or re.search(r'\b(warning|unknown|timeout|rejected|failed|restating)\b',log,re.I):raise ValueError('Quod proof gate: '+log)
 		names=('a','b')[:len(c.inputs)];params=', '.join(n+': '+ty for n,ty in zip(names,c.inputs));actual=', '.join(n+' as i64' if ty=='i32' else n for n,ty in zip(names,c.inputs));(work/'lib.rs').write_text(f'#[path="block.rs"] mod block;\n#[no_mangle]\npub extern "C" fn robausam_call({params}) -> {c.outputs[0]} {{ block::capability({actual}) }}\n')
 		run([args.rust,'--edition=2021','--crate-type=cdylib','--crate-name','robausam_capability','-O','-C','strip=symbols','lib.rs','-o','capability.so'],cwd=work)
-		if len(c.inputs)==1:
+		if l.name.startswith('conditional_'):
+			from .conditional_oracle import cases
+			xs,expected=cases(source)
+		elif len(c.inputs)==1:
 			k=int(l.name[6:]);xs=[(x,) for x in sorted({BOUNDS['i64'][0],-1,0,k-1,k,k+1,BOUNDS['i64'][1]})];expected=[max(k,x[0]) for x in xs]
 		else:
 			values=[False,True] if c.inputs[0]=='bool' else [-2147483648,-2147483647,-1,0,1,2147483646,2147483647];xs=list(itertools.product(values,repeat=2))
