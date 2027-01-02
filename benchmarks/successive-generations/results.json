@@ -1,0 +1,1337 @@
+{
+  "recovery_cache": {
+    "planner": "miss",
+    "effects": "miss",
+    "coordinator": "miss"
+  },
+  "runs": {
+    "g1": {
+      "variant": "original",
+      "native_coordinator": true,
+      "control_receipts": {
+        "planner": {
+          "key": "da2174507fd4dff7cdb8e7b6f9fff2dee38cf9403c2cab0d7c6eb0f8326dd099",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+        },
+        "effects": {
+          "key": "97042e9f7bf707bcff2dbcbc939c0598da8347792baaf74a19604aed60bf84cd",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+        },
+        "coordinator": {
+          "key": "f6ec8a786909bc52ddb79472e4eaa50067ab94d68c1bea650d6ab2d72e190a6d",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "planner": {
+          "contract": "a2196592074893bf26af821cc4c81cc374e9d60037ab4f9fa1ee197b9cdc3196",
+          "build": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "unit_verification": "ef041394143ab3e90e70411738ff86d5dbf882ba4f6760ed552acdfe4e6d858e",
+          "integration": "01aca3bb1f5b748bb86c0282f0d58427dab6b7f9313ab8fdcc52e69a15dd30dd"
+        },
+        "proof": {
+          "contract": "c1f902fbecbdd8e1897731bd0cf390e17b7b01f0cec527503b1aa6dba40207b0",
+          "build": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "unit_verification": "2ac6c2cb345ffc15ce57b430bd19bb1da209a9c18e3a90eaf4b2623e147de639",
+          "integration": "e351688b2cd4f52e0b979f6e84b0a977c94699a339fe16585ebdda3683122ee1"
+        },
+        "effects": {
+          "contract": "1ba4e4824d4749c22bfe9e243c122aa5ae5bffabf993173b80a155553bc80805",
+          "build": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "unit_verification": "69a6bc15b55a25d8b8be16f4d708f4b484d0c244cd20efd431b0e79449fa2a2a",
+          "integration": "36dbe5d7573a1378a94ddb0b8440f73c2710dfa38e0c325c76975f1f7324e834"
+        },
+        "coordinator": {
+          "contract": "55ee89311ba859c95af88aa06e26b2f98a577df51c05bbdd70a851bae60ae6ec",
+          "build": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "unit_verification": "d84292fac79e8a8ea8e6ead74bffce0740d5c1ea0b3609146bcb8fc834ed064b",
+          "integration": "0489836c5a791ae92ef33f1a31d87343339c42f13a1fabe8fc8dc2e8c2ea8814"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "miss",
+          "target": "python-bootstrap",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+          "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+          "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "proof": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "62f3d637ca9832e70e5bfc3411228467b825d8bb013ed8b775e0af69235e277d",
+          "receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+          "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "effects": {
+          "cache": "miss",
+          "target": "python-bootstrap",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28",
+          "receipt_sha256": "46da3cd18b03c3a5a94d05654bca7fe00cad1eb7de627529b416df26fbbd44c1",
+          "receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "coordinator": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "125c77ad2c70f1fa60705f720fb16edfcda5b386a463ee30bbe13ba64d06f4b1",
+          "receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "compile_calls": 2,
+          "test_batches": 2
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "da2174507fd4dff7cdb8e7b6f9fff2dee38cf9403c2cab0d7c6eb0f8326dd099",
+        "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "f6ec8a786909bc52ddb79472e4eaa50067ab94d68c1bea650d6ab2d72e190a6d",
+      "effect_receipt_key": "97042e9f7bf707bcff2dbcbc939c0598da8347792baaf74a19604aed60bf84cd",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "compile-python-bytecode",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "source_sha256": "fc69492c9ce30a9bb232b41d0b01551270e1de838efce6a7a379bb8e1219bbd5",
+            "builder": "python-bytecode-v1",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "test-component",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "tests": "planner-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+            "builder": "rust-native-v1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "test-component",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "tests": "proof-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "compile-python-bytecode",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "source_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+            "builder": "python-bytecode-v1",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "test-component",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "tests": "effects-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "builder": "rust-native-v1",
+            "artifact": "coordinator-native"
+          },
+          {
+            "action": "test-component",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "tests": "coordinator-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "4fb7ec73db74bdfdf00c2da28e462ffcf4e38a26c0f8152e71a9f50a30da12c4",
+        "source_effects_sha256": "94dd35913e95015e3c04fea8b9f645828d8ca614644a9a97790921d33f4b5d12",
+        "host_grants_sha256": "24d486a09b56b154f3ffd25ccedaece0a9ce16d02810d2ab33fdc4190bbf3f3d",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "sequence": 0,
+            "kind": "compiler.invoke",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "source_sha256": "fc69492c9ce30a9bb232b41d0b01551270e1de838efce6a7a379bb8e1219bbd5",
+            "artifact": "planner.pyc",
+            "builder": "python-bytecode-v1"
+          },
+          {
+            "sequence": 1,
+            "kind": "sandbox.execute",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "suite": "planner-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 2,
+            "kind": "artifact.publish",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 3,
+            "kind": "compiler.invoke",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+            "artifact": "proof-native",
+            "builder": "rust-native-v1"
+          },
+          {
+            "sequence": 4,
+            "kind": "sandbox.execute",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native",
+            "suite": "proof-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 5,
+            "kind": "artifact.publish",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 6,
+            "kind": "compiler.invoke",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "source_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+            "artifact": "effects.pyc",
+            "builder": "python-bytecode-v1"
+          },
+          {
+            "sequence": 7,
+            "kind": "sandbox.execute",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc",
+            "suite": "effects-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 8,
+            "kind": "artifact.publish",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 9,
+            "kind": "compiler.invoke",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "artifact": "coordinator-native",
+            "builder": "rust-native-v1"
+          },
+          {
+            "sequence": 10,
+            "kind": "sandbox.execute",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native",
+            "suite": "coordinator-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 11,
+            "kind": "artifact.publish",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 5933.84,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g2": {
+      "variant": "original",
+      "native_coordinator": true,
+      "control_receipts": {
+        "planner": {
+          "key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+        },
+        "effects": {
+          "key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+        },
+        "coordinator": {
+          "key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "planner": {
+          "contract": "a2196592074893bf26af821cc4c81cc374e9d60037ab4f9fa1ee197b9cdc3196",
+          "build": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "unit_verification": "ef041394143ab3e90e70411738ff86d5dbf882ba4f6760ed552acdfe4e6d858e",
+          "integration": "01aca3bb1f5b748bb86c0282f0d58427dab6b7f9313ab8fdcc52e69a15dd30dd"
+        },
+        "proof": {
+          "contract": "c1f902fbecbdd8e1897731bd0cf390e17b7b01f0cec527503b1aa6dba40207b0",
+          "build": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "unit_verification": "2ac6c2cb345ffc15ce57b430bd19bb1da209a9c18e3a90eaf4b2623e147de639",
+          "integration": "e351688b2cd4f52e0b979f6e84b0a977c94699a339fe16585ebdda3683122ee1"
+        },
+        "effects": {
+          "contract": "1ba4e4824d4749c22bfe9e243c122aa5ae5bffabf993173b80a155553bc80805",
+          "build": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "unit_verification": "69a6bc15b55a25d8b8be16f4d708f4b484d0c244cd20efd431b0e79449fa2a2a",
+          "integration": "36dbe5d7573a1378a94ddb0b8440f73c2710dfa38e0c325c76975f1f7324e834"
+        },
+        "coordinator": {
+          "contract": "55ee89311ba859c95af88aa06e26b2f98a577df51c05bbdd70a851bae60ae6ec",
+          "build": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "unit_verification": "d84292fac79e8a8ea8e6ead74bffce0740d5c1ea0b3609146bcb8fc834ed064b",
+          "integration": "0489836c5a791ae92ef33f1a31d87343339c42f13a1fabe8fc8dc2e8c2ea8814"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "miss",
+          "target": "python-bootstrap",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+          "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+          "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "proof": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "62f3d637ca9832e70e5bfc3411228467b825d8bb013ed8b775e0af69235e277d",
+          "receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+          "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "effects": {
+          "cache": "miss",
+          "target": "python-bootstrap",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28",
+          "receipt_sha256": "46da3cd18b03c3a5a94d05654bca7fe00cad1eb7de627529b416df26fbbd44c1",
+          "receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "coordinator": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "125c77ad2c70f1fa60705f720fb16edfcda5b386a463ee30bbe13ba64d06f4b1",
+          "receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "compile_calls": 2,
+          "test_batches": 2
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+        "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+      "effect_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "compile-python-bytecode",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "source_sha256": "fc69492c9ce30a9bb232b41d0b01551270e1de838efce6a7a379bb8e1219bbd5",
+            "builder": "python-bytecode-v1",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "test-component",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "tests": "planner-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+            "builder": "rust-native-v1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "test-component",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "tests": "proof-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "compile-python-bytecode",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "source_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+            "builder": "python-bytecode-v1",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "test-component",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "tests": "effects-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "builder": "rust-native-v1",
+            "artifact": "coordinator-native"
+          },
+          {
+            "action": "test-component",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "tests": "coordinator-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "4fb7ec73db74bdfdf00c2da28e462ffcf4e38a26c0f8152e71a9f50a30da12c4",
+        "source_effects_sha256": "94dd35913e95015e3c04fea8b9f645828d8ca614644a9a97790921d33f4b5d12",
+        "host_grants_sha256": "24d486a09b56b154f3ffd25ccedaece0a9ce16d02810d2ab33fdc4190bbf3f3d",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "sequence": 0,
+            "kind": "compiler.invoke",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "source_sha256": "fc69492c9ce30a9bb232b41d0b01551270e1de838efce6a7a379bb8e1219bbd5",
+            "artifact": "planner.pyc",
+            "builder": "python-bytecode-v1"
+          },
+          {
+            "sequence": 1,
+            "kind": "sandbox.execute",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "suite": "planner-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 2,
+            "kind": "artifact.publish",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 3,
+            "kind": "compiler.invoke",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+            "artifact": "proof-native",
+            "builder": "rust-native-v1"
+          },
+          {
+            "sequence": 4,
+            "kind": "sandbox.execute",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native",
+            "suite": "proof-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 5,
+            "kind": "artifact.publish",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 6,
+            "kind": "compiler.invoke",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "source_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+            "artifact": "effects.pyc",
+            "builder": "python-bytecode-v1"
+          },
+          {
+            "sequence": 7,
+            "kind": "sandbox.execute",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc",
+            "suite": "effects-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 8,
+            "kind": "artifact.publish",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 9,
+            "kind": "compiler.invoke",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "artifact": "coordinator-native",
+            "builder": "rust-native-v1"
+          },
+          {
+            "sequence": 10,
+            "kind": "sandbox.execute",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native",
+            "suite": "coordinator-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 11,
+            "kind": "artifact.publish",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 5083.04,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g3-warm": {
+      "variant": "original",
+      "native_coordinator": true,
+      "control_receipts": {
+        "planner": {
+          "key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+        },
+        "effects": {
+          "key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+        },
+        "coordinator": {
+          "key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "planner": {
+          "contract": "a2196592074893bf26af821cc4c81cc374e9d60037ab4f9fa1ee197b9cdc3196",
+          "build": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "unit_verification": "ef041394143ab3e90e70411738ff86d5dbf882ba4f6760ed552acdfe4e6d858e",
+          "integration": "01aca3bb1f5b748bb86c0282f0d58427dab6b7f9313ab8fdcc52e69a15dd30dd"
+        },
+        "proof": {
+          "contract": "c1f902fbecbdd8e1897731bd0cf390e17b7b01f0cec527503b1aa6dba40207b0",
+          "build": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "unit_verification": "2ac6c2cb345ffc15ce57b430bd19bb1da209a9c18e3a90eaf4b2623e147de639",
+          "integration": "e351688b2cd4f52e0b979f6e84b0a977c94699a339fe16585ebdda3683122ee1"
+        },
+        "effects": {
+          "contract": "1ba4e4824d4749c22bfe9e243c122aa5ae5bffabf993173b80a155553bc80805",
+          "build": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "unit_verification": "69a6bc15b55a25d8b8be16f4d708f4b484d0c244cd20efd431b0e79449fa2a2a",
+          "integration": "36dbe5d7573a1378a94ddb0b8440f73c2710dfa38e0c325c76975f1f7324e834"
+        },
+        "coordinator": {
+          "contract": "55ee89311ba859c95af88aa06e26b2f98a577df51c05bbdd70a851bae60ae6ec",
+          "build": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "unit_verification": "d84292fac79e8a8ea8e6ead74bffce0740d5c1ea0b3609146bcb8fc834ed064b",
+          "integration": "0489836c5a791ae92ef33f1a31d87343339c42f13a1fabe8fc8dc2e8c2ea8814"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "hit",
+          "target": "python-bootstrap",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+          "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+          "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "proof": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "62f3d637ca9832e70e5bfc3411228467b825d8bb013ed8b775e0af69235e277d",
+          "receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+          "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "effects": {
+          "cache": "hit",
+          "target": "python-bootstrap",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28",
+          "receipt_sha256": "46da3cd18b03c3a5a94d05654bca7fe00cad1eb7de627529b416df26fbbd44c1",
+          "receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "coordinator": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "125c77ad2c70f1fa60705f720fb16edfcda5b386a463ee30bbe13ba64d06f4b1",
+          "receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "compile_calls": 0,
+          "test_batches": 0
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+        "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+      "effect_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "reuse-verified",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "9c7f986bf9cb1e1e9bd26956fd001ad8926fad737939d386d6bcbb99ac277742",
+        "source_effects_sha256": "94dd35913e95015e3c04fea8b9f645828d8ca614644a9a97790921d33f4b5d12",
+        "host_grants_sha256": "24d486a09b56b154f3ffd25ccedaece0a9ce16d02810d2ab33fdc4190bbf3f3d",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "sequence": 0,
+            "kind": "cache.read",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+            "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+          },
+          {
+            "sequence": 1,
+            "kind": "cache.read",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "62f3d637ca9832e70e5bfc3411228467b825d8bb013ed8b775e0af69235e277d",
+            "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756"
+          },
+          {
+            "sequence": 2,
+            "kind": "cache.read",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "46da3cd18b03c3a5a94d05654bca7fe00cad1eb7de627529b416df26fbbd44c1",
+            "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+          },
+          {
+            "sequence": 3,
+            "kind": "cache.read",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "125c77ad2c70f1fa60705f720fb16edfcda5b386a463ee30bbe13ba64d06f4b1",
+            "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 1299.54,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g4-change": {
+      "variant": "alternate",
+      "native_coordinator": true,
+      "control_receipts": {
+        "planner": {
+          "key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+        },
+        "effects": {
+          "key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+        },
+        "coordinator": {
+          "key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "planner": {
+          "contract": "a2196592074893bf26af821cc4c81cc374e9d60037ab4f9fa1ee197b9cdc3196",
+          "build": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "unit_verification": "ef041394143ab3e90e70411738ff86d5dbf882ba4f6760ed552acdfe4e6d858e",
+          "integration": "01aca3bb1f5b748bb86c0282f0d58427dab6b7f9313ab8fdcc52e69a15dd30dd"
+        },
+        "proof": {
+          "contract": "c1f902fbecbdd8e1897731bd0cf390e17b7b01f0cec527503b1aa6dba40207b0",
+          "build": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+          "unit_verification": "531b89bcc82d8640a69c8b73acdef650f9fa630053612b278e270f494d70a948",
+          "integration": "d5fd64c23c62ccfca2540578e3880e53593ab500080d1683e4df5c67a0bb8ed9"
+        },
+        "effects": {
+          "contract": "1ba4e4824d4749c22bfe9e243c122aa5ae5bffabf993173b80a155553bc80805",
+          "build": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+          "unit_verification": "427d7b1e24e11c48650cf254f1643a84891c6e0cb1906f448234130e3d5930ea",
+          "integration": "87234cb6f1524f25429485b32e83b7f94306050f7b7f71e0eae6f5e00e24514e"
+        },
+        "coordinator": {
+          "contract": "55ee89311ba859c95af88aa06e26b2f98a577df51c05bbdd70a851bae60ae6ec",
+          "build": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+          "unit_verification": "2256b3d4141b0948f3b055d587f96ef5b70d6751bea593ad81140749bde0baa8",
+          "integration": "68fb215d4982a20fed5e893cbe7eb95fed78a93c4f51671e18687625859855e1"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "hit",
+          "target": "python-bootstrap",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+          "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+          "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "proof": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1f64cd432c06d0824f389f3976c77b307f77e32a6e50e1517d29a51eae328c99",
+          "receipt_sha256": "0b282b1763ed35b55d9a4052ddd4b3a0befcc6df0f01f0c83334967a1dd70beb",
+          "receipt_key": "988633b57ca8d720f291ecc03449256052220810284dd60ec5090b37343cee79",
+          "build_key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "effects": {
+          "cache": "miss",
+          "target": "python-bootstrap",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28",
+          "receipt_sha256": "47205069b75fc49ce551f476eabf6137325767d147116e750c8aa867b8278be5",
+          "receipt_key": "f955204b7514c89c5cd67443ee15867765c18158b356fae43be75527688c4920",
+          "build_key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "coordinator": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "f14cf14e42f215a61c1254ae9e06591e2131b5983f978f4932892d6d63f1d559",
+          "receipt_key": "c1a216a578e0b22f8de061b4169fff638bb55547b105f70727540b89efecc269",
+          "build_key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+          "compile_calls": 2,
+          "test_batches": 2
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+        "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+      "effect_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "reuse-verified",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "proof",
+            "key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+            "source_sha256": "75eeef942fd6e5a971e20163052021eae24f73bce6cf94d6d440fc361b23ca6f",
+            "builder": "rust-native-v1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "test-component",
+            "component": "proof",
+            "key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+            "tests": "proof-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "proof",
+            "key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "compile-python-bytecode",
+            "component": "effects",
+            "key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+            "source_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+            "builder": "python-bytecode-v1",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "test-component",
+            "component": "effects",
+            "key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+            "tests": "effects-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "effects",
+            "key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "coordinator",
+            "key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "builder": "rust-native-v1",
+            "artifact": "coordinator-native"
+          },
+          {
+            "action": "test-component",
+            "component": "coordinator",
+            "key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+            "tests": "coordinator-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "coordinator",
+            "key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "093d39e48c886b9a967855948889ef11fca492adc8fcd7aded9cdd9b410d05a0",
+        "source_effects_sha256": "57af00b6cba42273e062c0ef26974ee7116a4d66a45fdb49044058a740fe5d95",
+        "host_grants_sha256": "24d486a09b56b154f3ffd25ccedaece0a9ce16d02810d2ab33fdc4190bbf3f3d",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "sequence": 0,
+            "kind": "cache.read",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+            "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+          },
+          {
+            "sequence": 1,
+            "kind": "compiler.invoke",
+            "component": "proof",
+            "bootstrap_receipt_key": "988633b57ca8d720f291ecc03449256052220810284dd60ec5090b37343cee79",
+            "build_key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+            "source_sha256": "75eeef942fd6e5a971e20163052021eae24f73bce6cf94d6d440fc361b23ca6f",
+            "artifact": "proof-native",
+            "builder": "rust-native-v1"
+          },
+          {
+            "sequence": 2,
+            "kind": "sandbox.execute",
+            "component": "proof",
+            "bootstrap_receipt_key": "988633b57ca8d720f291ecc03449256052220810284dd60ec5090b37343cee79",
+            "build_key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+            "artifact": "proof-native",
+            "suite": "proof-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 3,
+            "kind": "artifact.publish",
+            "component": "proof",
+            "bootstrap_receipt_key": "988633b57ca8d720f291ecc03449256052220810284dd60ec5090b37343cee79",
+            "build_key": "c3ed290bf4a3749ef3fb7c204b915d31cf0b5d556361cf6087a0687a85e2c3c3",
+            "artifact": "proof-native",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 4,
+            "kind": "compiler.invoke",
+            "component": "effects",
+            "bootstrap_receipt_key": "f955204b7514c89c5cd67443ee15867765c18158b356fae43be75527688c4920",
+            "build_key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+            "source_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+            "artifact": "effects.pyc",
+            "builder": "python-bytecode-v1"
+          },
+          {
+            "sequence": 5,
+            "kind": "sandbox.execute",
+            "component": "effects",
+            "bootstrap_receipt_key": "f955204b7514c89c5cd67443ee15867765c18158b356fae43be75527688c4920",
+            "build_key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+            "artifact": "effects.pyc",
+            "suite": "effects-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 6,
+            "kind": "artifact.publish",
+            "component": "effects",
+            "bootstrap_receipt_key": "f955204b7514c89c5cd67443ee15867765c18158b356fae43be75527688c4920",
+            "build_key": "dc4c8f2c37bb1c28c2d78285bb8c08a8aeaac5843fcbcf151ed3cfb7aacd485c",
+            "artifact": "effects.pyc",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          },
+          {
+            "sequence": 7,
+            "kind": "compiler.invoke",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "c1a216a578e0b22f8de061b4169fff638bb55547b105f70727540b89efecc269",
+            "build_key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "artifact": "coordinator-native",
+            "builder": "rust-native-v1"
+          },
+          {
+            "sequence": 8,
+            "kind": "sandbox.execute",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "c1a216a578e0b22f8de061b4169fff638bb55547b105f70727540b89efecc269",
+            "build_key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+            "artifact": "coordinator-native",
+            "suite": "coordinator-v1",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac"
+          },
+          {
+            "sequence": 9,
+            "kind": "artifact.publish",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "c1a216a578e0b22f8de061b4169fff638bb55547b105f70727540b89efecc269",
+            "build_key": "aadd4e845069354635b818f7aaee0e1eb2bf7cef1a495c7c5fbe6a33fb649e57",
+            "artifact": "coordinator-native",
+            "receipt_schema": "robausam-bootstrap-store-v1"
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 5057.01,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g5-revert": {
+      "variant": "original",
+      "native_coordinator": true,
+      "control_receipts": {
+        "planner": {
+          "key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+        },
+        "effects": {
+          "key": "f955204b7514c89c5cd67443ee15867765c18158b356fae43be75527688c4920",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+        },
+        "coordinator": {
+          "key": "c1a216a578e0b22f8de061b4169fff638bb55547b105f70727540b89efecc269",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "planner": {
+          "contract": "a2196592074893bf26af821cc4c81cc374e9d60037ab4f9fa1ee197b9cdc3196",
+          "build": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "unit_verification": "ef041394143ab3e90e70411738ff86d5dbf882ba4f6760ed552acdfe4e6d858e",
+          "integration": "01aca3bb1f5b748bb86c0282f0d58427dab6b7f9313ab8fdcc52e69a15dd30dd"
+        },
+        "proof": {
+          "contract": "c1f902fbecbdd8e1897731bd0cf390e17b7b01f0cec527503b1aa6dba40207b0",
+          "build": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "unit_verification": "2ac6c2cb345ffc15ce57b430bd19bb1da209a9c18e3a90eaf4b2623e147de639",
+          "integration": "e351688b2cd4f52e0b979f6e84b0a977c94699a339fe16585ebdda3683122ee1"
+        },
+        "effects": {
+          "contract": "1ba4e4824d4749c22bfe9e243c122aa5ae5bffabf993173b80a155553bc80805",
+          "build": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "unit_verification": "69a6bc15b55a25d8b8be16f4d708f4b484d0c244cd20efd431b0e79449fa2a2a",
+          "integration": "36dbe5d7573a1378a94ddb0b8440f73c2710dfa38e0c325c76975f1f7324e834"
+        },
+        "coordinator": {
+          "contract": "55ee89311ba859c95af88aa06e26b2f98a577df51c05bbdd70a851bae60ae6ec",
+          "build": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "unit_verification": "d84292fac79e8a8ea8e6ead74bffce0740d5c1ea0b3609146bcb8fc834ed064b",
+          "integration": "0489836c5a791ae92ef33f1a31d87343339c42f13a1fabe8fc8dc2e8c2ea8814"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "hit",
+          "target": "python-bootstrap",
+          "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+          "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+          "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+          "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "proof": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "62f3d637ca9832e70e5bfc3411228467b825d8bb013ed8b775e0af69235e277d",
+          "receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+          "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "effects": {
+          "cache": "hit",
+          "target": "python-bootstrap",
+          "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28",
+          "receipt_sha256": "46da3cd18b03c3a5a94d05654bca7fe00cad1eb7de627529b416df26fbbd44c1",
+          "receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+          "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "coordinator": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "125c77ad2c70f1fa60705f720fb16edfcda5b386a463ee30bbe13ba64d06f4b1",
+          "receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+          "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+          "compile_calls": 0,
+          "test_batches": 0
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+        "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "c1a216a578e0b22f8de061b4169fff638bb55547b105f70727540b89efecc269",
+      "effect_receipt_key": "f955204b7514c89c5cd67443ee15867765c18158b356fae43be75527688c4920",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "reuse-verified",
+            "component": "planner",
+            "key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "proof",
+            "key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "effects",
+            "key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "coordinator",
+            "key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "9c7f986bf9cb1e1e9bd26956fd001ad8926fad737939d386d6bcbb99ac277742",
+        "source_effects_sha256": "94dd35913e95015e3c04fea8b9f645828d8ca614644a9a97790921d33f4b5d12",
+        "host_grants_sha256": "24d486a09b56b154f3ffd25ccedaece0a9ce16d02810d2ab33fdc4190bbf3f3d",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "sequence": 0,
+            "kind": "cache.read",
+            "component": "planner",
+            "bootstrap_receipt_key": "7529ddaa9e40d7b859092e293d26c0e2c358e51dc79a17866f212cafa7d9914f",
+            "build_key": "50b4898fbba15b49aab63e2cc102da2ed8f030bc23d11a7c23ca7dcfe6628a7f",
+            "artifact": "planner.pyc",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "1fdac804100deda2e3f4e4e7e373cc424ce18990b160a616308943f1b1ef2401",
+            "artifact_sha256": "ff15be4b01a1f443895331d64aca7e8d70daf555e32c013b8a9e685c533f2d5b"
+          },
+          {
+            "sequence": 1,
+            "kind": "cache.read",
+            "component": "proof",
+            "bootstrap_receipt_key": "c0d68c20db45153e99e11f262245a9720ac48c3007ddc2a0c4f985cfbf8acb83",
+            "build_key": "500c7238f569e9485e9a038c42fc7803a268af7cbe484188d61fecf4acb6cca1",
+            "artifact": "proof-native",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "62f3d637ca9832e70e5bfc3411228467b825d8bb013ed8b775e0af69235e277d",
+            "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756"
+          },
+          {
+            "sequence": 2,
+            "kind": "cache.read",
+            "component": "effects",
+            "bootstrap_receipt_key": "3a903e286de5a4618b602f44dadee801cc6265544e99464e55b755dee92e99a9",
+            "build_key": "5a6dd2e27174b369685a8d1c217329d093f28ddf237202cbde68fe24d89bfd62",
+            "artifact": "effects.pyc",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "46da3cd18b03c3a5a94d05654bca7fe00cad1eb7de627529b416df26fbbd44c1",
+            "artifact_sha256": "f0a6dc4110f249029bb86d3613bd9d723db304066758424b656107a7fc450f28"
+          },
+          {
+            "sequence": 3,
+            "kind": "cache.read",
+            "component": "coordinator",
+            "bootstrap_receipt_key": "f017b8d6b2478560c0f0c405b785f4d9f33ac70e3b0451cdf6f01fe5db55fcad",
+            "build_key": "4c43c8aba496efc86d5a4727edb8f5d67a3947291258ac24b26aca317203a6ab",
+            "artifact": "coordinator-native",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "125c77ad2c70f1fa60705f720fb16edfcda5b386a463ee30bbe13ba64d06f4b1",
+            "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 1335.69,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    }
+  },
+  "generation_manifest_hashes": {
+    "g1": "cd2a0034b212dc3219d33ae76a9d19797731cc516588804109d72b483bbca3a1",
+    "g2": "754aa726e48726a8df993c416dcb7761b48625e4c235cfc69ff72ac3b74d52b6",
+    "g3-warm": "34d7f3de39052cbcf7b0846a3df1bd5627e59c75d3241e843e8980d1ac573260",
+    "g4-change": "06a9e63e277db2ed7bdd0de95ea22b2609c5f66bb00cb9fd012cc910194ba5dc",
+    "g5-revert": "ee2740291e3df5ce6c7d03fd284fd07c05953e09b613e558bf0e8001ba258f9a"
+  },
+  "generation_signatures": {
+    "g1": "554b3ac2d24bf2103fd84401ac9ce3dd6d8ede971277fb3d6518a33c489730c2525b809b0247b079fc572bc5962366a5b83eb10fbc5bd3826f720dfe10d72209",
+    "g2": "ca67c99807a268396a0746e1170ad9e1c3e4280b75737438be926d77517d864841cd818d957893507db8c083d61c0b4851413e235926a75fd7cfe88db9726304",
+    "g3-warm": "76496b8443500462c54da97927be897b73ad0fb312a0b27fcb50946623b0b250f010dc2e661d01ba64f0f0c1ed47c2ecd56b811c0658e8d1de5de95b2ebd9005",
+    "g4-change": "dec611f33ec5bca9874c2020b1942d0285ee95f3ce9e1dbf2aad56d904087c12cb529a1063b7e0c4735986320a65b90546efcb9aee1c6307ea53f857af8bd502",
+    "g5-revert": "e8d670f948eaa985e0504e964e4dfcde73dc5fb4b819aebe53f73832405f47aa3b2599030d31312a22da2c0598ea39d47ccf11cfd1fec9d8fc3931928329a50e"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAp5M9xRlFsFPXoyxIpY1EGrAkfuhSvJqa/ShPt89noPY=\n-----END PUBLIC KEY-----\n",
+  "private_key_deleted": true,
+  "checks": {
+    "parent_control_receipts_exact": true,
+    "wrong_parent_rejected": true,
+    "tampered_control_rejected_before_target_write": true,
+    "public_key_only_chain_reopen": true,
+    "g1_g2_byte_identical": true,
+    "warm_and_revert_no_compile": true
+  },
+  "work": "/tmp/robau-successive.Eh75vE/run"
+}
