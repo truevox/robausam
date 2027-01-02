@@ -1,0 +1,232 @@
+{
+  "runs": {
+    "cold": {
+      "resource": "root",
+      "threshold_percent": 90,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035190272,
+          "available": 11837243392,
+          "usage_basis_points": 9315,
+          "pressure": true
+        },
+        "inodes": {
+          "total": 32141518,
+          "used": 9021774,
+          "available": 23119744,
+          "usage_basis_points": 2806,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90311,
+        90311,
+        131072,
+        32141518,
+        23119744,
+        23119744
+      ],
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "7a559b6863396ee7909610567be93397634455f75075c92f4c814f01e740f733",
+      "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+      "native_compile_calls": 2,
+      "unit_cases": 265,
+      "solver_checks": 1,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "440a9ace6ead5f53454196c09f6170b724360969c4d6051a1064c1f37797524a",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "e5a72ea2aed6dac4fb8bb2724363f75a44613d770e4251d31dfddb74cc0bc4b5"
+    },
+    "warm": {
+      "resource": "root",
+      "threshold_percent": 90,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035190272,
+          "available": 11837243392,
+          "usage_basis_points": 9315,
+          "pressure": true
+        },
+        "inodes": {
+          "total": 32141612,
+          "used": 9021772,
+          "available": 23119840,
+          "usage_basis_points": 2806,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90311,
+        90311,
+        131072,
+        32141612,
+        23119840,
+        23119840
+      ],
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "7a559b6863396ee7909610567be93397634455f75075c92f4c814f01e740f733",
+      "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+      "native_compile_calls": 0,
+      "unit_cases": 265,
+      "solver_checks": 0,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "440a9ace6ead5f53454196c09f6170b724360969c4d6051a1064c1f37797524a",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "e5a72ea2aed6dac4fb8bb2724363f75a44613d770e4251d31dfddb74cc0bc4b5"
+    },
+    "changed": {
+      "resource": "root",
+      "threshold_percent": 95,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035190272,
+          "available": 11837243392,
+          "usage_basis_points": 9315,
+          "pressure": false
+        },
+        "inodes": {
+          "total": 32141612,
+          "used": 9021772,
+          "available": 23119840,
+          "usage_basis_points": 2806,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90311,
+        90311,
+        131072,
+        32141612,
+        23119840,
+        23119840
+      ],
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "7e84f4707f62b295492743804ec15e2d4e4bfb25731d24b865f7d3ac43df8ccf",
+      "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+      "native_compile_calls": 2,
+      "unit_cases": 265,
+      "solver_checks": 1,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "440a9ace6ead5f53454196c09f6170b724360969c4d6051a1064c1f37797524a",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "31ce5701f0df16c22e8f9940714345adc0e8718d8e03ec821d890624f63d06ae"
+    },
+    "reverted": {
+      "resource": "root",
+      "threshold_percent": 90,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035190272,
+          "available": 11837243392,
+          "usage_basis_points": 9315,
+          "pressure": true
+        },
+        "inodes": {
+          "total": 32141612,
+          "used": 9021772,
+          "available": 23119840,
+          "usage_basis_points": 2806,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90311,
+        90311,
+        131072,
+        32141612,
+        23119840,
+        23119840
+      ],
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "7a559b6863396ee7909610567be93397634455f75075c92f4c814f01e740f733",
+      "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+      "native_compile_calls": 0,
+      "unit_cases": 265,
+      "solver_checks": 0,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "440a9ace6ead5f53454196c09f6170b724360969c4d6051a1064c1f37797524a",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "e5a72ea2aed6dac4fb8bb2724363f75a44613d770e4251d31dfddb74cc0bc4b5"
+    }
+  },
+  "negative_checks": {
+    "missing_grant": "usage: robausam monitor [-h] --grant GRANT source\nrobausam monitor: error: the following arguments are required: --grant",
+    "wrong_resource": "robausam: grant resource does not match source",
+    "relative_path": "robausam: grant requires absolute non-traversing path",
+    "path_traversal": "robausam: grant requires absolute non-traversing path",
+    "symlink": "robausam: [Errno 20] Not a directory: 'link'",
+    "tampered_binary": "monitor artifact integrity mismatch: monitor-native",
+    "tampered_receipt": "robausam: Command '['openssl', 'pkeyutl', '-verify', '-rawin', '-pubin', '-inkey', '/tmp/robau-disk-monitor.4IHHAT/workspace/public.pem', '-in', '/tmp/tmpc23530vs/p', '-sigfile', '/tmp/tmpc23530vs/s']' returned non-zero exit status 1."
+  },
+  "proofs": [
+    {
+      "query": "(set-logic ALL)\n(declare-const u Int)\n(declare-const a Int)\n(assert (>= u 0))\n(assert (>= a 0))\n(assert (> (+ u a) 0))\n(assert (not (= (>= (* 100 u) (* 95 (+ u a))) (>= (div (* 10000 u) (+ u a)) 9500))))\n(check-sat)\n",
+      "result": "unsat",
+      "solver_sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+    },
+    {
+      "query": "(set-logic ALL)\n(declare-const u Int)\n(declare-const a Int)\n(assert (>= u 0))\n(assert (>= a 0))\n(assert (> (+ u a) 0))\n(assert (not (= (>= (* 100 u) (* 90 (+ u a))) (>= (div (* 10000 u) (+ u a)) 9000))))\n(check-sat)\n",
+      "result": "unsat",
+      "solver_sha256": "06883e4d3fee816537ae1141ca4fff727f8820d05b0db5587aa540e380a3a8bf"
+    }
+  ],
+  "unit_cases_per_threshold": [
+    265,
+    265
+  ],
+  "public_key_only_after_key_deletion": true,
+  "private_key_deleted": true,
+  "work": "/tmp/robau-disk-monitor.4IHHAT"
+}

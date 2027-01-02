@@ -1,7 +1,8 @@
 """Experimental everyday compiler for the reviewed pure scalar dialect.
 
 The workspace is locally trusted and operator-owned. No arbitrary source code,
-network/model calls, or effectful source is accepted by this path.
+network/model calls, or undeclared effects are accepted. The separate disk
+monitor command supports a single explicitly granted read-only capability.
 """
 import argparse
 from dataclasses import asdict
@@ -150,9 +151,16 @@ def main(argv=None):
 	for command in ('compile','run'):
 		c=s.add_parser(command);c.add_argument('source',type=Path,nargs='+',help='ordered source blocks; no implicit conversions')
 		if command=='run':c.add_argument('--inputs',required=True,help='JSON array of input rows')
+	m=s.add_parser('monitor');m.add_argument('source',type=Path);m.add_argument('--grant',required=True,help='RESOURCE=/absolute/directory (read-only filesystem statistics)')
 	a=p.parse_args(argv)
 	try:
 		if a.command=='init':result=init(a.workspace,a.public_key,a.signing_key,a)
+		elif a.command=='monitor':
+			from .disk_monitor import lower,grant_for,monitor
+			source=read_source(a.source);grant_for(lower(source),a.grant)
+			w=Workspace(a.workspace,a.signing_key)
+			try:result=monitor(w,source,a.grant)
+			finally:w.close()
 		else:
 			sources=[read_source(p) for p in a.source];inputs=json.loads(a.inputs) if a.command=='run' else None
 			if a.command=='run' and inputs is None:raise ValueError('run requires a nonempty JSON input batch')

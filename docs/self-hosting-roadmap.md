@@ -68,3 +68,21 @@ Move one generated component from Python proposal bytecode to an approved Robaus
 ## Reviewed conditional language milestone
 
 2027-01-02: bounded two-branch conditional grammar for unary i64 threshold and binary i32 comparisons, explicit return types and pure effects. Actual APE DRS validation, bidirectional Z3 refinement, independent Quod result properties and native Rust boundary oracle. Three-block distance/cap/classify program plus minimum, equivalent reversed distance, threshold change and revert passed 3/0/1/0/1/0 native compiles; 48/0/24/8/24/0 Z3 checks, 122 independent native runtime cases. Four malformed sources and four ACE comparison mutations rejected. 28/28 targeted regressions. See benchmarks/conditionals. General expressions, records/collections, stateful effects, autonomous synthesis and standalone executables remain outstanding.
+
+## Read-only application effects milestone
+
+2027-01-02: reviewed disk-monitor dialect declares filesystem.statvfs.read-v1
+on a logical resource; separate explicit operator grant required for every
+run. Trusted host descriptor walk rejects symlinks and traversal, obtains
+exactly one fstatvfs sample, and passes counters only to a verified native
+Rust arithmetic kernel. Exact ACE resource-read DRS, reviewed numeric
+bindings, mathematical threshold/rounding Z3 check, two reproducible builds
+and independent Fraction oracle (also checks live results). Actual CT223
+cold/warm/95%-change/revert 2/0/2/0 Rust compiles, 1/0/1/0 solver checks;
+90% pressure true, 95% false on the observed 93.15% byte sample. Inode usage
+28.06%. 265 cases per threshold per compilation, seven negative checks,
+33/33 targeted regression, signer deleted and public-key-only run verified.
+See benchmarks/disk-monitor. Application authorization remains host-owned;
+fixed reviewed Rust template, no general stateful compiler or autonomous
+synthesis. Separate monitor receipt cache lacks revocation ledger; independent
+review still outstanding. No service installation or production changes.

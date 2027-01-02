@@ -1,0 +1,1 @@
+Read filesystem statistics for resource root. Report total, used and available bytes and inodes. For each, report usage as floor of 10000 times used divided by used plus available, in basis points, and pressure when usage is at least 90 percent. If used plus available is zero, report usage and pressure as unavailable. Perform no other external action.
