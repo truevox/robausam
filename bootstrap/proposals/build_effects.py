@@ -30,7 +30,7 @@ def parse_policy(value,schema):
 		for c in caps:
 			if not isinstance(c,dict) or not isinstance(c.get('kind'),str) or c['kind'] not in KINDS or set(c)!=KINDS[c['kind']] or c['component']!=name:raise ValueError('bad capability')
 			if c['kind']=='cache.read' and (not isinstance(c['profile'],str) or c['profile']!='signed-bootstrap-cache-v1'):raise ValueError('cache profile denied')
-			if c['kind']=='compiler.invoke' and (not isinstance(c['builder'],str) or c['builder']!='python-bytecode-v1'):raise ValueError('builder denied')
+			if c['kind']=='compiler.invoke' and (not isinstance(c['builder'],str) or c['builder'] not in ('python-bytecode-v1','rust-native-v1')):raise ValueError('builder denied')
 			if c['kind']=='sandbox.execute' and (not isinstance(c['suite'],str) or c['suite'] not in ('planner-v1','proof-v1','effects-v1','coordinator-v1') or not isinstance(c['sandbox'],str) or c['sandbox']!='network-none-v1'):raise ValueError('test policy denied')
 			if c['kind']=='artifact.publish' and (not isinstance(c['receipt_schema'],str) or c['receipt_schema']!='robausam-bootstrap-store-v1'):raise ValueError('receipt schema denied')
 			encoded.append(canon(c))
@@ -67,9 +67,11 @@ def plan(r):
 			cap=allowed('cache.read','profile','signed-bootstrap-cache-v1');v=verified[name]
 			result.append({'sequence':idx,'kind':'cache.read','component':name,'bootstrap_receipt_key':src[name][0]['bootstrap_receipt_key'],'build_key':a['key'],'artifact':a['artifact'],'profile':cap['profile'],'receipt_sha256':v['receipt_sha256'],'artifact_sha256':v['artifact_sha256']});seen_cache.append(name);idx+=1
 		else:
-			if set(a)!={'action','component','key','source_sha256','artifact','builder'} or a['action']!='compile-python-bytecode' or not valid_hash(a['key']) or not valid_hash(a['source_sha256']) or not isinstance(a['artifact'],str) or a['artifact'] in ('.','..') or A.fullmatch(a['artifact']) is None:raise ValueError('invalid compile')
+			if set(a)!={'action','component','key','source_sha256','artifact','builder'} or a['action'] not in ('compile-python-bytecode','compile-rust-native') or not valid_hash(a['key']) or not valid_hash(a['source_sha256']) or not isinstance(a['artifact'],str) or a['artifact'] in ('.','..') or A.fullmatch(a['artifact']) is None:raise ValueError('invalid compile')
 			if a['source_sha256']!=src[name][0]['source_sha256']:raise ValueError('source changed')
-			cap=allowed('compiler.invoke','builder',a['builder']);result.append({'sequence':idx,'kind':'compiler.invoke','component':name,'bootstrap_receipt_key':src[name][0]['bootstrap_receipt_key'],'build_key':a['key'],'source_sha256':a['source_sha256'],'artifact':a['artifact'],'builder':cap['builder']});idx+=1
+			cap=allowed('compiler.invoke','builder',a['builder'])
+			if a['action']!={'python-bytecode-v1':'compile-python-bytecode','rust-native-v1':'compile-rust-native'}[cap['builder']]:raise ValueError('builder/action mismatch')
+			result.append({'sequence':idx,'kind':'compiler.invoke','component':name,'bootstrap_receipt_key':src[name][0]['bootstrap_receipt_key'],'build_key':a['key'],'source_sha256':a['source_sha256'],'artifact':a['artifact'],'builder':cap['builder']});idx+=1
 			if idx==len(actions):raise ValueError('missing test')
 			t=actions[idx]
 			if not isinstance(t,dict) or set(t)!={'action','component','key','tests'} or t['action']!='test-component' or t['component']!=name or t['key']!=a['key']:raise ValueError('test order or identity')

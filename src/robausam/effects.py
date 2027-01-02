@@ -14,7 +14,7 @@ AUTH_SCHEMA='robausam-effect-authorization-v1'
 NAME=re.compile(r'[a-z][a-z0-9_-]{0,63}\Z')
 HASH=re.compile(r'[0-9a-f]{64}\Z')
 ARTIFACT=re.compile(r'[A-Za-z0-9_.-]{1,80}\Z')
-BUILDERS={'python-bytecode-v1'}
+BUILDERS={'python-bytecode-v1','rust-native-v1'}
 TESTS={'planner-v1','proof-v1','effects-v1','coordinator-v1'}
 SANDBOXES={'network-none-v1'}
 RECEIPTS={'robausam-bootstrap-store-v1'}
@@ -94,9 +94,10 @@ def authorize(request):
 			effects.append({'sequence':pos,'kind':'cache.read','component':component,'bootstrap_receipt_key':decl[component][0]['bootstrap_receipt_key'],'build_key':first['key'],'artifact':first['artifact'],'profile':cap['profile'],'receipt_sha256':v['receipt_sha256'],'artifact_sha256':v['artifact_sha256']});reused.add(component);pos+=1
 		else:
 			compile_action=first
-			if set(compile_action)!={'action','component','key','source_sha256','artifact','builder'} or compile_action.get('action')!='compile-python-bytecode' or not _hash(compile_action['key']) or not _hash(compile_action['source_sha256']) or not isinstance(compile_action['artifact'],str) or compile_action['artifact'] in ('.','..') or not ARTIFACT.fullmatch(compile_action['artifact']):raise ValueError('invalid compile action')
+			if set(compile_action)!={'action','component','key','source_sha256','artifact','builder'} or compile_action.get('action') not in ('compile-python-bytecode','compile-rust-native') or not _hash(compile_action['key']) or not _hash(compile_action['source_sha256']) or not isinstance(compile_action['artifact'],str) or compile_action['artifact'] in ('.','..') or not ARTIFACT.fullmatch(compile_action['artifact']):raise ValueError('invalid compile action')
 			if compile_action['source_sha256']!=decl[component][0]['source_sha256']:raise ValueError('compile source differs from source declaration')
 			cap=require('compiler.invoke',builder=compile_action['builder'])
+			if compile_action['action']!={'python-bytecode-v1':'compile-python-bytecode','rust-native-v1':'compile-rust-native'}[cap['builder']]:raise ValueError('builder/action mismatch')
 			effects.append({'sequence':pos,'kind':'compiler.invoke','component':component,'bootstrap_receipt_key':decl[component][0]['bootstrap_receipt_key'],'build_key':compile_action['key'],'source_sha256':compile_action['source_sha256'],'artifact':compile_action['artifact'],'builder':cap['builder']});pos+=1
 			if pos>=len(actions):raise ValueError('missing test action')
 			test=actions[pos]
@@ -135,6 +136,8 @@ def validate_authorization(auth,component,source_sha256,identity=None,bootstrap_
 	if artifact_name is not None and effects[0]['artifact']!=artifact_name:raise ValueError('effect artifact differs from trusted component target')
 	if not isinstance(effects[0]['builder'],str) or effects[0]['builder'] not in BUILDERS or not isinstance(effects[1]['suite'],str) or effects[1]['suite'] not in TESTS or not isinstance(effects[1]['sandbox'],str) or effects[1]['sandbox'] not in SANDBOXES or not isinstance(effects[2]['receipt_schema'],str) or effects[2]['receipt_schema'] not in RECEIPTS:raise ValueError('unapproved effect capability')
 	if effects[1]['sandbox_policy_sha256']!=auth['sandbox_policy_sha256']:raise ValueError('sandbox policy mismatch')
+	if identity is not None and effects[0]['builder']!=('rust-native-v1' if identity.get('target')=='rust-native-linux-x86_64' else 'python-bytecode-v1'):raise ValueError('builder differs from trusted target')
+	if identity is not None and 'graph_build_key' in identity and auth['component_build_key']!=identity['graph_build_key']:raise ValueError('graph build key mismatch')
 	expected_suites={'planner':'planner-v1','proof':'proof-v1','effects':'effects-v1','coordinator':'coordinator-v1'}
 	if component in expected_suites and effects[1]['suite']!=expected_suites[component]:raise ValueError('effect test suite differs from component registry')
 	return True

@@ -50,6 +50,11 @@
           "kind": "artifact.publish",
           "component": "proof",
           "receipt_schema": "robausam-bootstrap-store-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "proof",
+          "builder": "rust-native-v1"
         }
       ]
     },

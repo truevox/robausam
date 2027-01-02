@@ -6,7 +6,7 @@ import sys
 H='[0-9a-f]{64}'
 N='[a-z][a-z0-9_-]{0,63}'
 A='[a-zA-Z0-9_.-]{1,80}'
-BUILDERS={'python-bytecode-v1'}
+BUILDERS={'python-bytecode-v1','rust-native-v1'}
 TESTS={'coordinator-v1','planner-v1','proof-v1','effects-v1'}
 SCHEMA='robausam-build-actions-v1'
 
@@ -39,7 +39,7 @@ def plan(r):
 		c=by[n];base={'component':n,'key':c['key']}
 		if c['status']=='verified':a.append({'action':'reuse-verified',**base,'artifact':c['artifact']})
 		else:
-			a.append({'action':'compile-python-bytecode',**base,'source_sha256':c['source_sha256'],'artifact':c['artifact'],'builder':c['builder']})
+			a.append({'action':{'python-bytecode-v1':'compile-python-bytecode','rust-native-v1':'compile-rust-native'}[c['builder']],**base,'source_sha256':c['source_sha256'],'artifact':c['artifact'],'builder':c['builder']})
 			a.append({'action':'test-component',**base,'tests':c['tests']})
 			a.append({'action':'publish-successor',**base,'artifact':c['artifact']})
 	return {'schema':SCHEMA,'order':order,'actions':a}

@@ -21,3 +21,6 @@ Pure planning only. The trusted stage-0 host owns cache reads, source-path resol
 
 # VERIFICATION
 Use an independently implemented reference and generated proposal. Compare exact canonical outputs across fixed valid plans, mixed reuse/build plans, malformed and adversarial requests, denied/missing/excess grants, source/hash substitution, action reordering, path/command injection attempts and at least 400 seeded plans. Compile twice and require byte-identical artifacts. Execute the generated effect planner in a network-disabled sandbox. Record source, plan, policy, component, effect and artifact provenance.
+
+# NATIVE BUILDER EXTENSION
+The fixed rust-native-v1 builder uses compile-rust-native rather than compile-python-bytecode. Both action and builder must agree. Only the separately declared and granted proof component can request this native builder in the current host policy; no caller-supplied compiler path or options.

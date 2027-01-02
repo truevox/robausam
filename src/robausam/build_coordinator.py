@@ -8,7 +8,7 @@ import re
 KEY=re.compile(r'[0-9a-f]{64}\Z')
 NAME=re.compile(r'[a-z][a-z0-9_-]{0,63}\Z')
 ARTIFACT=re.compile(r'[a-zA-Z0-9_.-]{1,80}\Z')
-BUILDERS={'python-bytecode-v1'}
+BUILDERS={'python-bytecode-v1','rust-native-v1'}
 TESTS={'coordinator-v1','planner-v1','proof-v1','effects-v1'}
 SCHEMA='robausam-build-actions-v1'
 
@@ -43,7 +43,7 @@ def plan(request):
 		c=by[n]
 		if c['status']=='verified':actions.append({'action':'reuse-verified','component':n,'key':c['key'],'artifact':c['artifact']})
 		else:
-			actions.append({'action':'compile-python-bytecode','component':n,'key':c['key'],'source_sha256':c['source_sha256'],'artifact':c['artifact'],'builder':c['builder']})
+			actions.append({'action':{'python-bytecode-v1':'compile-python-bytecode','rust-native-v1':'compile-rust-native'}[c['builder']],'component':n,'key':c['key'],'source_sha256':c['source_sha256'],'artifact':c['artifact'],'builder':c['builder']})
 			actions.append({'action':'test-component','component':n,'key':c['key'],'tests':c['tests']})
 			actions.append({'action':'publish-successor','component':n,'key':c['key'],'artifact':c['artifact']})
 	return {'schema':SCHEMA,'order':order,'actions':actions}
