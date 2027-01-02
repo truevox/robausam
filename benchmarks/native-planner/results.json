@@ -1,0 +1,1348 @@
+{
+  "recovery_cache": {
+    "planner": "miss",
+    "effects": "miss",
+    "coordinator": "miss"
+  },
+  "runs": {
+    "g1": {
+      "variant": "original",
+      "native_coordinator": true,
+      "native_effects": true,
+      "native_planner": true,
+      "control_receipts": {
+        "planner": {
+          "key": "2f377b7d25c2d14cee4a0b393cd19ae293832f8ea5f08fe37fd7720a3141f77a",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe"
+        },
+        "effects": {
+          "key": "9b00994933c60a28f27e9a37b3b980fc98d5aff73089fc070b3bf253015c0855",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09"
+        },
+        "coordinator": {
+          "key": "4f0b5d867a93704e9c594423660a863e8f50d86218baeea0a879d121eb19ee29",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "coordinator": {
+          "contract": "2292a33bfb4dd038524da8917b645b952ad952a4b849dac37f9104ab73275bec",
+          "build": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "unit_verification": "bc0b3bc5febb0c1f8905e859d805faba11ffe0bbd6936227605aae526fbafa01",
+          "integration": "01f2ce5b4951cef6b35dceda93e2c92ecbfe5061b532cf3496c74a55442a2dbc"
+        },
+        "effects": {
+          "contract": "1ec4749e76e39b0e53d0116a05712f3ef4a6c1c5f48e0d94a7374831679ddb61",
+          "build": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "unit_verification": "d9a291be8b489e45bda91f22b87e9e565639e47667caa15c84161c6e452a9f81",
+          "integration": "3da6fb804a3fca3e5d4d7bc1b98fdc84f8187921185a7d025fc8a9a51ec173c1"
+        },
+        "planner": {
+          "contract": "f1dbc5a5048148a8bfc312a98a4073ad0de3813522e1e8d974606c0dfdb32fd7",
+          "build": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "unit_verification": "e1c49ce25bd8c8fde0ad7b8dc5ffdb02638ee6a3cedc1ee059d523af2038cb55",
+          "integration": "5fb278ea9f828dd2dda413874c7ee358f59015972a4cb167e4b5808b507dc6d3"
+        },
+        "proof": {
+          "contract": "d98cd0e5d0867ba330c0ef9fb14119612ca25d46a1e01656bf1f9141cbbd5f20",
+          "build": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "unit_verification": "9fc4fd12e0fc516e06e0a854e54d7e616801910c8fc32218e40fb384c68830e4",
+          "integration": "1f977a330b54dc63beaa7bcf4579f2f2014ecf80d4743434b56ada60cb596d77"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+          "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+          "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "proof": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "d302a13dd824855a6fbae0d7cd9a6c30b050730bfc869e61135b60a058c0bcac",
+          "receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+          "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "effects": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+          "receipt_sha256": "fc9ac82e3cb63fce0e1f1973851faf880b4720d89407a0a9a64c3e965c752cea",
+          "receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "coordinator": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "1a0e4d2095103f3d33cd26db70ea7bc9aff717bf3a425c5461eb598925951d89",
+          "receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "compile_calls": 2,
+          "test_batches": 2
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "2f377b7d25c2d14cee4a0b393cd19ae293832f8ea5f08fe37fd7720a3141f77a",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "4f0b5d867a93704e9c594423660a863e8f50d86218baeea0a879d121eb19ee29",
+      "effect_receipt_key": "9b00994933c60a28f27e9a37b3b980fc98d5aff73089fc070b3bf253015c0855",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "compile-rust-native",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "source_sha256": "a48b2726768a4c4051b9983736cdede36932ebb66dabf0a3ddd7a5968670529f",
+            "builder": "rust-native-v1",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "test-component",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "tests": "planner-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+            "builder": "rust-native-v1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "test-component",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "tests": "proof-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "source_sha256": "0dd35395fd072f70f9b7f2a7f0a98bef93dc8ed943dde400162882b6b0d5f175",
+            "builder": "rust-native-v1",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "test-component",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "tests": "effects-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "builder": "rust-native-v1",
+            "artifact": "coordinator-native"
+          },
+          {
+            "action": "test-component",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "tests": "coordinator-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "63aabac059b1b21e1b57c219b144ebb202914161f7fe94dcd715d9f58256b7ab",
+        "source_effects_sha256": "9fd7167d7cbb56da61874e173998eaf27db55cb74a1498c7fbbacb552eb6a813",
+        "host_grants_sha256": "705f347006d4a15a38a51b3fe2a66301ee50c0171886852989ff0a9f9b6ef9b1",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "artifact": "planner-native",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "builder": "rust-native-v1",
+            "component": "planner",
+            "kind": "compiler.invoke",
+            "sequence": 0,
+            "source_sha256": "a48b2726768a4c4051b9983736cdede36932ebb66dabf0a3ddd7a5968670529f"
+          },
+          {
+            "artifact": "planner-native",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 1,
+            "suite": "planner-v1"
+          },
+          {
+            "artifact": "planner-native",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 2
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "builder": "rust-native-v1",
+            "component": "proof",
+            "kind": "compiler.invoke",
+            "sequence": 3,
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24"
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "component": "proof",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 4,
+            "suite": "proof-v1"
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "component": "proof",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 5
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "builder": "rust-native-v1",
+            "component": "effects",
+            "kind": "compiler.invoke",
+            "sequence": 6,
+            "source_sha256": "0dd35395fd072f70f9b7f2a7f0a98bef93dc8ed943dde400162882b6b0d5f175"
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "component": "effects",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 7,
+            "suite": "effects-v1"
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "component": "effects",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 8
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "builder": "rust-native-v1",
+            "component": "coordinator",
+            "kind": "compiler.invoke",
+            "sequence": 9,
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a"
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "component": "coordinator",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 10,
+            "suite": "coordinator-v1"
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "component": "coordinator",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 11
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 11155.64,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g2": {
+      "variant": "original",
+      "native_coordinator": true,
+      "native_effects": true,
+      "native_planner": true,
+      "control_receipts": {
+        "planner": {
+          "key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe"
+        },
+        "effects": {
+          "key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09"
+        },
+        "coordinator": {
+          "key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "coordinator": {
+          "contract": "2292a33bfb4dd038524da8917b645b952ad952a4b849dac37f9104ab73275bec",
+          "build": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "unit_verification": "bc0b3bc5febb0c1f8905e859d805faba11ffe0bbd6936227605aae526fbafa01",
+          "integration": "01f2ce5b4951cef6b35dceda93e2c92ecbfe5061b532cf3496c74a55442a2dbc"
+        },
+        "effects": {
+          "contract": "1ec4749e76e39b0e53d0116a05712f3ef4a6c1c5f48e0d94a7374831679ddb61",
+          "build": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "unit_verification": "d9a291be8b489e45bda91f22b87e9e565639e47667caa15c84161c6e452a9f81",
+          "integration": "3da6fb804a3fca3e5d4d7bc1b98fdc84f8187921185a7d025fc8a9a51ec173c1"
+        },
+        "planner": {
+          "contract": "f1dbc5a5048148a8bfc312a98a4073ad0de3813522e1e8d974606c0dfdb32fd7",
+          "build": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "unit_verification": "e1c49ce25bd8c8fde0ad7b8dc5ffdb02638ee6a3cedc1ee059d523af2038cb55",
+          "integration": "5fb278ea9f828dd2dda413874c7ee358f59015972a4cb167e4b5808b507dc6d3"
+        },
+        "proof": {
+          "contract": "d98cd0e5d0867ba330c0ef9fb14119612ca25d46a1e01656bf1f9141cbbd5f20",
+          "build": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "unit_verification": "9fc4fd12e0fc516e06e0a854e54d7e616801910c8fc32218e40fb384c68830e4",
+          "integration": "1f977a330b54dc63beaa7bcf4579f2f2014ecf80d4743434b56ada60cb596d77"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+          "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+          "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "proof": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "d302a13dd824855a6fbae0d7cd9a6c30b050730bfc869e61135b60a058c0bcac",
+          "receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+          "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "effects": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+          "receipt_sha256": "fc9ac82e3cb63fce0e1f1973851faf880b4720d89407a0a9a64c3e965c752cea",
+          "receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "coordinator": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "1a0e4d2095103f3d33cd26db70ea7bc9aff717bf3a425c5461eb598925951d89",
+          "receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "compile_calls": 2,
+          "test_batches": 2
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+      "effect_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "compile-rust-native",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "source_sha256": "a48b2726768a4c4051b9983736cdede36932ebb66dabf0a3ddd7a5968670529f",
+            "builder": "rust-native-v1",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "test-component",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "tests": "planner-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24",
+            "builder": "rust-native-v1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "test-component",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "tests": "proof-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "source_sha256": "0dd35395fd072f70f9b7f2a7f0a98bef93dc8ed943dde400162882b6b0d5f175",
+            "builder": "rust-native-v1",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "test-component",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "tests": "effects-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "builder": "rust-native-v1",
+            "artifact": "coordinator-native"
+          },
+          {
+            "action": "test-component",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "tests": "coordinator-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "63aabac059b1b21e1b57c219b144ebb202914161f7fe94dcd715d9f58256b7ab",
+        "source_effects_sha256": "9fd7167d7cbb56da61874e173998eaf27db55cb74a1498c7fbbacb552eb6a813",
+        "host_grants_sha256": "705f347006d4a15a38a51b3fe2a66301ee50c0171886852989ff0a9f9b6ef9b1",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "artifact": "planner-native",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "builder": "rust-native-v1",
+            "component": "planner",
+            "kind": "compiler.invoke",
+            "sequence": 0,
+            "source_sha256": "a48b2726768a4c4051b9983736cdede36932ebb66dabf0a3ddd7a5968670529f"
+          },
+          {
+            "artifact": "planner-native",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 1,
+            "suite": "planner-v1"
+          },
+          {
+            "artifact": "planner-native",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 2
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "builder": "rust-native-v1",
+            "component": "proof",
+            "kind": "compiler.invoke",
+            "sequence": 3,
+            "source_sha256": "565fbd3f054de9809c6cd50da0482da8cee0bf268e0a2cc3520ac345a9e61d24"
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "component": "proof",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 4,
+            "suite": "proof-v1"
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "component": "proof",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 5
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "builder": "rust-native-v1",
+            "component": "effects",
+            "kind": "compiler.invoke",
+            "sequence": 6,
+            "source_sha256": "0dd35395fd072f70f9b7f2a7f0a98bef93dc8ed943dde400162882b6b0d5f175"
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "component": "effects",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 7,
+            "suite": "effects-v1"
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "component": "effects",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 8
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "builder": "rust-native-v1",
+            "component": "coordinator",
+            "kind": "compiler.invoke",
+            "sequence": 9,
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a"
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "component": "coordinator",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 10,
+            "suite": "coordinator-v1"
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "component": "coordinator",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 11
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 15485.46,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g3-warm": {
+      "variant": "original",
+      "native_coordinator": true,
+      "native_effects": true,
+      "native_planner": true,
+      "control_receipts": {
+        "planner": {
+          "key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe"
+        },
+        "effects": {
+          "key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09"
+        },
+        "coordinator": {
+          "key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "coordinator": {
+          "contract": "2292a33bfb4dd038524da8917b645b952ad952a4b849dac37f9104ab73275bec",
+          "build": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "unit_verification": "bc0b3bc5febb0c1f8905e859d805faba11ffe0bbd6936227605aae526fbafa01",
+          "integration": "01f2ce5b4951cef6b35dceda93e2c92ecbfe5061b532cf3496c74a55442a2dbc"
+        },
+        "effects": {
+          "contract": "1ec4749e76e39b0e53d0116a05712f3ef4a6c1c5f48e0d94a7374831679ddb61",
+          "build": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "unit_verification": "d9a291be8b489e45bda91f22b87e9e565639e47667caa15c84161c6e452a9f81",
+          "integration": "3da6fb804a3fca3e5d4d7bc1b98fdc84f8187921185a7d025fc8a9a51ec173c1"
+        },
+        "planner": {
+          "contract": "f1dbc5a5048148a8bfc312a98a4073ad0de3813522e1e8d974606c0dfdb32fd7",
+          "build": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "unit_verification": "e1c49ce25bd8c8fde0ad7b8dc5ffdb02638ee6a3cedc1ee059d523af2038cb55",
+          "integration": "5fb278ea9f828dd2dda413874c7ee358f59015972a4cb167e4b5808b507dc6d3"
+        },
+        "proof": {
+          "contract": "d98cd0e5d0867ba330c0ef9fb14119612ca25d46a1e01656bf1f9141cbbd5f20",
+          "build": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "unit_verification": "9fc4fd12e0fc516e06e0a854e54d7e616801910c8fc32218e40fb384c68830e4",
+          "integration": "1f977a330b54dc63beaa7bcf4579f2f2014ecf80d4743434b56ada60cb596d77"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+          "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+          "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "proof": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "d302a13dd824855a6fbae0d7cd9a6c30b050730bfc869e61135b60a058c0bcac",
+          "receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+          "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "effects": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+          "receipt_sha256": "fc9ac82e3cb63fce0e1f1973851faf880b4720d89407a0a9a64c3e965c752cea",
+          "receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "coordinator": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "1a0e4d2095103f3d33cd26db70ea7bc9aff717bf3a425c5461eb598925951d89",
+          "receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "compile_calls": 0,
+          "test_batches": 0
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+      "effect_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "reuse-verified",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "af3383de5f191246cf1394ee492fda051fa6018e04c0d9bdb7578f645005f20c",
+        "source_effects_sha256": "9fd7167d7cbb56da61874e173998eaf27db55cb74a1498c7fbbacb552eb6a813",
+        "host_grants_sha256": "705f347006d4a15a38a51b3fe2a66301ee50c0171886852989ff0a9f9b6ef9b1",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "artifact": "planner-native",
+            "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+            "sequence": 0
+          },
+          {
+            "artifact": "proof-native",
+            "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "component": "proof",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "d302a13dd824855a6fbae0d7cd9a6c30b050730bfc869e61135b60a058c0bcac",
+            "sequence": 1
+          },
+          {
+            "artifact": "effects-native",
+            "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "component": "effects",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "fc9ac82e3cb63fce0e1f1973851faf880b4720d89407a0a9a64c3e965c752cea",
+            "sequence": 2
+          },
+          {
+            "artifact": "coordinator-native",
+            "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "component": "coordinator",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "1a0e4d2095103f3d33cd26db70ea7bc9aff717bf3a425c5461eb598925951d89",
+            "sequence": 3
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 2297.04,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g4-change": {
+      "variant": "alternate",
+      "native_coordinator": true,
+      "native_effects": true,
+      "native_planner": true,
+      "control_receipts": {
+        "planner": {
+          "key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe"
+        },
+        "effects": {
+          "key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09"
+        },
+        "coordinator": {
+          "key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "coordinator": {
+          "contract": "2292a33bfb4dd038524da8917b645b952ad952a4b849dac37f9104ab73275bec",
+          "build": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+          "unit_verification": "4003b3ace4259416de28fd77e000596e391e592e58b1b6df8dd44d2234b37920",
+          "integration": "810a01784ae8f15fdf84324e9a13b0605c43c12ff83071f4c262d2b9a6625dd8"
+        },
+        "effects": {
+          "contract": "1ec4749e76e39b0e53d0116a05712f3ef4a6c1c5f48e0d94a7374831679ddb61",
+          "build": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+          "unit_verification": "cc3ccf19287270668c2dec786f07791edf716b4fe7a9af469878add72dd95050",
+          "integration": "7c915ba5a524c539517bd224e930374d0ee26b1419802c19e4bc6d1873b6318e"
+        },
+        "planner": {
+          "contract": "f1dbc5a5048148a8bfc312a98a4073ad0de3813522e1e8d974606c0dfdb32fd7",
+          "build": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "unit_verification": "e1c49ce25bd8c8fde0ad7b8dc5ffdb02638ee6a3cedc1ee059d523af2038cb55",
+          "integration": "5fb278ea9f828dd2dda413874c7ee358f59015972a4cb167e4b5808b507dc6d3"
+        },
+        "proof": {
+          "contract": "d98cd0e5d0867ba330c0ef9fb14119612ca25d46a1e01656bf1f9141cbbd5f20",
+          "build": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+          "unit_verification": "d5722beb72736584bb920782ceb0523e349b5bf35ab4498b03dff998e6b05d8b",
+          "integration": "2df1f1098db82f7a195c67a05654d588b430aafb7d3b46715a2ed8ee5a4b9930"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+          "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+          "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "proof": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1f64cd432c06d0824f389f3976c77b307f77e32a6e50e1517d29a51eae328c99",
+          "receipt_sha256": "14951faec25c6c8859914d4b915e4b19e2af5661edcf00074cd44f85f85f4438",
+          "receipt_key": "b908d4cfb849ff7ab921d7fb9c522948e722ec2a11d2081b29bd6c03b0fe4c91",
+          "build_key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "effects": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+          "receipt_sha256": "274e2bcb272bcacbbcf29ce72cd65ee9ba1e71ed1b42979965a750a6605fefde",
+          "receipt_key": "a2a74e7025a1a54a29b7bc1622bffbb8a682f4bf8528d74bac70478c4f28a131",
+          "build_key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+          "compile_calls": 2,
+          "test_batches": 2
+        },
+        "coordinator": {
+          "cache": "miss",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "6e7fe48f5d9d3314a0c79b37c48c574d38086055571cc6573e89903abbf83bb2",
+          "receipt_key": "e8111c246136be29f1420c51fd6272c36c7d007ac8db6988082611103451dd52",
+          "build_key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+          "compile_calls": 2,
+          "test_batches": 2
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+      "effect_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "reuse-verified",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "proof",
+            "key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+            "source_sha256": "75eeef942fd6e5a971e20163052021eae24f73bce6cf94d6d440fc361b23ca6f",
+            "builder": "rust-native-v1",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "test-component",
+            "component": "proof",
+            "key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+            "tests": "proof-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "proof",
+            "key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "effects",
+            "key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+            "source_sha256": "0dd35395fd072f70f9b7f2a7f0a98bef93dc8ed943dde400162882b6b0d5f175",
+            "builder": "rust-native-v1",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "test-component",
+            "component": "effects",
+            "key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+            "tests": "effects-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "effects",
+            "key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "compile-rust-native",
+            "component": "coordinator",
+            "key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+            "builder": "rust-native-v1",
+            "artifact": "coordinator-native"
+          },
+          {
+            "action": "test-component",
+            "component": "coordinator",
+            "key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+            "tests": "coordinator-v1"
+          },
+          {
+            "action": "publish-successor",
+            "component": "coordinator",
+            "key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "ddf5e99f554e41a8bb0106e07b5eb809b5c123726ab28d487ef4822cc690b363",
+        "source_effects_sha256": "d53ba163b3c6ac216265a8e47887a484c4a47e6e32a6b8e784dff5a9e131a523",
+        "host_grants_sha256": "705f347006d4a15a38a51b3fe2a66301ee50c0171886852989ff0a9f9b6ef9b1",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "artifact": "planner-native",
+            "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+            "sequence": 0
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "b908d4cfb849ff7ab921d7fb9c522948e722ec2a11d2081b29bd6c03b0fe4c91",
+            "build_key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+            "builder": "rust-native-v1",
+            "component": "proof",
+            "kind": "compiler.invoke",
+            "sequence": 1,
+            "source_sha256": "75eeef942fd6e5a971e20163052021eae24f73bce6cf94d6d440fc361b23ca6f"
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "b908d4cfb849ff7ab921d7fb9c522948e722ec2a11d2081b29bd6c03b0fe4c91",
+            "build_key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+            "component": "proof",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 2,
+            "suite": "proof-v1"
+          },
+          {
+            "artifact": "proof-native",
+            "bootstrap_receipt_key": "b908d4cfb849ff7ab921d7fb9c522948e722ec2a11d2081b29bd6c03b0fe4c91",
+            "build_key": "faffe20d6e6398402e910f1f308f63ad091d76b49288557cd1cff23ab800135c",
+            "component": "proof",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 3
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "a2a74e7025a1a54a29b7bc1622bffbb8a682f4bf8528d74bac70478c4f28a131",
+            "build_key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+            "builder": "rust-native-v1",
+            "component": "effects",
+            "kind": "compiler.invoke",
+            "sequence": 4,
+            "source_sha256": "0dd35395fd072f70f9b7f2a7f0a98bef93dc8ed943dde400162882b6b0d5f175"
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "a2a74e7025a1a54a29b7bc1622bffbb8a682f4bf8528d74bac70478c4f28a131",
+            "build_key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+            "component": "effects",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 5,
+            "suite": "effects-v1"
+          },
+          {
+            "artifact": "effects-native",
+            "bootstrap_receipt_key": "a2a74e7025a1a54a29b7bc1622bffbb8a682f4bf8528d74bac70478c4f28a131",
+            "build_key": "db74a11609f93ad0543d84aa8953eb9020ddd8ddc32f87f255a53d40c333fb53",
+            "component": "effects",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 6
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "e8111c246136be29f1420c51fd6272c36c7d007ac8db6988082611103451dd52",
+            "build_key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+            "builder": "rust-native-v1",
+            "component": "coordinator",
+            "kind": "compiler.invoke",
+            "sequence": 7,
+            "source_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a"
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "e8111c246136be29f1420c51fd6272c36c7d007ac8db6988082611103451dd52",
+            "build_key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+            "component": "coordinator",
+            "kind": "sandbox.execute",
+            "sandbox": "network-none-v1",
+            "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+            "sequence": 8,
+            "suite": "coordinator-v1"
+          },
+          {
+            "artifact": "coordinator-native",
+            "bootstrap_receipt_key": "e8111c246136be29f1420c51fd6272c36c7d007ac8db6988082611103451dd52",
+            "build_key": "d84dd61519942518e5588f19ffea0eb5eeb85ca0eaf3ecdd39f796edcd3ab26d",
+            "component": "coordinator",
+            "kind": "artifact.publish",
+            "receipt_schema": "robausam-bootstrap-store-v1",
+            "sequence": 9
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 13178.42,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    },
+    "g5-revert": {
+      "variant": "original",
+      "native_coordinator": true,
+      "native_effects": true,
+      "native_planner": true,
+      "control_receipts": {
+        "planner": {
+          "key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe"
+        },
+        "effects": {
+          "key": "a2a74e7025a1a54a29b7bc1622bffbb8a682f4bf8528d74bac70478c4f28a131",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09"
+        },
+        "coordinator": {
+          "key": "e8111c246136be29f1420c51fd6272c36c7d007ac8db6988082611103451dd52",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79"
+        }
+      },
+      "keys": {
+        "coordinator": {
+          "contract": "2292a33bfb4dd038524da8917b645b952ad952a4b849dac37f9104ab73275bec",
+          "build": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "unit_verification": "bc0b3bc5febb0c1f8905e859d805faba11ffe0bbd6936227605aae526fbafa01",
+          "integration": "01f2ce5b4951cef6b35dceda93e2c92ecbfe5061b532cf3496c74a55442a2dbc"
+        },
+        "effects": {
+          "contract": "1ec4749e76e39b0e53d0116a05712f3ef4a6c1c5f48e0d94a7374831679ddb61",
+          "build": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "unit_verification": "d9a291be8b489e45bda91f22b87e9e565639e47667caa15c84161c6e452a9f81",
+          "integration": "3da6fb804a3fca3e5d4d7bc1b98fdc84f8187921185a7d025fc8a9a51ec173c1"
+        },
+        "planner": {
+          "contract": "f1dbc5a5048148a8bfc312a98a4073ad0de3813522e1e8d974606c0dfdb32fd7",
+          "build": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "unit_verification": "e1c49ce25bd8c8fde0ad7b8dc5ffdb02638ee6a3cedc1ee059d523af2038cb55",
+          "integration": "5fb278ea9f828dd2dda413874c7ee358f59015972a4cb167e4b5808b507dc6d3"
+        },
+        "proof": {
+          "contract": "d98cd0e5d0867ba330c0ef9fb14119612ca25d46a1e01656bf1f9141cbbd5f20",
+          "build": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "unit_verification": "9fc4fd12e0fc516e06e0a854e54d7e616801910c8fc32218e40fb384c68830e4",
+          "integration": "1f977a330b54dc63beaa7bcf4579f2f2014ecf80d4743434b56ada60cb596d77"
+        }
+      },
+      "components": {
+        "planner": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+          "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+          "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+          "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "proof": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+          "receipt_sha256": "d302a13dd824855a6fbae0d7cd9a6c30b050730bfc869e61135b60a058c0bcac",
+          "receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+          "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "effects": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+          "receipt_sha256": "fc9ac82e3cb63fce0e1f1973851faf880b4720d89407a0a9a64c3e965c752cea",
+          "receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+          "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+          "compile_calls": 0,
+          "test_batches": 0
+        },
+        "coordinator": {
+          "cache": "hit",
+          "target": "rust-native-linux-x86_64",
+          "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+          "receipt_sha256": "1a0e4d2095103f3d33cd26db70ea7bc9aff717bf3a425c5461eb598925951d89",
+          "receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+          "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+          "compile_calls": 0,
+          "test_batches": 0
+        }
+      },
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "coordinator_receipt_key": "e8111c246136be29f1420c51fd6272c36c7d007ac8db6988082611103451dd52",
+      "effect_receipt_key": "a2a74e7025a1a54a29b7bc1622bffbb8a682f4bf8528d74bac70478c4f28a131",
+      "plan": {
+        "schema": "robausam-build-actions-v1",
+        "order": [
+          "planner",
+          "proof",
+          "effects",
+          "coordinator"
+        ],
+        "actions": [
+          {
+            "action": "reuse-verified",
+            "component": "planner",
+            "key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "artifact": "planner-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "proof",
+            "key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "artifact": "proof-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "effects",
+            "key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "artifact": "effects-native"
+          },
+          {
+            "action": "reuse-verified",
+            "component": "coordinator",
+            "key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "artifact": "coordinator-native"
+          }
+        ]
+      },
+      "effects": {
+        "schema": "robausam-effect-plan-v1",
+        "build_plan_sha256": "af3383de5f191246cf1394ee492fda051fa6018e04c0d9bdb7578f645005f20c",
+        "source_effects_sha256": "9fd7167d7cbb56da61874e173998eaf27db55cb74a1498c7fbbacb552eb6a813",
+        "host_grants_sha256": "705f347006d4a15a38a51b3fe2a66301ee50c0171886852989ff0a9f9b6ef9b1",
+        "sandbox_policy_sha256": "5db94a792f42bd29656707bf777b266b2070d2854594f80bdb4ab71cc64768ac",
+        "effects": [
+          {
+            "artifact": "planner-native",
+            "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+            "bootstrap_receipt_key": "ace1429d5029fa2b53bbde3cbcac566a89a31cacd74789138ce3c84799aa6e3e",
+            "build_key": "fe1df67a2728a9205b781e069ec8b8d7de45c3c11b33c41d49b32d65d06adec0",
+            "component": "planner",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "89cab3b96928d2c16b53f79043c31627eeae0dd6ff3f4c4a221ad88ff9a84545",
+            "sequence": 0
+          },
+          {
+            "artifact": "proof-native",
+            "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756",
+            "bootstrap_receipt_key": "7ec0b4429305913d949179f0d066d5386478dc4cbedb11ebd927b7c04f65bd02",
+            "build_key": "a47fb258e824176b875f74377d1b3d0c645a1c4f9ae3459a36274cefa286477c",
+            "component": "proof",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "d302a13dd824855a6fbae0d7cd9a6c30b050730bfc869e61135b60a058c0bcac",
+            "sequence": 1
+          },
+          {
+            "artifact": "effects-native",
+            "artifact_sha256": "a9bf333e46ac961b9e42c7a54eff01227f00d68efaa15477ee580a9afb2f4c09",
+            "bootstrap_receipt_key": "50c9e8ff9ab773d1b01195217c85f0c3e901858f6e435a7e9ade4170787ccf37",
+            "build_key": "158425b56db1a3169635d356605ec9c06dfe3fc8819ee3098ebcb638047a4016",
+            "component": "effects",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "fc9ac82e3cb63fce0e1f1973851faf880b4720d89407a0a9a64c3e965c752cea",
+            "sequence": 2
+          },
+          {
+            "artifact": "coordinator-native",
+            "artifact_sha256": "3ecb6b58914ee196df95a196549f73f9078cc8f457096ec30a22d78a5bf85c79",
+            "bootstrap_receipt_key": "fd7358d0b4d4574434573271cd9f20285fdac8067b0df48f7a6d08c09fb550ea",
+            "build_key": "9130c1a4c7592890a66a5e18356606f548f8c2acbd577e823db6536b4676e1dd",
+            "component": "coordinator",
+            "kind": "cache.read",
+            "profile": "signed-bootstrap-cache-v1",
+            "receipt_sha256": "1a0e4d2095103f3d33cd26db70ea7bc9aff717bf3a425c5461eb598925951d89",
+            "sequence": 3
+          }
+        ]
+      },
+      "llm_calls": 0,
+      "elapsed_ms": 3594.51,
+      "live_z3": {
+        "status": "compatible",
+        "generated_records": 4
+      }
+    }
+  },
+  "generation_manifest_hashes": {
+    "g1": "22f722d3e0da02218ea7d2c708c3861ca9c1e0b9211cddd32f7933b6dc31e969",
+    "g2": "f7f3e50f8edc804cd6a0fa9b20473012b5868f7773e3d61aa6f0d4af117bfb6f",
+    "g3-warm": "f211e403b8f5751e4d6b53b3c66ac9284fec8f318ed2a58170085ed12f2899dd",
+    "g4-change": "a6f4fd6e5457f2781a139a6a9ebfea4b7f18eac33c9362a26ddff8d921bde1bc",
+    "g5-revert": "c17f9fea507343c03ee5fad4c5c11fb1f3a243328591f7f823714e9233a80e69"
+  },
+  "generation_signatures": {
+    "g1": "25261017fd7802a31117f45f8b4877fce62c0a9cf5185e5b3dee5f0c4b214f44c17f54201680923f1032c3b2660e461fa12123bd07661a985e47b4825d12800d",
+    "g2": "e95b811fbde2d41d2441cc7b0d71e83665ce69dc0dc91ac97e1ae76ad0e07739d357a0762f79bc7482dd23a3b80050ad7b14b9ed26a1281b93e6ceb67d67610d",
+    "g3-warm": "331b490891a9ba0976bbe7da69c740ac4002534977e6f10019df6eb09d36a79a4f7cbcf16c7a2d5ad30fdf508ed690c4ed8a6c1ac534931130b1b456ecd72203",
+    "g4-change": "f69ff979bfbdbfa82501cb8f2018b661dda7afa51ec9fab6c845dbcd15dbd17bd6904b4b2a9cd9013c17167b2b2f87a7a15ff0432f9530134806c6e0614da00c",
+    "g5-revert": "302b97a2b32338cee7d922de461d20cca49629a75b7815c2ef200d1584f4f23a0bd8926567882bfeea1734caaf9f479c3d6e70e54aa8d47c45301c9b08712402"
+  },
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAPWR5UptHK119lj7jMeHJagw+qFru1WbSOXlfMGb7d7M=\n-----END PUBLIC KEY-----\n",
+  "private_key_deleted": true,
+  "checks": {
+    "parent_control_receipts_exact": true,
+    "wrong_parent_rejected": true,
+    "native_grant_denied_before_target_write": true,
+    "tampered_control_rejected_before_target_write": true,
+    "public_key_only_chain_reopen": true,
+    "g1_g2_byte_identical": true,
+    "warm_and_revert_no_compile": true
+  },
+  "work": "/tmp/robau-all-native-graph.C0Dld3/run"
+}
