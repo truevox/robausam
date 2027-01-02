@@ -107,6 +107,11 @@
           "kind": "artifact.publish",
           "component": "coordinator",
           "receipt_schema": "robausam-bootstrap-store-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "coordinator",
+          "builder": "rust-native-v1"
         }
       ]
     }

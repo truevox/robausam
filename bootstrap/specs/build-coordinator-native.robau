@@ -1,0 +1,8 @@
+# PURPOSE
+Implement the existing build-coordinator.robau contract in native Rust, preserving deterministic dependency-first ordering, exact action fields and rejection of invalid requests. The coordinator may plan Rust and Python builds; only the trusted host grants effects.
+
+# TRANSPORT
+The trusted host checks JSON record shape and types, converts each request to a bounded length-prefixed binary frame, and reconstructs JSON from the returned typed action records. Structural invalidity is encoded explicitly; the native implementation checks names, hashes, safe basenames, builder/test identifiers, duplicate names/dependencies, existence, cache consistency and acyclicity. Return either rejection or ordered component indices with typed actions and their component index; transport reconstructs the fields from the original validated request. No scheduling or cache decisions in the transport adapter. Bounds: 1024 requests, 256 components and dependencies per request, 65536 bytes per string, 16 MiB input/output. Reject malformed frames and trailing bytes.
+
+# VERIFICATION
+Compare reconstructed complete results to the independent Python reference across its full corpus plus native/mixed builder and malformed cases. Compile twice and require byte identity. Run only from verified snapshot in network-disabled sandbox. No filesystem, process, network or signing authority. Rust compilation for coordinator is permitted only by explicit source and host policy.

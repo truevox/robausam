@@ -11,6 +11,7 @@ from pathlib import Path
 import time
 from .bootstrap import BootstrapStore,ROOT,shadow_plan
 from .native_proof import NativeProofStore,DEFAULT_RUST
+from .native_coordinator import NativeCoordinatorStore
 from .build_keys import Block
 from .build_coordinator import plan as reference_plan
 from .effects import authorize,validate_authorization,validate_cache_read_effect,AUTH_SCHEMA
@@ -20,14 +21,14 @@ ORDER=('planner','proof','effects','coordinator')
 DEPS={'planner':(),'proof':(),'effects':('planner','proof'),'coordinator':('planner','proof','effects')}
 BUILDERS={n:'rust-native-v1' if n=='proof' else 'python-bytecode-v1' for n in ORDER}
 
-def stores_at(root,pub,rust,variant):
-	return {n:NativeProofStore(root,pub,rust,variant) if n=='proof' else BootstrapStore(root,pub,n) for n in ORDER}
+def stores_at(root,pub,rust,variant,native_coordinator=False):
+	return {n:NativeProofStore(root,pub,rust,variant) if n=='proof' else NativeCoordinatorStore(root,pub,rust) if n=='coordinator' and native_coordinator else BootstrapStore(root,pub,n) for n in ORDER}
 
-def recovery(root,pub,priv):
+def recovery(root,pub,priv,*,native_coordinator=False,rust=DEFAULT_RUST):
 	"""Establish the independent recovery control plane, separately accounted."""
 	out={};counts={}
 	for n in ('planner','effects','coordinator'):
-		s=BootstrapStore(root,pub,n);r=s.build(priv);out[n]=s;counts[n]=r['cache']
+		s=NativeCoordinatorStore(root,pub,rust) if n=='coordinator' and native_coordinator else BootstrapStore(root,pub,n);r=s.build(priv);out[n]=s;counts[n]=r['cache']
 	return out,counts
 
 def exact(store,op,request,expected):
@@ -35,8 +36,9 @@ def exact(store,op,request,expected):
 	if got!=[{'ok':True,'value':expected}]:raise ValueError('generated '+op+' disagrees with reference')
 	return got[0]['value'],receipt['key']
 
-def prepare(root,pub,rust,variant,engines):
-	stores=stores_at(root,pub,rust,variant)
+def prepare(root,pub,rust,variant,engines,native_coordinator=False):
+	stores=stores_at(root,pub,rust,variant,native_coordinator)
+	builders={n:('rust-native-v1' if s.identity.get('target')=='rust-native-linux-x86_64' else 'python-bytecode-v1') for n,s in stores.items()}
 	# Do not put every component's identity into the global toolchain key:
 	# doing so would invalidate unrelated roots on every change.
 	policies={n:json.loads((ROOT/'bootstrap/policies'/f'{n}.json').read_text()) for n in ('source-effects','host-grants','sandbox-policy')}
@@ -45,20 +47,30 @@ def prepare(root,pub,rust,variant,engines):
 	for policy in (source,host):
 		if len(policy['components'])!=len(ORDER) or {x['component'] for x in policy['components']}!=set(ORDER):raise ValueError('policy component mismatch')
 	ph={n:sha(canonical(v)) for n,v in policies.items()}
-	toolchain={'schema':'mixed-graph-v1','host_adapter_sha256':file_sha(Path(__file__)),'policy_hashes':ph,'control_receipts':{n:s.key for n,s in engines.items()}}
+	if set(engines)!={'planner','effects','coordinator'}:raise ValueError('missing or excess control engine')
+	control={}
+	for n,s in engines.items():
+		r=s.verify()
+		if s.identity['component']!=n or s.public_bytes!=Path(pub).read_bytes():raise ValueError('control role/trust mismatch')
+		# Exact control executable and intrinsic verification policy matter;
+		# generation-specific receipt identities would cause recursive invalidation.
+		intrinsic={k:v for k,v in s.identity.items() if k not in ('graph_build_key','graph_integration_key','graph_dependencies','mixed_host_sha256')}
+		control[n]={'artifact_sha256':r['artifact_sha256'],'intrinsic_sha256':sha(canonical(intrinsic))}
+	toolchain={'schema':'mixed-graph-v2','host_adapter_sha256':file_sha(Path(__file__)),'policy_hashes':ph,'control_implementations':control}
 	blocks=[]
 	for n,s in stores.items():
 		decl=next(x['capabilities'] for x in source['components'] if x['component']==n)
-		blocks.append(Block(n,{'intrinsic_identity':s.key,'proposal_sha256':s.identity['proposal_sha256'],'builder':BUILDERS[n]}, {'role':n,'effects':decl,'target':s.identity.get('target','python-bootstrap')},DEPS[n],tests={'cases':s.case_count}))
+		blocks.append(Block(n,{'intrinsic_identity':s.key,'proposal_sha256':s.identity['proposal_sha256'],'builder':builders[n]}, {'role':n,'effects':decl,'target':s.identity.get('target','python-bootstrap')},DEPS[n],tests={'cases':s.case_count}))
 	keys,evidence=shadow_plan(engines['planner'],blocks,toolchain=toolchain,verification_policy='mixed-graph-differential-v1',integration_tests='coupled-build-closure-v1')
 	for n,s in stores.items():
 		s.identity.update(graph_build_key=keys[n].build,graph_integration_key=keys[n].integration,graph_dependencies={d:keys[d].build for d in DEPS[n]},mixed_host_sha256=toolchain['host_adapter_sha256'])
 		s.key=sha(canonical(s.identity));s.entry=s.store/s.key
 	return stores,keys,evidence,policies,ph
 
-def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,deny_native=False):
+def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,deny_native=False,native_coordinator=False):
 	start=time.monotonic()
-	stores,keys,planner_evidence,policies,ph=prepare(root,pub,rust,variant,engines)
+	stores,keys,planner_evidence,policies,ph=prepare(root,pub,rust,variant,engines,native_coordinator)
+	builders={n:('rust-native-v1' if s.identity.get('target')=='rust-native-linux-x86_64' else 'python-bytecode-v1') for n,s in stores.items()}
 	# Corrupt existing entries are never converted into misses.
 	cached={}
 	for n,s in stores.items():
@@ -66,7 +78,7 @@ def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,den
 			r=s.verify()
 			if r['effect_authorization'] is None:raise ValueError('graph cache entry has no effect authorization')
 			cached[n]=r
-	request={'schema':'robausam-build-actions-v1','components':[{'name':n,'key':keys[n].build,'dependencies':list(DEPS[n]),'status':'verified' if n in cached else 'missing','builder':BUILDERS[n],'source_sha256':s.identity['proposal_sha256'],'artifact':s.artifact_name,'tests':n+'-v1'} for n,s in stores.items()]}
+	request={'schema':'robausam-build-actions-v1','components':[{'name':n,'key':keys[n].build,'dependencies':list(DEPS[n]),'status':'verified' if n in cached else 'missing','builder':builders[n],'source_sha256':s.identity['proposal_sha256'],'artifact':s.artifact_name,'tests':n+'-v1'} for n,s in stores.items()]}
 	plan,coord_key=exact(engines['coordinator'],'plan',request,reference_plan(request))
 	declarations={'schema':'robausam-source-effects-v1','components':[{**row,'source_sha256':stores[row['component']].identity['proposal_sha256'],'bootstrap_receipt_key':stores[row['component']].key} for row in policies['source-effects']['components']]}
 	host=policies['host-grants']
@@ -117,9 +129,9 @@ def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,den
 	for n,s in stores.items():
 		r=s.verify()
 		if sha(canonical(r))!=results[n]['receipt_sha256']:raise ValueError('read-back changed')
-	return {'variant':variant,'keys':{n:asdict(k) for n,k in keys.items()},'components':results,'planner':planner_evidence,'coordinator_receipt_key':coord_key,'effect_receipt_key':effect_key,'plan':plan,'effects':effect_plan,'llm_calls':0,'elapsed_ms':round((time.monotonic()-start)*1000,2)},stores
+	return {'variant':variant,'native_coordinator':native_coordinator,'control_receipts':{n:{'key':s.key,'artifact_sha256':s.verify()['artifact_sha256']} for n,s in engines.items()},'keys':{n:asdict(k) for n,k in keys.items()},'components':results,'planner':planner_evidence,'coordinator_receipt_key':coord_key,'effect_receipt_key':effect_key,'plan':plan,'effects':effect_plan,'llm_calls':0,'elapsed_ms':round((time.monotonic()-start)*1000,2)},stores
 
 def main():
-	p=argparse.ArgumentParser();p.add_argument('--store',type=Path,required=True);p.add_argument('--recovery',type=Path,required=True);p.add_argument('--public-key',type=Path,required=True);p.add_argument('--private-key',type=Path);p.add_argument('--rust',type=Path,default=DEFAULT_RUST);p.add_argument('--variant',choices=('original','alternate'),default='original');a=p.parse_args()
-	engines,counts=recovery(a.recovery,a.public_key,a.private_key);r,_=build_graph(a.store,a.public_key,a.private_key,engines,a.rust,a.variant);r['recovery_cache']=counts;print(json.dumps(r,indent=2))
+	p=argparse.ArgumentParser();p.add_argument('--store',type=Path,required=True);p.add_argument('--recovery',type=Path,required=True);p.add_argument('--public-key',type=Path,required=True);p.add_argument('--private-key',type=Path);p.add_argument('--rust',type=Path,default=DEFAULT_RUST);p.add_argument('--variant',choices=('original','alternate'),default='original');p.add_argument('--native-coordinator',action='store_true');a=p.parse_args()
+	engines,counts=recovery(a.recovery,a.public_key,a.private_key,native_coordinator=a.native_coordinator,rust=a.rust);r,_=build_graph(a.store,a.public_key,a.private_key,engines,a.rust,a.variant,native_coordinator=a.native_coordinator);r['recovery_cache']=counts;print(json.dumps(r,indent=2))
 if __name__=='__main__':main()

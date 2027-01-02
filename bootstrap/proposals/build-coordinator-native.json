@@ -1,0 +1,11 @@
+{
+  "schema": "robausam-bootstrap-proposal-v1",
+  "source": "bootstrap/specs/build-coordinator-native.robau",
+  "source_sha256": "dceb446655121d120372c8f9cfbe8ee7551e35afb057f6ff82bd71892b49bf0c",
+  "parent_source_sha256": "5fd88c4718b9e6a8cdb5fe4b31f5e2e34541c98c6722f8909a10b7c8d1dc593c",
+  "proposal": "bootstrap/proposals/build_coordinator.rs",
+  "proposal_sha256": "a17ac31c04a0bd6d22933b56e3449304adebff6f7094b26ab1e71f6c7a7ec10a",
+  "provider": "GPT-6.2 interactive frontier assistant",
+  "target": "rust-native-linux-x86_64",
+  "approval": "experimental source-bound proposal; independent differential verification required"
+}
