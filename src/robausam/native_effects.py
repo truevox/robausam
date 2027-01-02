@@ -6,6 +6,7 @@ import struct
 from .bootstrap import BootstrapStore,ROOT,load_harness
 from .native_proof import NativeHarness,NativeProofStore,DEFAULT_RUST,LIMIT
 from .registry import canonical,sha,file_sha
+from .application_effects import authorize_application
 
 def encode(items):
 	if len(items)>1024:raise ValueError('batch count')
@@ -66,6 +67,8 @@ def decode(data,items):
 		effects=value()
 		if not isinstance(effects,list) or any(not isinstance(e,dict) for e in effects):raise ValueError('invalid effect result')
 		r=item['request']
+		if item['op']=='authorize-application':
+			out.append({'ok':True,'value':{'schema':'robausam-application-effect-plan-v1','effects':effects}});continue
 		out.append({'ok':True,'value':{'schema':'robausam-effect-plan-v1','build_plan_sha256':sha(canonical(r['plan'])),'source_effects_sha256':sha(canonical(r['source_effects'])),'host_grants_sha256':sha(canonical(r['host_grants'])),'sandbox_policy_sha256':r['sandbox_policy_sha256'],'effects':effects}})
 	if pos!=len(data):raise ValueError('trailing result bytes')
 	return out
@@ -74,7 +77,11 @@ class EffectsHarness(NativeHarness):
 	def __init__(self,rust):
 		super().__init__(rust)
 		del self.fixtures
-		self.reference_harness=load_harness('benchmarks/effect-bootstrap/harness.py');self.reference=self.reference_harness.reference
+		self.reference_harness=load_harness('benchmarks/effect-bootstrap/harness.py');self.reference=self.reference_item
+	def reference_item(self,item):
+		if item.get('op')!='authorize-application':return self.reference_harness.reference(item)
+		try:return {'ok':True,'value':authorize_application(item['request'])}
+		except (ValueError,KeyError,TypeError):return {'ok':False}
 	def fixtures(self):
 		h=self.reference_harness;rows=h.fixtures()
 		# Construct a genuinely native build of the effect planner itself.
@@ -96,7 +103,8 @@ class EffectsHarness(NativeHarness):
 		x=copy.deepcopy(base);x['host_grants']['components'][0]['capabilities'].append(copy.deepcopy(x['host_grants']['components'][0]['capabilities'][0]));rows.append(h.item(x))
 		x=copy.deepcopy(base);x['verified']['effects']={'receipt_sha256':'1'*64,'artifact_sha256':'2'*64};rows.append(h.item(x))
 		x=copy.deepcopy(base);x['plan']['actions'][0]['source_sha256']=False;rows.append(h.item(x))
-		return rows
+		from .application_effects_fixtures import fixtures
+		return rows+fixtures()
 	def sandbox(self,path,items):return decode(self.raw(path,encode(items)),items)
 
 class NativeEffectsStore(NativeProofStore):
@@ -104,11 +112,11 @@ class NativeEffectsStore(NativeProofStore):
 		super().__init__(store,public_key,rust)
 		rust_identity={k:v for k,v in self.identity.items() if k.startswith('rust') or k in ('target','linker_sha256','cc_sha256')}
 		BootstrapStore.__init__(self,store,public_key,'effects')
-		self.h=EffectsHarness(rust);self.case_count=436;self.artifact_name='effects-native'
+		self.h=EffectsHarness(rust);self.case_count=456;self.artifact_name='effects-native'
 		if len(self.h.fixtures())!=self.case_count:raise ValueError('unexpected native effect fixture count')
 		self.source=ROOT/'bootstrap/specs/build-effects-native.robau';self.proposal=ROOT/'bootstrap/proposals/build_effects.rs'
 		parent=ROOT/'bootstrap/specs/build-effects.robau';manifest=ROOT/'bootstrap/proposals/build-effects-native.json';m=json.loads(manifest.read_text())
 		if m['source']!=str(self.source.relative_to(ROOT)) or m['proposal']!=str(self.proposal.relative_to(ROOT)) or m['source_sha256']!=file_sha(self.source) or m['proposal_sha256']!=file_sha(self.proposal) or m['parent_source_sha256']!=file_sha(parent) or m['target']!='rust-native-linux-x86_64':raise ValueError('native effect proposal binding mismatch')
 		self.source_bytes=self.source.read_bytes();self.proposal_bytes=self.proposal.read_bytes()
-		self.identity.update(rust_identity,source_sha256=sha(self.source_bytes),proposal_sha256=sha(self.proposal_bytes),parent_source_sha256=file_sha(parent),manifest_sha256=file_sha(manifest),native_adapter_sha256=file_sha(Path(__file__)),native_transport_sha256=file_sha(ROOT/'src/robausam/native_proof.py'),native_cases=self.case_count)
+		self.identity.update(rust_identity,source_sha256=sha(self.source_bytes),proposal_sha256=sha(self.proposal_bytes),parent_source_sha256=file_sha(parent),manifest_sha256=file_sha(manifest),native_adapter_sha256=file_sha(Path(__file__)),native_transport_sha256=file_sha(ROOT/'src/robausam/native_proof.py'),native_cases=self.case_count,application_reference_sha256=file_sha(Path(__file__).with_name('application_effects.py')),application_fixtures_sha256=file_sha(Path(__file__).with_name('application_effects_fixtures.py')))
 		self.key=sha(canonical(self.identity));self.entry=self.store/self.key

@@ -18,6 +18,7 @@ from .bootstrap import shadow_plan
 from .build_keys import Block
 from .native_proof import NativeHarness
 from .registry import canonical,sha,file_sha,safe_file,openssl
+from . import application_effects,revocations
 
 SCHEMA='robausam-disk-monitor-v1'
 CAP='filesystem.statvfs.read-v1'
@@ -31,6 +32,10 @@ def lower(source):
 	m=SOURCE.fullmatch(source.removesuffix('\n'))
 	if not m:raise ValueError('source outside reviewed disk monitor dialect')
 	return {'capability':CAP,'resource':m[1],'threshold_percent':int(m[2]),'bytes':'f_blocks/f_bfree/f_bavail times f_frsize','inodes':'f_files/f_ffree/f_favail','denominator':'used+available','zero_denominator':'unavailable','usage':'floor basis points'}
+
+def canonical_source(source):
+	lower(source)
+	return source.removesuffix("\n")+"\n"
 
 def grant_for(binding,grant):
 	# The operator provides exactly one grant, independently of the source.
@@ -119,7 +124,7 @@ def ace_check(w):
 	return p.stdout
 
 def identity(w,source,binding):
-	return {'schema':SCHEMA,'source_sha256':sha(source.encode()),'binding':binding,'host_sha256':file_sha(Path(__file__)),'kernel_template_sha256':file_sha(TEMPLATE),'workspace_policy':w.policy}
+	return {'schema':SCHEMA,'source_sha256':sha(source.encode()),'binding':binding,'host_sha256':file_sha(Path(__file__)),'kernel_template_sha256':file_sha(TEMPLATE),'revocation_code_sha256':file_sha(Path(revocations.__file__)),'application_effects_sha256':file_sha(Path(application_effects.__file__)),'workspace_policy':w.policy}
 
 def verify(w,entry,ident):
 	if entry.is_symlink() or not entry.is_dir():raise ValueError('unsafe monitor cache entry')
@@ -149,17 +154,28 @@ def ensure(w,source,binding):
 	return verify(w,entry,ident),entry,2
 
 def monitor(w,source,grant,*,reader=read_counters):
-	binding=lower(source);permission=grant_for(binding,grant)
+	source=canonical_source(source);binding=lower(source);permission=grant_for(binding,grant)
+	with revocations.locked(w.root):
+		ledger=revocations.load(w.root,w.public,w.workspace_id)
+		if sha(source.encode()) in ledger['revoked_sources']:raise ValueError('monitor source revoked')
+		return _monitor(w,source,binding,permission,ledger,reader)
+
+def _monitor(w,source,binding,permission,ledger,reader):
 	# Native graph planner represents declared capability separately from math.
 	blocks=[Block('sample',{'capability':CAP,'resource':binding['resource']},{'output':'seven u64 filesystem counters','effects':[CAP]}),Block('report',binding,{'output':'two metric records','effects':[]},('sample',))]
 	keys,plan=shadow_plan(w.planner,blocks,toolchain=w.policy,verification_policy='reviewed-disk-v1',integration_tests='read-only-sample-and-report-v1')
 	r,entry,compiles=ensure(w,source,binding)
 	raw=safe_file(entry,'monitor-native').read_bytes()
 	if sha(raw)!=r['files']['monitor-native']:raise ValueError('monitor snapshot integrity mismatch')
-	# Exactly one host read after declaration/grant and artifact verification.
+	verified={'source_sha256':sha(source.encode()),'receipt_key':r['key'],'artifact_sha256':sha(raw)}
+	declaration={'capability':CAP,'resource':binding['resource'],'source_sha256':verified['source_sha256']}
+	host_grant={'capability':permission['capability'],'resource':permission['resource'],'path_sha256':sha(permission['path'].encode()),**verified}
+	effect_plan,authorizer=application_effects.shadow_authorize(w.effects,application_effects.request(declaration,host_grant,verified,ledger))
+	# Explicit, single-use authorization in this invocation. The shared
+	# revocation lock is held from verified snapshot through execution.
 	counters=reader(permission)
 	with tempfile.TemporaryDirectory(prefix='robau-disk-run-') as t:
 		p=Path(t)/'monitor-native';p.write_bytes(raw)
 		result=native(NativeHarness(w.args.rust),p,[counters])[0]
 	if result is None or result!=oracle(counters,binding['threshold_percent']):raise ValueError('filesystem counters invalid or native report disagrees with independent reference')
-	return {'resource':binding['resource'],'threshold_percent':binding['threshold_percent'],'metrics':result,'counters':counters,'effect_trace':[{'capability':CAP,'resource':permission['resource'],'executor':'trusted-host-fstatvfs','count':1}],'receipt_key':r['key'],'artifact_sha256':r['files']['monitor-native'],'native_compile_calls':compiles,'unit_cases':r['unit_cases'],'solver_checks':int(compiles>0),'llm_calls':0,'planner':plan,'graph_integration_key':keys['report'].integration}
+	return {'resource':binding['resource'],'threshold_percent':binding['threshold_percent'],'metrics':result,'counters':counters,'application_effect_plan':effect_plan,'native_authorizer':authorizer,'effect_trace':[{'capability':CAP,'resource':permission['resource'],'executor':'trusted-host-fstatvfs','count':1}],'receipt_key':r['key'],'artifact_sha256':r['files']['monitor-native'],'native_compile_calls':compiles,'unit_cases':r['unit_cases'],'solver_checks':int(compiles>0),'llm_calls':0,'planner':plan,'graph_integration_key':keys['report'].integration}

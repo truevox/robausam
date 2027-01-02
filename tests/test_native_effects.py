@@ -20,8 +20,8 @@ class NativeEffectTests(unittest.TestCase):
 		with tempfile.TemporaryDirectory() as t:
 			p=Path(t);priv=p/'priv';pub=p/'pub'
 			subprocess.run(['openssl','genpkey','-algorithm','ED25519','-out',priv],check=True,capture_output=True);priv.chmod(0o600);subprocess.run(['openssl','pkey','-in',priv,'-pubout','-out',pub],check=True,capture_output=True)
-			s=NativeEffectsStore(p/'store',pub);cases=s.h.fixtures();self.assertEqual(len(cases),436);self.assertEqual(sum(s.h.reference(x)['ok'] for x in cases),408)
-			r=s.build(priv);self.assertEqual(r['receipt']['cases'],436);priv.unlink();self.assertEqual(s.build()['cache'],'hit')
+			s=NativeEffectsStore(p/'store',pub);cases=s.h.fixtures();self.assertEqual(len(cases),456);self.assertEqual(sum(s.h.reference(x)['ok'] for x in cases),410)
+			r=s.build(priv);self.assertEqual(r['receipt']['cases'],456);priv.unlink();self.assertEqual(s.build()['cache'],'hit')
 			artifact=s.entry/s.artifact_name
 			for data in (b'',struct.pack('>I',1025),struct.pack('>I',1)+b'\xff',struct.pack('>I',0)+b'x',struct.pack('>I',1)+b'\x03'+struct.pack('>I',2)+struct.pack('>I',1)+b'a\x00'+struct.pack('>I',1)+b'a\x00'):
 				with self.assertRaises(subprocess.CalledProcessError):s.h.raw(artifact,data)

@@ -1,0 +1,376 @@
+{
+  "native_effect_fixtures": 456,
+  "accepted": 410,
+  "rejected": 46,
+  "runs": {
+    "cold": {
+      "resource": "root",
+      "threshold_percent": 90,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035845632,
+          "available": 11836588032,
+          "usage_basis_points": 9315,
+          "pressure": true
+        },
+        "inodes": {
+          "total": 32140251,
+          "used": 9021843,
+          "available": 23118408,
+          "usage_basis_points": 2807,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90306,
+        90306,
+        131072,
+        32140251,
+        23118408,
+        23118408
+      ],
+      "application_effect_plan": {
+        "schema": "robausam-application-effect-plan-v1",
+        "effects": [
+          {
+            "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+            "kind": "filesystem.statvfs.read-v1",
+            "ledger_sha256": "80795fe5bffb411449e239dbf3875620308a313f2c671d1e7bc4b158804b95f6",
+            "path_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+            "receipt_key": "7602af3582468ec823b4c383256f7c1d1c59f8ff7719544b8fb3adf4599e1689",
+            "resource": "root",
+            "sequence": 0,
+            "source_sha256": "922654aa9a36d1fbef047d682226a5dce3c489247678d846a196e333bb25272f"
+          }
+        ]
+      },
+      "native_authorizer": {
+        "receipt_key": "75c29d3103937f54380ab1c327bc49c65ccff6f3c275698d7f5d14dac89d9cfc",
+        "artifact_sha256": "ba78544de0095d44ec2145ef3170cc00c65dbf22825e5da1ff831f7f69b1f8ad",
+        "matched_reference": true
+      },
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "7602af3582468ec823b4c383256f7c1d1c59f8ff7719544b8fb3adf4599e1689",
+      "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+      "native_compile_calls": 2,
+      "unit_cases": 265,
+      "solver_checks": 1,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "be87be97159a6022fd5ba11f51aaed84fe7a89f42384a4c516b02799b19d23c8",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "14f09b7fafe8ee266cd7990d47fa43d7ca2b77d42ff3282e9b429d6a727f08ef"
+    },
+    "warm": {
+      "resource": "root",
+      "threshold_percent": 90,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035845632,
+          "available": 11836588032,
+          "usage_basis_points": 9315,
+          "pressure": true
+        },
+        "inodes": {
+          "total": 32140251,
+          "used": 9021843,
+          "available": 23118408,
+          "usage_basis_points": 2807,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90306,
+        90306,
+        131072,
+        32140251,
+        23118408,
+        23118408
+      ],
+      "application_effect_plan": {
+        "schema": "robausam-application-effect-plan-v1",
+        "effects": [
+          {
+            "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+            "kind": "filesystem.statvfs.read-v1",
+            "ledger_sha256": "80795fe5bffb411449e239dbf3875620308a313f2c671d1e7bc4b158804b95f6",
+            "path_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+            "receipt_key": "7602af3582468ec823b4c383256f7c1d1c59f8ff7719544b8fb3adf4599e1689",
+            "resource": "root",
+            "sequence": 0,
+            "source_sha256": "922654aa9a36d1fbef047d682226a5dce3c489247678d846a196e333bb25272f"
+          }
+        ]
+      },
+      "native_authorizer": {
+        "receipt_key": "75c29d3103937f54380ab1c327bc49c65ccff6f3c275698d7f5d14dac89d9cfc",
+        "artifact_sha256": "ba78544de0095d44ec2145ef3170cc00c65dbf22825e5da1ff831f7f69b1f8ad",
+        "matched_reference": true
+      },
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "7602af3582468ec823b4c383256f7c1d1c59f8ff7719544b8fb3adf4599e1689",
+      "artifact_sha256": "333c14707ab66e3f42941599bbfb2e610244201c166712d5dd2a00df6e619373",
+      "native_compile_calls": 0,
+      "unit_cases": 265,
+      "solver_checks": 0,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "be87be97159a6022fd5ba11f51aaed84fe7a89f42384a4c516b02799b19d23c8",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "14f09b7fafe8ee266cd7990d47fa43d7ca2b77d42ff3282e9b429d6a727f08ef"
+    },
+    "other": {
+      "resource": "root",
+      "threshold_percent": 95,
+      "metrics": {
+        "bytes": {
+          "total": 172872433664,
+          "used": 161035845632,
+          "available": 11836588032,
+          "usage_basis_points": 9315,
+          "pressure": false
+        },
+        "inodes": {
+          "total": 32140243,
+          "used": 9021843,
+          "available": 23118400,
+          "usage_basis_points": 2807,
+          "pressure": false
+        }
+      },
+      "counters": [
+        1318912,
+        90306,
+        90306,
+        131072,
+        32140243,
+        23118400,
+        23118400
+      ],
+      "application_effect_plan": {
+        "schema": "robausam-application-effect-plan-v1",
+        "effects": [
+          {
+            "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+            "kind": "filesystem.statvfs.read-v1",
+            "ledger_sha256": "80795fe5bffb411449e239dbf3875620308a313f2c671d1e7bc4b158804b95f6",
+            "path_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+            "receipt_key": "42598b50191be04703bfb3f63b757115a6a9ac5acb10aa363a2ae082c84fd729",
+            "resource": "root",
+            "sequence": 0,
+            "source_sha256": "0229e119715ec3652baa0571b1de6af6028710b23e4f76abd9f510b2f2192e0f"
+          }
+        ]
+      },
+      "native_authorizer": {
+        "receipt_key": "75c29d3103937f54380ab1c327bc49c65ccff6f3c275698d7f5d14dac89d9cfc",
+        "artifact_sha256": "ba78544de0095d44ec2145ef3170cc00c65dbf22825e5da1ff831f7f69b1f8ad",
+        "matched_reference": true
+      },
+      "effect_trace": [
+        {
+          "capability": "filesystem.statvfs.read-v1",
+          "resource": "root",
+          "executor": "trusted-host-fstatvfs",
+          "count": 1
+        }
+      ],
+      "receipt_key": "42598b50191be04703bfb3f63b757115a6a9ac5acb10aa363a2ae082c84fd729",
+      "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+      "native_compile_calls": 2,
+      "unit_cases": 265,
+      "solver_checks": 1,
+      "llm_calls": 0,
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "be87be97159a6022fd5ba11f51aaed84fe7a89f42384a4c516b02799b19d23c8",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "3a6f1c6dc94a2e5951d173d55dff3ca7a7a9b5e1b0e1786eea695cbb82706178"
+    }
+  },
+  "revocation": {
+    "source_sha256": "922654aa9a36d1fbef047d682226a5dce3c489247678d846a196e333bb25272f",
+    "revoked": true,
+    "ledger_sequence": 1,
+    "ledger_sha256": "07020393dc0a66e5fc07ed18a8daede9f5ace066c857a0c223aa9f6886b8c97e"
+  },
+  "negative_checks": {
+    "revoked_public_only": "robausam: monitor source revoked",
+    "revoked_with_signer": "robausam: monitor source revoked",
+    "revoked_newline_variant": "robausam: monitor source revoked",
+    "unsigned_revocation": "robausam: revocation requires explicit signing key",
+    "tampered_ledger": "signature rejected before read",
+    "missing_ledger": "missing or unsafe file: monitor-revocations.json",
+    "tampered_authorizer": "bootstrap receipt mismatch"
+  },
+  "zero_reader_calls_on_injected_denials": true,
+  "idempotent_revocation": true,
+  "unaffected_program_new_path": {
+    "resource": "root",
+    "threshold_percent": 95,
+    "metrics": {
+      "bytes": {
+        "total": 137438953472,
+        "used": 124524429312,
+        "available": 12914524160,
+        "usage_basis_points": 9060,
+        "pressure": false
+      },
+      "inodes": {
+        "total": 29655254,
+        "used": 4431446,
+        "available": 25223808,
+        "usage_basis_points": 1494,
+        "pressure": false
+      }
+    },
+    "counters": [
+      1048576,
+      98530,
+      98530,
+      131072,
+      29655254,
+      25223808,
+      25223808
+    ],
+    "application_effect_plan": {
+      "schema": "robausam-application-effect-plan-v1",
+      "effects": [
+        {
+          "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+          "kind": "filesystem.statvfs.read-v1",
+          "ledger_sha256": "07020393dc0a66e5fc07ed18a8daede9f5ace066c857a0c223aa9f6886b8c97e",
+          "path_sha256": "e9671acd244849c57167c658fa2f969752048f7ab184a3dcf5c46cb4d56ae124",
+          "receipt_key": "42598b50191be04703bfb3f63b757115a6a9ac5acb10aa363a2ae082c84fd729",
+          "resource": "root",
+          "sequence": 0,
+          "source_sha256": "0229e119715ec3652baa0571b1de6af6028710b23e4f76abd9f510b2f2192e0f"
+        }
+      ]
+    },
+    "native_authorizer": {
+      "receipt_key": "75c29d3103937f54380ab1c327bc49c65ccff6f3c275698d7f5d14dac89d9cfc",
+      "artifact_sha256": "ba78544de0095d44ec2145ef3170cc00c65dbf22825e5da1ff831f7f69b1f8ad",
+      "matched_reference": true
+    },
+    "effect_trace": [
+      {
+        "capability": "filesystem.statvfs.read-v1",
+        "resource": "root",
+        "executor": "trusted-host-fstatvfs",
+        "count": 1
+      }
+    ],
+    "receipt_key": "42598b50191be04703bfb3f63b757115a6a9ac5acb10aa363a2ae082c84fd729",
+    "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+    "native_compile_calls": 0,
+    "unit_cases": 265,
+    "solver_checks": 0,
+    "llm_calls": 0,
+    "planner": {
+      "mode": "generated-shadow",
+      "receipt_key": "be87be97159a6022fd5ba11f51aaed84fe7a89f42384a4c516b02799b19d23c8",
+      "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+      "matched_reference": true
+    },
+    "graph_integration_key": "3a6f1c6dc94a2e5951d173d55dff3ca7a7a9b5e1b0e1786eea695cbb82706178"
+  },
+  "public_key_only_after_key_deletion": {
+    "resource": "root",
+    "threshold_percent": 95,
+    "metrics": {
+      "bytes": {
+        "total": 172872433664,
+        "used": 161035976704,
+        "available": 11836456960,
+        "usage_basis_points": 9315,
+        "pressure": false
+      },
+      "inodes": {
+        "total": 32140125,
+        "used": 9021821,
+        "available": 23118304,
+        "usage_basis_points": 2807,
+        "pressure": false
+      }
+    },
+    "counters": [
+      1318912,
+      90305,
+      90305,
+      131072,
+      32140125,
+      23118304,
+      23118304
+    ],
+    "application_effect_plan": {
+      "schema": "robausam-application-effect-plan-v1",
+      "effects": [
+        {
+          "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+          "kind": "filesystem.statvfs.read-v1",
+          "ledger_sha256": "07020393dc0a66e5fc07ed18a8daede9f5ace066c857a0c223aa9f6886b8c97e",
+          "path_sha256": "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1",
+          "receipt_key": "42598b50191be04703bfb3f63b757115a6a9ac5acb10aa363a2ae082c84fd729",
+          "resource": "root",
+          "sequence": 0,
+          "source_sha256": "0229e119715ec3652baa0571b1de6af6028710b23e4f76abd9f510b2f2192e0f"
+        }
+      ]
+    },
+    "native_authorizer": {
+      "receipt_key": "75c29d3103937f54380ab1c327bc49c65ccff6f3c275698d7f5d14dac89d9cfc",
+      "artifact_sha256": "ba78544de0095d44ec2145ef3170cc00c65dbf22825e5da1ff831f7f69b1f8ad",
+      "matched_reference": true
+    },
+    "effect_trace": [
+      {
+        "capability": "filesystem.statvfs.read-v1",
+        "resource": "root",
+        "executor": "trusted-host-fstatvfs",
+        "count": 1
+      }
+    ],
+    "receipt_key": "42598b50191be04703bfb3f63b757115a6a9ac5acb10aa363a2ae082c84fd729",
+    "artifact_sha256": "c252e4a3ca651f834808e64702a2c480ed11df128dfcfa854862651315207664",
+    "native_compile_calls": 0,
+    "unit_cases": 265,
+    "solver_checks": 0,
+    "llm_calls": 0,
+    "planner": {
+      "mode": "generated-shadow",
+      "receipt_key": "be87be97159a6022fd5ba11f51aaed84fe7a89f42384a4c516b02799b19d23c8",
+      "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+      "matched_reference": true
+    },
+    "graph_integration_key": "3a6f1c6dc94a2e5951d173d55dff3ca7a7a9b5e1b0e1786eea695cbb82706178"
+  },
+  "private_key_deleted": true,
+  "work": "/tmp/robau-app-policy-final.UzhbYe"
+}

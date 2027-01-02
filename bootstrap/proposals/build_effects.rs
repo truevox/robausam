@@ -117,9 +117,27 @@ fn authorize(item:&V)->Option<V>{
  if i!=acts.len()||used!=verified.keys().map(String::as_str).collect::<BTreeSet<_>>(){return None}
  Some(V::A(result))
 }
+fn authorize_application(item:&V)->Option<V>{
+ let item=item.m()?;if !fields(item,&["op","request"])||get(item,"op")?!="authorize-application"{return None}
+ let r=item.get("request")?.m()?;if !fields(r,&["schema","declaration","grant","verified","revocations"])||get(r,"schema")?!="robausam-application-effect-request-v1"{return None}
+ let d=r.get("declaration")?.m()?;let g=r.get("grant")?.m()?;let v=r.get("verified")?.m()?;let l=r.get("revocations")?.m()?;
+ let cap="filesystem.statvfs.read-v1";
+ if !fields(d,&["capability","resource","source_sha256"])||get(d,"capability")?!=cap{return None}
+ let resource=get(d,"resource")?;let source=get(d,"source_sha256")?;
+ if !name(resource)||resource.len()>32||!hash(source){return None}
+ let ids=["source_sha256","receipt_key","artifact_sha256"];
+ if !fields(g,&["capability","resource","source_sha256","receipt_key","artifact_sha256","path_sha256"])||get(g,"capability")?!=cap||get(g,"resource")?!=resource||!hash(get(g,"path_sha256")?)||!fields(v,&ids)||get(v,"source_sha256")?!=source{return None}
+ for k in ids{let x=get(v,k)?;if !hash(x)||get(g,k)?!=x{return None}}
+ if !fields(l,&["ledger_sha256","revoked_sources"])||!hash(get(l,"ledger_sha256")?){return None}
+ let revoked=l.get("revoked_sources")?.a()?;if revoked.len()>1024{return None}
+ let mut last:Option<&str>=None;
+ for x in revoked{let x=x.s()?;if !hash(x)||x==source||last.is_some_and(|p|p>=x){return None}last=Some(x)}
+ let mut m=v.clone();m.insert("sequence".into(),V::N(0));m.insert("kind".into(),s(cap));m.insert("resource".into(),s(resource));m.insert("path_sha256".into(),s(get(g,"path_sha256")?));m.insert("ledger_sha256".into(),s(get(l,"ledger_sha256")?));
+ Some(V::A(vec![V::M(m)]))
+}
 fn run(data:&[u8])->Result<Vec<u8>,&'static str>{
  let mut r=Reader{b:data,p:0};let n=r.u32(1024)?;let mut out=Vec::new();put(&mut out,n);
- for _ in 0..n{let v=r.val(0)?;match authorize(&v){None=>out.push(0),Some(a)=>{out.push(1);emit(&mut out,&a)}}if out.len()>MAX{return Err("output limit")}}
+ for _ in 0..n{let v=r.val(0)?;match if v.m().and_then(|m|get(m,"op"))==Some("authorize-application"){authorize_application(&v)}else{authorize(&v)}{None=>out.push(0),Some(a)=>{out.push(1);emit(&mut out,&a)}}if out.len()>MAX{return Err("output limit")}}
  if r.p!=data.len(){return Err("trailing bytes")}Ok(out)
 }
 fn main()->Result<(),Box<dyn std::error::Error>>{

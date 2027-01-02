@@ -9,3 +9,6 @@ No filesystem, arbitrary process, network, signer or command authority. Only the
 
 # VERIFICATION
 Run the existing 424-case corpus plus native-builder, missing/excess grant, stale grant receipt, malformed and cache evidence variants. Compile twice and require byte-identical outputs and exact independent reference agreement in the network-disabled sandbox.
+
+# APPLICATION AUTHORIZATION
+A separate authorize-application request permits exactly one filesystem.statvfs.read-v1 effect when a reviewed source declaration, explicit operator grant, verified artifact identity and verified signed revocation snapshot agree. Check exact schemas, resource name, path digest, source/receipt/artifact hashes, sorted unique revoked source hashes and non-membership. Return one bound effect record; no paths or execution authority. The host authenticates the receipt and revocation ledger, supplies the grant, and checks the exact result against its independent reference before the read. Twenty additional differential cases.

@@ -86,3 +86,20 @@ See benchmarks/disk-monitor. Application authorization remains host-owned;
 fixed reviewed Rust template, no general stateful compiler or autonomous
 synthesis. Separate monitor receipt cache lacks revocation ledger; independent
 review still outstanding. No service installation or production changes.
+
+## Native application authorization and revocation
+
+2027-01-02: native effect authorizer extended with separate typed
+filesystem.statvfs.read-v1 application request, matching source declaration,
+fresh grant, exact receipt/artifact/path hashes and signed revocation evidence.
+456/456 differential cases (410 accepted,46 rejected), reproducible native
+binary. Workspace v2 initializes signed cumulative monitor source revocations
+and verified effect control; v1 requires fresh initialization. Canonical
+optional terminal LF normalization prevents trivial revocation bypass. Shared
+lock through execution, exclusive atomic signed ledger update, missing or
+invalid ledger denied. Actual cold/warm/second-threshold reads, revoke original,
+seven denial cases, no injected reader calls on denied paths, unaffected
+cached monitor with new grant and public-key-only after signer deletion.
+42/42 targeted regression. See benchmarks/application-effects. Local trusted
+host still enforces effects; no rollback-resistant ledger, global binary
+revocation, general effects or production switch.

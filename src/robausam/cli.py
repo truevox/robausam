@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import secrets
 from types import SimpleNamespace
 from .ace_bridge import reviewed_source
 from .bootstrap import shadow_plan
@@ -20,6 +21,8 @@ from .build_keys import Block
 from .contracts import BOUNDS,Solver
 from .native_planner import NativePlannerStore
 from .native_proof import NativeProofStore
+from .native_effects import NativeEffectsStore
+from . import revocations
 from .proof_shadow import ObligationShadow
 from .registry import Registry,canonical,sha,file_sha,openssl
 from .typed_registry import TypedRegistry
@@ -28,7 +31,7 @@ from .source_cache import SourceCache,local_policy
 from .source_build import build,invoke
 
 TOOL_NAMES=('ape','lexicon','quod','rust','manifest','ape_image','ape_runtime')
-SCHEMA='robausam-local-workspace-v1'
+SCHEMA='robausam-local-workspace-v2'
 
 def validate_row(row,types):
 	if not isinstance(row,(list,tuple)) or len(row)!=len(types):raise ValueError('wrong input arity')
@@ -58,11 +61,12 @@ def init(root,public,private,args):
 		p=Path(t);pub=p/'public.pem';pub.write_bytes(public.read_bytes())
 		fingerprints=tool_hashes(tools)
 		controls={}
-		for name,cls in (('planner',NativePlannerStore),('proof',NativeProofStore)):
+		for name,cls in (('planner',NativePlannerStore),('proof',NativeProofStore),('effects',NativeEffectsStore)):
 			s=cls(p/'controls',pub,tools.rust);r=s.build(private)['receipt'];controls[name]={'key':s.key,'artifact_sha256':r['artifact_sha256']}
 		for n in ('artifacts','legacy','selections'):(p/n).mkdir(mode=0o700)
 		legacy=Registry(p/'legacy.sqlite',p/'legacy',pub);typed=TypedRegistry(p/'registry.sqlite',p/'artifacts',pub);legacy.db.close();typed.db.close()
-		config={'schema':SCHEMA,'tools':{n:str(getattr(tools,n)) for n in TOOL_NAMES},'tool_hashes':fingerprints,'controls':controls,'public_sha256':file_sha(pub)}
+		workspace_id=secrets.token_hex(32);revocations.initialize(p,pub,private,workspace_id)
+		config={'schema':SCHEMA,'workspace_id':workspace_id,'tools':{n:str(getattr(tools,n)) for n in TOOL_NAMES},'tool_hashes':fingerprints,'controls':controls,'public_sha256':file_sha(pub)}
 		(p/'workspace.json').write_bytes(canonical(config));p.rename(root)
 	return {'workspace':str(root),'native_controls':controls,'status':'initialized'}
 
@@ -78,19 +82,21 @@ class Workspace:
 		if self.root.is_symlink() or not self.root.is_dir() or self.root.stat().st_mode&0o077:raise ValueError('private initialized workspace required')
 		config=json.loads((self.root/'workspace.json').read_bytes())
 		if config['schema']!=SCHEMA or config['public_sha256']!=file_sha(self.public) or set(config['tools'])!=set(TOOL_NAMES):raise ValueError('workspace identity mismatch')
+		self.workspace_id=config['workspace_id']
 		self.args=SimpleNamespace(**{n:Path(v) for n,v in config['tools'].items()})
 		if tool_hashes(self.args)!=config['tool_hashes']:raise ValueError('workspace toolchain changed; explicit new workspace required')
 		self.private=None if private is None else signer_matches(private,self.public)
 		self.planner=NativePlannerStore(self.root/'controls',self.public,self.args.rust)
 		self.proof=NativeProofStore(self.root/'controls',self.public,self.args.rust)
-		for n,s in (('planner',self.planner),('proof',self.proof)):
+		self.effects=NativeEffectsStore(self.root/'controls',self.public,self.args.rust)
+		for n,s in (('planner',self.planner),('proof',self.proof),('effects',self.effects)):
 			r=s.verify()
 			if config['controls'][n]!={'key':s.key,'artifact_sha256':r['artifact_sha256']}:raise ValueError('workspace control identity changed')
 		self.legacy=Registry(self.root/'legacy.sqlite',self.root/'legacy',self.public)
 		self.typed=TypedRegistry(self.root/'registry.sqlite',self.root/'artifacts',self.public)
 		self.registry=UnifiedRegistry(self.legacy,self.typed)
 		self.policy=local_policy(self.registry,self.args.ape,self.args.lexicon,self.args.quod/'z3',self.args.manifest,context='everyday-cli-v1')
-		self.policy.update(workspace_tool_hashes=config['tool_hashes'],native_controls=config['controls'],cli_sha256=file_sha(Path(__file__)))
+		self.policy.update(workspace_tool_hashes=config['tool_hashes'],native_controls=config['controls'],cli_sha256=file_sha(Path(__file__)),workspace_id=self.workspace_id)
 		self.cache=SourceCache(self.root/'selections',self.registry,self.public,self.policy)
 		self.solver=None
 	def close(self):self.legacy.db.close();self.typed.db.close()
@@ -152,9 +158,16 @@ def main(argv=None):
 		c=s.add_parser(command);c.add_argument('source',type=Path,nargs='+',help='ordered source blocks; no implicit conversions')
 		if command=='run':c.add_argument('--inputs',required=True,help='JSON array of input rows')
 	m=s.add_parser('monitor');m.add_argument('source',type=Path);m.add_argument('--grant',required=True,help='RESOURCE=/absolute/directory (read-only filesystem statistics)')
+	r=s.add_parser('revoke-monitor');r.add_argument('source',type=Path)
 	a=p.parse_args(argv)
 	try:
 		if a.command=='init':result=init(a.workspace,a.public_key,a.signing_key,a)
+		elif a.command=='revoke-monitor':
+			from .disk_monitor import canonical_source
+			source=canonical_source(read_source(a.source))
+			w=Workspace(a.workspace,a.signing_key)
+			try:result=revocations.revoke(w,sha(source.encode()))
+			finally:w.close()
 		elif a.command=='monitor':
 			from .disk_monitor import lower,grant_for,monitor
 			source=read_source(a.source);grant_for(lower(source),a.grant)
