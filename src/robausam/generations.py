@@ -51,8 +51,8 @@ def load(path,store_root,public_key,*,rust=DEFAULT_RUST,parent=None):
 	elif m['generation']!=parent['generation']+1 or m['parent_sha256']!=sha(canonical(parent)):raise ValueError('wrong generation parent')
 	run=m['run'];_parent_link(run,parent)
 	if set(run['components'])!=set(ORDER) or set(run['keys'])!=set(ORDER):raise ValueError('generation component set mismatch')
-	if type(run['native_coordinator']) is not bool or type(run.get('native_effects',False)) is not bool:raise ValueError('bad target mode')
-	stores=stores_at(store_root,public_key,rust,run['variant'],run['native_coordinator'],run.get('native_effects',False))
+	if type(run['native_coordinator']) is not bool or type(run.get('native_effects',False)) is not bool or type(run.get('native_planner',False)) is not bool:raise ValueError('bad target mode')
+	stores=stores_at(store_root,public_key,rust,run['variant'],run['native_coordinator'],run.get('native_effects',False),run.get('native_planner',False))
 	from . import mixed_graph
 	for n,s in stores.items():
 		k=run['keys'][n];c=run['components'][n]

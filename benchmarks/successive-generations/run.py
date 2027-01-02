@@ -10,18 +10,18 @@ from src.robausam.proof_shadow import ObligationShadow
 from src.robausam.registry import canonical,sha
 
 def main():
-	p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--z3',required=True);p.add_argument('--native-effects',action='store_true');a=p.parse_args()
+	p=argparse.ArgumentParser();p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--z3',required=True);p.add_argument('--native-effects',action='store_true');p.add_argument('--native-planner',action='store_true');a=p.parse_args()
 	w=a.work;w.mkdir(mode=0o700);priv=w/'private.pem';pub=w/'public.pem'
 	try:
 		subprocess.run(['openssl','genpkey','-algorithm','ED25519','-out',priv],check=True,capture_output=True);priv.chmod(0o600)
 		subprocess.run(['openssl','pkey','-in',priv,'-pubout','-out',pub],check=True,capture_output=True)
-		engines,recovery_counts=recovery(w/'recovery',pub,priv,native_coordinator=True,native_effects=a.native_effects)
+		engines,recovery_counts=recovery(w/'recovery',pub,priv,native_coordinator=True,native_effects=a.native_effects,native_planner=a.native_planner)
 		rows={};manifests={};last=None
 		for label,root,variant,key,misses in [('g1',w/'graph1','original',priv,set(ORDER)),('g2',w/'graph2','original',priv,set(ORDER)),('g3-warm',w/'graph2','original',None,set()),('g4-change',w/'graph2','alternate',priv,{'proof','effects','coordinator'}),('g5-revert',w/'graph2','original',None,set())]:
-			r,stores=build_graph(root,pub,key,engines,variant=variant,native_coordinator=True,native_effects=a.native_effects)
+			r,stores=build_graph(root,pub,key,engines,variant=variant,native_coordinator=True,native_effects=a.native_effects,native_planner=a.native_planner)
 			assert {n for n,c in r['components'].items() if c['cache']=='miss'}==misses
 			for n,c in r['components'].items():assert c['compile_calls']==c['test_batches']==(2 if n in misses else 0)
-			assert all(r['components'][n]['target']=='rust-native-linux-x86_64' for n in (('proof','coordinator','effects') if a.native_effects else ('proof','coordinator')))
+			assert all(r['components'][n]['target']=='rust-native-linux-x86_64' for n in (('proof','coordinator')+('effects',)*a.native_effects+('planner',)*a.native_planner))
 			solver=Solver(a.z3);solver.obligation_shadow=ObligationShadow(stores['proof']);c=Contract(('i64',),('i64',),post=('=','y0','x0'))
 			assert compatibility(c,c,solver)['status']=='compatible'
 			r['live_z3']={'status':'compatible','generated_records':solver.obligation_shadow.records}
@@ -43,11 +43,11 @@ def main():
 		# Corrupt the actual selected control artifact; no target creation.
 		control=engines['coordinator'];path=control.entry/control.artifact_name;data=path.read_bytes();path.chmod(0o600);path.write_bytes(data+b'X')
 		try:
-			try:build_graph(w/'denied',pub,priv,engines,native_coordinator=True,native_effects=a.native_effects)
+			try:build_graph(w/'denied',pub,priv,engines,native_coordinator=True,native_effects=a.native_effects,native_planner=a.native_planner)
 			except ValueError:assert not (w/'denied').exists()
 			else:raise AssertionError('tampered control accepted')
 		finally:path.write_bytes(data);path.chmod(0o500)
-		try:build_graph(w/'denied-grant',pub,priv,engines,native_coordinator=True,native_effects=a.native_effects,deny_native=True)
+		try:build_graph(w/'denied-grant',pub,priv,engines,native_coordinator=True,native_effects=a.native_effects,native_planner=a.native_planner,deny_native=True)
 		except ValueError:assert not (w/'denied-grant').exists()
 		else:raise AssertionError('missing native grant accepted')
 		priv.unlink()

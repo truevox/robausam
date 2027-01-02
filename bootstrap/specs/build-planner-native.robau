@@ -1,0 +1,8 @@
+# PURPOSE
+Implement the existing build-planner.robau v1 key and change semantics in native Rust. Preserve all existing key bytes and dependency coupling rules.
+
+# TRANSPORT
+The trusted host validates structural types and serializes arbitrary JSON IR, contract, toolchain, verification and test values using the existing Python v1 canonical JSON encoder. The native planner treats these exact UTF-8 JSON values as opaque serialized values, constructs the versioned digest arrays, computes SHA-256, validates dependencies and schedules blocks. Names and dependency edges are transmitted as raw strings. Change maps carry typed key fields. The host does not compute build keys or schedule dependencies. Frame bounds: 1024 requests, 256 blocks per plan, 256 dependencies per block, 16 MiB frame, 1 MiB serialized string. Reject malformed frames and trailing data. Return typed key maps or changed-name sets.
+
+# VERIFICATION
+Compare complete native outputs against the independent Python reference for all existing 615 cases, additional SHA-256 and Unicode vectors, and malformed/cyclic graphs. Compile twice, execute both in a network-disabled sandbox, require byte identity. No external crates, filesystem, subprocess, network or signing authority. Explicit Rust builder grants are required for the planner.

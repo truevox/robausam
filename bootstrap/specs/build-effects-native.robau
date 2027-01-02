@@ -5,7 +5,7 @@ Implement the reviewed build-effects.robau authorization contract in native Rust
 Use bounded binary trees containing strings, arrays, objects and an invalid scalar tag. The host serializes input structure without deciding authorization; Rust checks all semantic fields and returns either rejection or the complete ordered typed effect records. The host adds the three canonical SHA-256 input digests (plan, source declarations, host grants) and sandbox digest to accepted results; this is transport metadata, not permission. Compare the complete reconstructed result to the independent reference before any effects. Maximum 16 MiB frame, 32 levels, 1024 requests. Reject duplicate keys, malformed frames and trailing bytes.
 
 # AUTHORITY
-No filesystem, arbitrary process, network, signer or command authority. Only the host chooses and executes allowlisted builders. The proof, effects and coordinator components may request the native Rust builder only when separately source-declared and host-granted. Any supplied host grant source or bootstrap receipt key must agree with the declaration.
+No filesystem, arbitrary process, network, signer or command authority. Only the host chooses and executes allowlisted builders. The planner, proof, effects and coordinator components may request the native Rust builder only when separately source-declared and host-granted. Any supplied host grant source or bootstrap receipt key must agree with the declaration.
 
 # VERIFICATION
 Run the existing 424-case corpus plus native-builder, missing/excess grant, stale grant receipt, malformed and cache evidence variants. Compile twice and require byte-identical outputs and exact independent reference agreement in the network-disabled sandbox.

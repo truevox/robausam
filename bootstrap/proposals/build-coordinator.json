@@ -1,7 +1,7 @@
 {
   "schema": "robausam-bootstrap-proposal-v1",
   "source": "bootstrap/specs/build-coordinator.robau",
-  "source_sha256": "0a2630224c7e33a1c63972fe09e50b3c86dd45f06d0e78c8e1db656f6f398cb4",
+  "source_sha256": "488c88bf6142d1bb10ce1a5bc5872e38526368fbbc4d8afcdedb47e18082bed4",
   "proposal": "bootstrap/proposals/build_coordinator.py",
   "proposal_sha256": "175de4d82d397f5a67cff5eda7b67905cea948a778e6ea702de96522f0c470c0",
   "provider": "GPT-6.2 interactive frontier assistant",

@@ -24,6 +24,11 @@
           "kind": "artifact.publish",
           "component": "planner",
           "receipt_schema": "robausam-bootstrap-store-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "planner",
+          "builder": "rust-native-v1"
         }
       ]
     },
