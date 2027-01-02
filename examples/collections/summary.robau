@@ -1,0 +1,1 @@
+Given a list of at most 256 records with signed 64-bit fields balance, return a record with signed 128-bit field total equal to the sum of balance and signed 64-bit field count equal to the number of records. Perform no external action.

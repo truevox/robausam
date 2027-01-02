@@ -1,0 +1,1 @@
+Given a list of at most 256 records with signed 32-bit fields received and sold, return a list of records with signed 64-bit field balance equal to received minus sold, preserving order. Perform no external action.

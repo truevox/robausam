@@ -103,3 +103,19 @@ cached monitor with new grant and public-key-only after signer deletion.
 42/42 targeted regression. See benchmarks/application-effects. Local trusted
 host still enforces effects; no rollback-resistant ledger, global binary
 revocation, general effects or production switch.
+
+## Typed record and collection composition
+
+2027-01-02: reviewed pure bounded lists of named i32/i64 records, map
+(add/subtract to i64), stable filter, and sum/count fold (i128/i64 record).
+Explicit exact ABI matching, empty lists supported, duplicate JSON keys and
+invalid fields/types/widths rejected. Native planner, actual APE return-shape
+check, local mathematical Z3 properties, reproducible Rust specialization,
+signed receipts and independent source oracle. Actual eight CLI runs:
+6/0/0/2/0/2/2/0 native compiler calls; filter edit only rebuilds its artifact,
+downstream graph identity changes, revert recovers prior integration identity.
+Six artifacts, 684 fixture executions, 11 denied cases, 46/46 targeted tests.
+Public-key-only execution after signer deletion; no LLM calls. See
+benchmarks/collections. Collection semantics are reviewed bindings, not
+fully derived from ACE. Exact source cache, no generalized semantic reuse or
+collection revocation yet. No production switch.

@@ -159,9 +159,17 @@ def main(argv=None):
 		if command=='run':c.add_argument('--inputs',required=True,help='JSON array of input rows')
 	m=s.add_parser('monitor');m.add_argument('source',type=Path);m.add_argument('--grant',required=True,help='RESOURCE=/absolute/directory (read-only filesystem statistics)')
 	r=s.add_parser('revoke-monitor');r.add_argument('source',type=Path)
+	c=s.add_parser('batch');c.add_argument('source',type=Path,nargs='+');c.add_argument('--inputs',required=True,help='JSON array of typed records')
 	a=p.parse_args(argv)
 	try:
 		if a.command=='init':result=init(a.workspace,a.public_key,a.signing_key,a)
+		elif a.command=='batch':
+			from .collections import lower,strict_json,run
+			sources=[read_source(p) for p in a.source];inputs=strict_json(a.inputs)
+			for source in sources:lower(source)
+			w=Workspace(a.workspace,a.signing_key)
+			try:result=run(w,sources,inputs)
+			finally:w.close()
 		elif a.command=='revoke-monitor':
 			from .disk_monitor import canonical_source
 			source=canonical_source(read_source(a.source))

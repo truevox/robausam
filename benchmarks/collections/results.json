@@ -1,0 +1,478 @@
+{
+  "runs": {
+    "cold": {
+      "outputs": {
+        "total": 21,
+        "count": 2
+      },
+      "output_schema": {
+        "kind": "record",
+        "fields": [
+          {
+            "name": "total",
+            "bits": 128
+          },
+          {
+            "name": "count",
+            "bits": 64
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": "map",
+          "receipt_key": "c714eeedf09fef6d439865a9ae50c61456b7a6a5ca074c64a09ab5869afeb7ee",
+          "artifact_sha256": "6804c8a1671804ab4e236a3d506576bcf32882c806d0fd6e8ee609004a1ddd52",
+          "native_compile_calls": 2,
+          "solver_checks": 1,
+          "unit_cases": 57,
+          "build_key": "2812a00a0eb1d11dec60b96e1c9bbe0170b89d6e919189eba41350866eb864af"
+        },
+        {
+          "operation": "filter",
+          "receipt_key": "444afa2b6f1c801174a05dca61cf1d973415e29c4277f224aecc84b643bec80d",
+          "artifact_sha256": "0b83779808352b3a1a167777369f1e85c802187eb5c7c6cd46299ab26764bb68",
+          "native_compile_calls": 2,
+          "solver_checks": 1,
+          "unit_cases": 57,
+          "build_key": "3d217cc9cc09bc97de8d1061a8e4496b2a7d0b1107991afd223bf5ea5e586931"
+        },
+        {
+          "operation": "fold",
+          "receipt_key": "54bfc77acf011d0b8b994a7bf328611b5c00643c28e5ce862a22e6adef58107b",
+          "artifact_sha256": "053c5bc4f0f0399ce02864c1056ee2d2e459d309c3fb03c94fc37857de849547",
+          "native_compile_calls": 2,
+          "solver_checks": 1,
+          "unit_cases": 57,
+          "build_key": "112a1c767533b24a50d8a9b7efd3d26b5892e05da45a312f837a2287985a00d5"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "fbed6bbba77553f880d6c8eaa99e4830a8ade787be1b78f72267ba21d05b577b",
+      "llm_calls": 0
+    },
+    "empty": {
+      "outputs": {
+        "total": 0,
+        "count": 0
+      },
+      "output_schema": {
+        "kind": "record",
+        "fields": [
+          {
+            "name": "total",
+            "bits": 128
+          },
+          {
+            "name": "count",
+            "bits": 64
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": "map",
+          "receipt_key": "c714eeedf09fef6d439865a9ae50c61456b7a6a5ca074c64a09ab5869afeb7ee",
+          "artifact_sha256": "6804c8a1671804ab4e236a3d506576bcf32882c806d0fd6e8ee609004a1ddd52",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "2812a00a0eb1d11dec60b96e1c9bbe0170b89d6e919189eba41350866eb864af"
+        },
+        {
+          "operation": "filter",
+          "receipt_key": "444afa2b6f1c801174a05dca61cf1d973415e29c4277f224aecc84b643bec80d",
+          "artifact_sha256": "0b83779808352b3a1a167777369f1e85c802187eb5c7c6cd46299ab26764bb68",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "3d217cc9cc09bc97de8d1061a8e4496b2a7d0b1107991afd223bf5ea5e586931"
+        },
+        {
+          "operation": "fold",
+          "receipt_key": "54bfc77acf011d0b8b994a7bf328611b5c00643c28e5ce862a22e6adef58107b",
+          "artifact_sha256": "053c5bc4f0f0399ce02864c1056ee2d2e459d309c3fb03c94fc37857de849547",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "112a1c767533b24a50d8a9b7efd3d26b5892e05da45a312f837a2287985a00d5"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "fbed6bbba77553f880d6c8eaa99e4830a8ade787be1b78f72267ba21d05b577b",
+      "llm_calls": 0
+    },
+    "order": {
+      "outputs": [
+        {
+          "balance": 7
+        },
+        {
+          "balance": 7
+        },
+        {
+          "balance": 14
+        }
+      ],
+      "output_schema": {
+        "kind": "list",
+        "max_length": 256,
+        "element": {
+          "kind": "record",
+          "fields": [
+            {
+              "name": "balance",
+              "bits": 64
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": "map",
+          "receipt_key": "c714eeedf09fef6d439865a9ae50c61456b7a6a5ca074c64a09ab5869afeb7ee",
+          "artifact_sha256": "6804c8a1671804ab4e236a3d506576bcf32882c806d0fd6e8ee609004a1ddd52",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "2812a00a0eb1d11dec60b96e1c9bbe0170b89d6e919189eba41350866eb864af"
+        },
+        {
+          "operation": "filter",
+          "receipt_key": "444afa2b6f1c801174a05dca61cf1d973415e29c4277f224aecc84b643bec80d",
+          "artifact_sha256": "0b83779808352b3a1a167777369f1e85c802187eb5c7c6cd46299ab26764bb68",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "3d217cc9cc09bc97de8d1061a8e4496b2a7d0b1107991afd223bf5ea5e586931"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "1ef279b5b4948cbdacacb42f03233e498b7d9b8e563bc61c6b30388069335724",
+      "llm_calls": 0
+    },
+    "changed": {
+      "outputs": {
+        "total": 14,
+        "count": 1
+      },
+      "output_schema": {
+        "kind": "record",
+        "fields": [
+          {
+            "name": "total",
+            "bits": 128
+          },
+          {
+            "name": "count",
+            "bits": 64
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": "map",
+          "receipt_key": "c714eeedf09fef6d439865a9ae50c61456b7a6a5ca074c64a09ab5869afeb7ee",
+          "artifact_sha256": "6804c8a1671804ab4e236a3d506576bcf32882c806d0fd6e8ee609004a1ddd52",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "2812a00a0eb1d11dec60b96e1c9bbe0170b89d6e919189eba41350866eb864af"
+        },
+        {
+          "operation": "filter",
+          "receipt_key": "54f4372fbef4e6a46cec4c87a9ebb71a6d0d61b612cd877f8a9d5c648f3b7acd",
+          "artifact_sha256": "700e92b2d4a2f02669e0fc548f33d92bea9997d6ddff5c72e49b894e7edaf86f",
+          "native_compile_calls": 2,
+          "solver_checks": 1,
+          "unit_cases": 57,
+          "build_key": "f91ff069c86c9391e08f2ef12b1e44509cfadd11743780d391e6a6a4926dfff7"
+        },
+        {
+          "operation": "fold",
+          "receipt_key": "54bfc77acf011d0b8b994a7bf328611b5c00643c28e5ce862a22e6adef58107b",
+          "artifact_sha256": "053c5bc4f0f0399ce02864c1056ee2d2e459d309c3fb03c94fc37857de849547",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "2951527a42a73bf083d378818a45674002c08d3032c3456f5d949f1c0651f1a8"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "4490b9c3a21145553572925818a74fd7ea2e94f9684158f8748f7bc39c181375",
+      "llm_calls": 0
+    },
+    "reverted": {
+      "outputs": {
+        "total": 21,
+        "count": 2
+      },
+      "output_schema": {
+        "kind": "record",
+        "fields": [
+          {
+            "name": "total",
+            "bits": 128
+          },
+          {
+            "name": "count",
+            "bits": 64
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": "map",
+          "receipt_key": "c714eeedf09fef6d439865a9ae50c61456b7a6a5ca074c64a09ab5869afeb7ee",
+          "artifact_sha256": "6804c8a1671804ab4e236a3d506576bcf32882c806d0fd6e8ee609004a1ddd52",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "2812a00a0eb1d11dec60b96e1c9bbe0170b89d6e919189eba41350866eb864af"
+        },
+        {
+          "operation": "filter",
+          "receipt_key": "444afa2b6f1c801174a05dca61cf1d973415e29c4277f224aecc84b643bec80d",
+          "artifact_sha256": "0b83779808352b3a1a167777369f1e85c802187eb5c7c6cd46299ab26764bb68",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "3d217cc9cc09bc97de8d1061a8e4496b2a7d0b1107991afd223bf5ea5e586931"
+        },
+        {
+          "operation": "fold",
+          "receipt_key": "54bfc77acf011d0b8b994a7bf328611b5c00643c28e5ce862a22e6adef58107b",
+          "artifact_sha256": "053c5bc4f0f0399ce02864c1056ee2d2e459d309c3fb03c94fc37857de849547",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "112a1c767533b24a50d8a9b7efd3d26b5892e05da45a312f837a2287985a00d5"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "fbed6bbba77553f880d6c8eaa99e4830a8ade787be1b78f72267ba21d05b577b",
+      "llm_calls": 0
+    },
+    "plus": {
+      "outputs": [
+        {
+          "balance": 4294967294
+        },
+        {
+          "balance": -4294967296
+        }
+      ],
+      "output_schema": {
+        "kind": "list",
+        "max_length": 256,
+        "element": {
+          "kind": "record",
+          "fields": [
+            {
+              "name": "balance",
+              "bits": 64
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": "map",
+          "receipt_key": "c5972753fba2360de28d54082b1bfdab2cdd088647c8935e16b84b30df09f68e",
+          "artifact_sha256": "e174216cd37545c9cd569c18c2a126c4954a622c6e1b711025439de6121b0470",
+          "native_compile_calls": 2,
+          "solver_checks": 1,
+          "unit_cases": 57,
+          "build_key": "cdd0afe28b8d3e6020c1b29443f243078cd54973138bfc455a571edd5944a03a"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "93abcaa0b1a676234a3a0e5f231201d45b3a7e84929b63bc6b37d7c78f5510b7",
+      "llm_calls": 0
+    },
+    "negative": {
+      "outputs": [
+        {
+          "balance": -2
+        },
+        {
+          "balance": -2
+        }
+      ],
+      "output_schema": {
+        "kind": "list",
+        "max_length": 256,
+        "element": {
+          "kind": "record",
+          "fields": [
+            {
+              "name": "balance",
+              "bits": 64
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "operation": "filter",
+          "receipt_key": "c916d8d4047a7abfcf73acb0a212eee88d497084c94092f70ba7184bfd149634",
+          "artifact_sha256": "6e7c08500ce99cd7329341ae713433dd767fa916dd7a829490de635ba726e1b1",
+          "native_compile_calls": 2,
+          "solver_checks": 1,
+          "unit_cases": 57,
+          "build_key": "29c362c66604991369bae6c003b2662fa845c641404d0a89c598673061f53baf"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "143c8ba0f14a51a917f1c77f6a77a6c88e207ba194fd5f63dc7f51ee2c798b6e",
+      "llm_calls": 0
+    },
+    "wide": {
+      "outputs": {
+        "total": 2361183241434822606592,
+        "count": 256
+      },
+      "output_schema": {
+        "kind": "record",
+        "fields": [
+          {
+            "name": "total",
+            "bits": 128
+          },
+          {
+            "name": "count",
+            "bits": 64
+          }
+        ]
+      },
+      "steps": [
+        {
+          "operation": "fold",
+          "receipt_key": "54bfc77acf011d0b8b994a7bf328611b5c00643c28e5ce862a22e6adef58107b",
+          "artifact_sha256": "053c5bc4f0f0399ce02864c1056ee2d2e459d309c3fb03c94fc37857de849547",
+          "native_compile_calls": 0,
+          "solver_checks": 0,
+          "unit_cases": 57,
+          "build_key": "a7a3710cd46fe782e69b80aec1e18a1f4285f922ce99802fb72205d6efef98de"
+        }
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "f28d503a98899a27e6b9a1e13db64f869db644ed4f0a30e9869fe4dccc1ef765",
+      "llm_calls": 0
+    }
+  },
+  "negative_checks": {
+    "missing_field": "robausam: record fields differ from declared schema",
+    "extra_field": "robausam: record fields differ from declared schema",
+    "bool": "robausam: record value outside declared signed integer domain",
+    "overflow": "robausam: record value outside declared signed integer domain",
+    "duplicate_key": "robausam: duplicate JSON field",
+    "oversized": "robausam: collection length or type",
+    "abi": "robausam: collection schema mismatch; no implicit conversion",
+    "effect": "robausam: source outside reviewed collection dialect",
+    "missing_signer": "robausam: new collection source requires explicit signing key",
+    "tampered_binary": "robausam: collection artifact integrity mismatch",
+    "tampered_receipt": "robausam: Command '['openssl', 'pkeyutl', '-verify', '-rawin', '-pubin', '-inkey', '/tmp/robau-collections.rXfnX2/workspace/public.pem', '-in', '/tmp/tmp02d8rqnf/p', '-sigfile', '/tmp/tmp02d8rqnf/s']' returned non-zero exit status 1."
+  },
+  "distinct_artifacts": 6,
+  "fixture_cases_per_artifact": 57,
+  "fixture_executions": 684,
+  "public_key_only_after_key_deletion": {
+    "outputs": {
+      "total": 5,
+      "count": 1
+    },
+    "output_schema": {
+      "kind": "record",
+      "fields": [
+        {
+          "name": "total",
+          "bits": 128
+        },
+        {
+          "name": "count",
+          "bits": 64
+        }
+      ]
+    },
+    "steps": [
+      {
+        "operation": "map",
+        "receipt_key": "c714eeedf09fef6d439865a9ae50c61456b7a6a5ca074c64a09ab5869afeb7ee",
+        "artifact_sha256": "6804c8a1671804ab4e236a3d506576bcf32882c806d0fd6e8ee609004a1ddd52",
+        "native_compile_calls": 0,
+        "solver_checks": 0,
+        "unit_cases": 57,
+        "build_key": "2812a00a0eb1d11dec60b96e1c9bbe0170b89d6e919189eba41350866eb864af"
+      },
+      {
+        "operation": "filter",
+        "receipt_key": "444afa2b6f1c801174a05dca61cf1d973415e29c4277f224aecc84b643bec80d",
+        "artifact_sha256": "0b83779808352b3a1a167777369f1e85c802187eb5c7c6cd46299ab26764bb68",
+        "native_compile_calls": 0,
+        "solver_checks": 0,
+        "unit_cases": 57,
+        "build_key": "3d217cc9cc09bc97de8d1061a8e4496b2a7d0b1107991afd223bf5ea5e586931"
+      },
+      {
+        "operation": "fold",
+        "receipt_key": "54bfc77acf011d0b8b994a7bf328611b5c00643c28e5ce862a22e6adef58107b",
+        "artifact_sha256": "053c5bc4f0f0399ce02864c1056ee2d2e459d309c3fb03c94fc37857de849547",
+        "native_compile_calls": 0,
+        "solver_checks": 0,
+        "unit_cases": 57,
+        "build_key": "112a1c767533b24a50d8a9b7efd3d26b5892e05da45a312f837a2287985a00d5"
+      }
+    ],
+    "planner": {
+      "mode": "generated-shadow",
+      "receipt_key": "ca251ff912adc893bb9eef2a0fb94c743b8ab1df4bc896daa5b5047c1d50c009",
+      "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+      "matched_reference": true
+    },
+    "graph_integration_key": "fbed6bbba77553f880d6c8eaa99e4830a8ade787be1b78f72267ba21d05b577b",
+    "llm_calls": 0
+  },
+  "private_key_deleted": true,
+  "work": "/tmp/robau-collections.rXfnX2"
+}

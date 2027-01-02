@@ -1,0 +1,1 @@
+Given a list of at most 256 records with signed 64-bit fields balance, return only records whose balance is greater than 0, preserving order. Perform no external action.
