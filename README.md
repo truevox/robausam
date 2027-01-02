@@ -1,10 +1,10 @@
 # la Robausam.
 
-A natural-language programming language with a formal Attempto Controlled English (ACE) intermediate representation, LLM compilation, and dual-model behavioral verification.
+A natural-language programming language with a formal Attempto Controlled English (ACE) intermediate representation, verified component compilation and reuse.
 
-`la Robausam.` treats structured plain English as the source of truth. A `.robau` source file is translated into a validated ACE and computational intermediate representation, compiled into target-language code, and independently verified against the original `PURPOSE`.
+`la Robausam.` treats structured plain English as the source of truth. A `.robau` source file is translated into a validated ACE and computational intermediate representation, compiled into target-language code, and checked against all explicit source requirements.
 
-Status: design and experimental parser/build-key prototypes; full compiler not yet implemented.
+Status: experimental working compiler for a restricted, reviewed pure scalar dialect. The native compiler graph has four verified Rust subsystems; the everyday CLI uses native planning/proof generation and a trusted Python host. General natural-language compilation and full self-hosting are not implemented.
 
 ## Repository Layout
 
@@ -14,7 +14,11 @@ Status: design and experimental parser/build-key prototypes; full compiler not y
 - `src/robausam/build_keys.py` — experimental build planner.
 - `.gitignore` — generated build, cache, and local environment exclusions.
 
-## Target CLI
+## Working CLI
+
+Use `bin/robausam --help` to initialize an explicitly trusted local workspace and compile or run reviewed source files. Ordered input files form a type-checked sequential pipeline. Exact signed selections run without a private key. See [the everyday CLI guide and reproducible experiment](benchmarks/everyday-cli/README.md).
+
+## Planned broader CLI
 
 ```bash
 robausam compile [path]

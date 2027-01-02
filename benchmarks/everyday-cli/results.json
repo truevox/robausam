@@ -1,0 +1,285 @@
+{
+  "init": {
+    "workspace": "/tmp/robau-everyday-eval.r3zgbn/run/workspace",
+    "native_controls": {
+      "planner": {
+        "key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe"
+      },
+      "proof": {
+        "key": "7fe732a32c74dd0115e31a1093f57f693fb2f6cfd09c592a25113cf16649c855",
+        "artifact_sha256": "3d3dbccd08119263bbeb0719495eac40ed6b36dfc3ae8e231a5a670cdbdff756"
+      }
+    },
+    "status": "initialized"
+  },
+  "runs": {
+    "cold": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "difference_XY",
+          "resolution": "built",
+          "source_key": "31804a7d6dc03c80a0c249f8a8d1e553654e2aac1b6691653d773334b41682be",
+          "manifest_id": "b2e81eea59765987f410d2012f27172f3b2e82c79ced68f94943d1d08e5f1c76",
+          "artifact_sha256": "75a8fe04632fcc819eacc5450e1bea0d24c6853c87edb18ffea6774aa6df08e5",
+          "graph_build_key": "e87431b047625c7875a7057ee79f3af3bea777b9b692f69ff66e40bf60f92430",
+          "native_compile_calls": 1
+        },
+        {
+          "step": 1,
+          "name": "floor_0",
+          "resolution": "built",
+          "source_key": "c9664021bb38526c44215fc1e260745617eb6cbfbdddab878371eb4b07c79211",
+          "manifest_id": "9e7c6a4fd261a9f67597ced1b5d10dfab5824ec5cb204b56cf4a6c9670943c1f",
+          "artifact_sha256": "a879e1ad56e628bc817a386527935ca39d2e5c602979c29a543d17d718caa949",
+          "graph_build_key": "9245d0dcf1ce081056ababaa35d2e82e6442b821cf365fb9f69d9bdbd6be4f47",
+          "native_compile_calls": 1
+        }
+      ],
+      "outputs": [
+        7,
+        0,
+        4294967295
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "9187733ee03a35f2c4e03fe9cc53a3910c5f0bd44a463200af9b3cecf0810e73",
+      "solver_checks": 32,
+      "native_proof_records": 32,
+      "llm_calls": 0,
+      "elapsed_ms": 4788.54
+    },
+    "warm": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "difference_XY",
+          "resolution": "exact-hit",
+          "source_key": "31804a7d6dc03c80a0c249f8a8d1e553654e2aac1b6691653d773334b41682be",
+          "manifest_id": "b2e81eea59765987f410d2012f27172f3b2e82c79ced68f94943d1d08e5f1c76",
+          "artifact_sha256": "75a8fe04632fcc819eacc5450e1bea0d24c6853c87edb18ffea6774aa6df08e5",
+          "graph_build_key": "e87431b047625c7875a7057ee79f3af3bea777b9b692f69ff66e40bf60f92430",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 1,
+          "name": "floor_0",
+          "resolution": "exact-hit",
+          "source_key": "c9664021bb38526c44215fc1e260745617eb6cbfbdddab878371eb4b07c79211",
+          "manifest_id": "9e7c6a4fd261a9f67597ced1b5d10dfab5824ec5cb204b56cf4a6c9670943c1f",
+          "artifact_sha256": "a879e1ad56e628bc817a386527935ca39d2e5c602979c29a543d17d718caa949",
+          "graph_build_key": "9245d0dcf1ce081056ababaa35d2e82e6442b821cf365fb9f69d9bdbd6be4f47",
+          "native_compile_calls": 0
+        }
+      ],
+      "outputs": [
+        7,
+        0,
+        0
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "9187733ee03a35f2c4e03fe9cc53a3910c5f0bd44a463200af9b3cecf0810e73",
+      "solver_checks": 0,
+      "native_proof_records": 0,
+      "llm_calls": 0,
+      "elapsed_ms": 121.06
+    },
+    "sum": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "sum_XY",
+          "resolution": "built",
+          "source_key": "042ab7f75f63abb5b2c6e76dc6e7ef0daf8d24ae28d957c0d42604e3ed48e5e9",
+          "manifest_id": "3067df8449f0ae89988429b4f9df135bbc0b29b20cc05201028992a40ff2820c",
+          "artifact_sha256": "99b104100336ffb9b24c71413ef4989990e1dff8c91832a3b45befd4aee92f40",
+          "graph_build_key": "a5a926490a7cdc5318421d67c0c6944030cd18e95d48f2d085b39883d830b039",
+          "native_compile_calls": 1
+        }
+      ],
+      "outputs": [
+        17,
+        4294967294
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "24c026930bf140a02e7ad7686e462ee4a6d06dbb7db7841534deba1f93719f94",
+      "solver_checks": 24,
+      "native_proof_records": 24,
+      "llm_calls": 0,
+      "elapsed_ms": 4442.7
+    },
+    "equivalent": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "sum_YX",
+          "resolution": "registry-reuse",
+          "source_key": "650c3cc279d45fa57a1018950fc21680be65dac9a680dd198883e6404a690a21",
+          "manifest_id": "3067df8449f0ae89988429b4f9df135bbc0b29b20cc05201028992a40ff2820c",
+          "artifact_sha256": "99b104100336ffb9b24c71413ef4989990e1dff8c91832a3b45befd4aee92f40",
+          "graph_build_key": "821fe21a5da6cd56bf7100fd5d3ba8c60d36907f2ae6e88b1a9487a06891ebcb",
+          "native_compile_calls": 0
+        }
+      ],
+      "outputs": [
+        17,
+        4294967294
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "8a413b6a83f78d51adac15911c17f58bbf8b174941a804a5911512d6ecd3231c",
+      "solver_checks": 8,
+      "native_proof_records": 8,
+      "llm_calls": 0,
+      "elapsed_ms": 578.6
+    },
+    "changed": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "difference_XY",
+          "resolution": "exact-hit",
+          "source_key": "31804a7d6dc03c80a0c249f8a8d1e553654e2aac1b6691653d773334b41682be",
+          "manifest_id": "b2e81eea59765987f410d2012f27172f3b2e82c79ced68f94943d1d08e5f1c76",
+          "artifact_sha256": "75a8fe04632fcc819eacc5450e1bea0d24c6853c87edb18ffea6774aa6df08e5",
+          "graph_build_key": "e87431b047625c7875a7057ee79f3af3bea777b9b692f69ff66e40bf60f92430",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 1,
+          "name": "floor_10",
+          "resolution": "built",
+          "source_key": "dc02019c5f831e45ece138f0d231da655c1c6242841e0f5c4b159fa987274363",
+          "manifest_id": "4b268ae56937103558e9b5b37932c4ca8b89aaedd7e58f761d4786e262bd3758",
+          "artifact_sha256": "1a11679dcd37110beb773c376eabbd3e68e9b64c508fc9247d108ac8321f8faf",
+          "graph_build_key": "bcfaf6f271d9653e64169a99f510ebc594050c9643adfe7dc9d316e534a6f07c",
+          "native_compile_calls": 1
+        }
+      ],
+      "outputs": [
+        10,
+        10,
+        41
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "5cba67966c6d5a961d5b10b6680af4884affac25fec255207053ee0a59c9c21d",
+      "solver_checks": 24,
+      "native_proof_records": 24,
+      "llm_calls": 0,
+      "elapsed_ms": 2070.23
+    },
+    "reverted": {
+      "steps": [
+        {
+          "step": 0,
+          "name": "difference_XY",
+          "resolution": "exact-hit",
+          "source_key": "31804a7d6dc03c80a0c249f8a8d1e553654e2aac1b6691653d773334b41682be",
+          "manifest_id": "b2e81eea59765987f410d2012f27172f3b2e82c79ced68f94943d1d08e5f1c76",
+          "artifact_sha256": "75a8fe04632fcc819eacc5450e1bea0d24c6853c87edb18ffea6774aa6df08e5",
+          "graph_build_key": "e87431b047625c7875a7057ee79f3af3bea777b9b692f69ff66e40bf60f92430",
+          "native_compile_calls": 0
+        },
+        {
+          "step": 1,
+          "name": "floor_0",
+          "resolution": "exact-hit",
+          "source_key": "c9664021bb38526c44215fc1e260745617eb6cbfbdddab878371eb4b07c79211",
+          "manifest_id": "9e7c6a4fd261a9f67597ced1b5d10dfab5824ec5cb204b56cf4a6c9670943c1f",
+          "artifact_sha256": "a879e1ad56e628bc817a386527935ca39d2e5c602979c29a543d17d718caa949",
+          "graph_build_key": "9245d0dcf1ce081056ababaa35d2e82e6442b821cf365fb9f69d9bdbd6be4f47",
+          "native_compile_calls": 0
+        }
+      ],
+      "outputs": [
+        7,
+        0,
+        41
+      ],
+      "planner": {
+        "mode": "generated-shadow",
+        "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+        "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+        "matched_reference": true
+      },
+      "graph_integration_key": "9187733ee03a35f2c4e03fe9cc53a3910c5f0bd44a463200af9b3cecf0810e73",
+      "solver_checks": 0,
+      "native_proof_records": 0,
+      "llm_calls": 0,
+      "elapsed_ms": 173.96
+    }
+  },
+  "compile_only": {
+    "steps": [
+      {
+        "step": 0,
+        "name": "difference_XY",
+        "resolution": "exact-hit",
+        "source_key": "31804a7d6dc03c80a0c249f8a8d1e553654e2aac1b6691653d773334b41682be",
+        "manifest_id": "b2e81eea59765987f410d2012f27172f3b2e82c79ced68f94943d1d08e5f1c76",
+        "artifact_sha256": "75a8fe04632fcc819eacc5450e1bea0d24c6853c87edb18ffea6774aa6df08e5",
+        "graph_build_key": "e87431b047625c7875a7057ee79f3af3bea777b9b692f69ff66e40bf60f92430",
+        "native_compile_calls": 0
+      },
+      {
+        "step": 1,
+        "name": "floor_0",
+        "resolution": "exact-hit",
+        "source_key": "c9664021bb38526c44215fc1e260745617eb6cbfbdddab878371eb4b07c79211",
+        "manifest_id": "9e7c6a4fd261a9f67597ced1b5d10dfab5824ec5cb204b56cf4a6c9670943c1f",
+        "artifact_sha256": "a879e1ad56e628bc817a386527935ca39d2e5c602979c29a543d17d718caa949",
+        "graph_build_key": "9245d0dcf1ce081056ababaa35d2e82e6442b821cf365fb9f69d9bdbd6be4f47",
+        "native_compile_calls": 0
+      }
+    ],
+    "outputs": null,
+    "planner": {
+      "mode": "generated-shadow",
+      "receipt_key": "b3fd95a0332357116a5a2e910a5c7d59ec8e519f2744affff6f5ceb6148fd53b",
+      "artifact_sha256": "1967d2cb8eaf389b902842ac4bab26c2d02eb85c8bfb0b1e06f6a8f282208ebe",
+      "matched_reference": true
+    },
+    "graph_integration_key": "9187733ee03a35f2c4e03fe9cc53a3910c5f0bd44a463200af9b3cecf0810e73",
+    "solver_checks": 0,
+    "native_proof_records": 0,
+    "llm_calls": 0,
+    "elapsed_ms": 72.33
+  },
+  "negative_checks": {
+    "underspecified": "robausam: source outside reviewed dialect; no silent interpretation",
+    "abi": "robausam: incompatible pipeline ABI; no implicit conversions",
+    "range": "robausam: input outside declared ABI domain",
+    "null_batch": "robausam: run requires a nonempty JSON input batch",
+    "missing_signer": "robausam: new source requires explicit signing key; no existing exact receipt",
+    "receipt_tamper": "robausam: Command '['openssl', 'pkeyutl', '-verify', '-rawin', '-pubin', '-inkey', '/tmp/robau-everyday-eval.r3zgbn/run/workspace/public.pem', '-in', '/tmp/tmprfti5a5x/p', '-sigfile', '/tmp/tmprfti5a5x/s']' returned non-zero exit status 1.",
+    "binary_tamper": "robausam: artifact integrity mismatch: capability.so",
+    "revocation": "robausam: missing or revoked selection"
+  },
+  "public_key_only_after_key_deletion": true,
+  "work": "/tmp/robau-everyday-eval.r3zgbn/run",
+  "private_key_deleted": true
+}

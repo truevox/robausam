@@ -33,19 +33,30 @@ class SourceCache:
 		current=self.registry.validate_selection(r['selection']['store'],r['selection']['id'])
 		if any(current[k]!=r['selection'][k] for k in ('id','store','artifact_sha256','symbol')):raise ValueError('selected artifact changed')
 		return {'cache':'hit','contract':decode_contract(r['contract']),'selection':current,'key':key}
-	def resolve(self,source,ape,lexicon,solver,private_key):
+	def resolve(self,source,ape,lexicon,solver,private_key,*,build_on_miss=None):
 		# Only a trusted local compiler may call this signing operation.
 		hit=self.lookup(source)
 		if hit is not None:return hit
 		if solver.sha256!=self.policy['z3_sha256'] or file_sha(Path(ape))!=self.policy['ape_wrapper_sha256'] or file_sha(Path(lexicon))!=self.policy['lexicon_sha256']:raise ValueError('policy/tool mismatch')
 		l=reviewed_source(source);xml=validate_ace(l,ape,lexicon);hits,rejected=self.registry.search(l.contract,solver)
-		if not hits:raise ValueError('no compatible verified artifact; compile separately')
+		resolution='registry-reuse'
+		def check_rejections(rows):
+			if any(r.get('reason')!='no registered component of this signature' and (r.get('reason') is not None or r.get('proof',r.get('compatibility',{})).get('status')!='incompatible') for r in rows):raise ValueError('uncertain or invalid registry evidence; refusing to build around it')
+		if build_on_miss is not None:check_rejections(rejected)
+		if not hits:
+			if build_on_miss is None:raise ValueError('no compatible verified artifact; compile separately')
+			if private_key is None:raise ValueError('cold build requires explicit signing key')
+			build_on_miss(source,solver,private_key)
+			hits,rejected=self.registry.search(l.contract,solver);check_rejections(rejected)
+			if not hits:raise ValueError('newly built artifact failed compatibility discovery')
+			resolution='built'
+		if private_key is None:raise ValueError('new source receipt requires explicit signing key')
 		h=hits[0];current=self.registry.validate_selection(h['store'],h['id'])
 		if current['artifact_sha256']!=h['artifact_sha256']:raise ValueError('selection changed')
 		key=self.key(source);r={'key':key,'identity':self.identity(source),'source':source,'ace':l.ace,'ape_xml':xml,'bindings':l.bindings,'contract':asdict(l.contract),'selection':{k:current[k] for k in ('id','store','artifact_sha256','symbol')},'compatibility':h['compatibility']};payload=canonical(r)
 		with tempfile.TemporaryDirectory(prefix='.stage-',dir=self.root) as t:
 			p=Path(t);(p/'receipt.json').write_bytes(payload);sig=openssl(['pkeyutl','-sign','-rawin','-inkey',private_key,'-in',p/'receipt.json']);self._verify(payload,sig);(p/'signature').write_bytes(sig);p.rename(self.root/key)
-		return {**self.lookup(source),'cache':'miss'}
+		return {**self.lookup(source),'cache':'miss','resolution':resolution}
 
 
 def local_policy(registry,ape,lexicon,z3,toolchain_manifest,context='reviewed-source-v1'):

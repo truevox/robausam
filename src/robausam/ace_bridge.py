@@ -36,10 +36,11 @@ class Lowered:
 
 
 def reviewed_source(source):
-	if source in BOOL_SOURCE:
-		n=BOOL_SOURCE[source];body='x0' if n=='owner_only' else ('or','x0','x1')
+	sentence=source.removesuffix('\n')
+	if sentence in BOOL_SOURCE:
+		n=BOOL_SOURCE[sentence];body='x0' if n=='owner_only' else ('or','x0','x1')
 		return Lowered(n,BOOL_ACE[n],BOOL_DRS[n],Contract(('bool','bool'),('bool',),post=('=','y0',body)),{'X':'x0: owner flag','Y':'x1: administrator flag','ACE_boolean_encoding':'false=0, true=1','output':'Boolean decision only','effects':[]},body)
-	m=ARITH_SOURCE.fullmatch(source)
+	m=ARITH_SOURCE.fullmatch(sentence)
 	if m and m[2]!=m[3]:
 		op='+' if m[1]=='sum' else '-';left,right=({'X':'x0','Y':'x1'}[x] for x in (m[2],m[3])); body=(op,left,right)
 		drs=ARITH_DRS.replace('OP',op).replace('LEFT',{'X':'B','Y':'C'}[m[2]]).replace('RIGHT',{'X':'B','Y':'C'}[m[3]])
