@@ -73,6 +73,7 @@ def authorize(request):
 		row,caps=decl[n];grows,gcaps=grants[n]
 		if 'source_sha256' not in row or 'bootstrap_receipt_key' not in row:raise ValueError('source declaration lacks source/receipt identity')
 		if not set(gcaps)<=set(caps):raise ValueError('host grants exceed source declarations')
+		if grows.get('bootstrap_receipt_key') not in (None,row['bootstrap_receipt_key']):raise ValueError('grant receipt identity mismatch')
 		if grows.get('source_sha256') not in (None,row['source_sha256']):raise ValueError('grant source identity mismatch')
 	if not isinstance(verified,dict) or any(n not in order for n in verified):raise ValueError('unknown verified component')
 	for n,v in verified.items():

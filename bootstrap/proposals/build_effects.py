@@ -49,7 +49,7 @@ def plan(r):
 	if set(src)!=set(order) or set(host)!=set(order):raise ValueError('component mismatch')
 	for name in order:
 		srow,sc=src[name];hrow,hc=host[name]
-		if 'source_sha256' not in srow or 'bootstrap_receipt_key' not in srow or not hc<=sc or hrow.get('source_sha256') not in (None,srow['source_sha256']):raise ValueError('source/grant mismatch')
+		if 'source_sha256' not in srow or 'bootstrap_receipt_key' not in srow or not hc<=sc or hrow.get('bootstrap_receipt_key') not in (None,srow['bootstrap_receipt_key']) or hrow.get('source_sha256') not in (None,srow['source_sha256']):raise ValueError('source/grant mismatch')
 	for name,value in verified.items():
 		if name not in order or not isinstance(value,dict) or set(value)!={'receipt_sha256','artifact_sha256'} or not all(valid_hash(x) for x in value.values()):raise ValueError('bad cache evidence')
 	result=[];idx=0;seen_cache=[]

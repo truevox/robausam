@@ -1,9 +1,9 @@
 {
   "schema": "robausam-bootstrap-proposal-v1",
   "source": "bootstrap/specs/build-effects.robau",
-  "source_sha256": "20536fb6091b698227be10898180acf0135097312bdaf30396b94f9b2d55dfe4",
+  "source_sha256": "4c66409efff707874b150f55dbdf3897e8b38223f250d87b0de54c8886a06a52",
   "proposal": "bootstrap/proposals/build_effects.py",
-  "proposal_sha256": "436e7221edc089ecd780f5eb19be1131ac86dab3c2d6f43a3495e16330aaec7b",
+  "proposal_sha256": "f7a0acde7e55d378ea9f5251e003c8c8f399a68bb1344f5207bc834b04e479cf",
   "provider": "GPT-6.2 interactive frontier assistant",
   "target": "python-bootstrap",
   "approval": "experimental source-bound proposal; independent differential verification required"

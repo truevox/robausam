@@ -81,6 +81,11 @@
           "kind": "artifact.publish",
           "component": "effects",
           "receipt_schema": "robausam-bootstrap-store-v1"
+        },
+        {
+          "kind": "compiler.invoke",
+          "component": "effects",
+          "builder": "rust-native-v1"
         }
       ]
     },

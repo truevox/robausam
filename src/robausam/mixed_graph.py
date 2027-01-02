@@ -12,6 +12,7 @@ import time
 from .bootstrap import BootstrapStore,ROOT,shadow_plan
 from .native_proof import NativeProofStore,DEFAULT_RUST
 from .native_coordinator import NativeCoordinatorStore
+from .native_effects import NativeEffectsStore
 from .build_keys import Block
 from .build_coordinator import plan as reference_plan
 from .effects import authorize,validate_authorization,validate_cache_read_effect,AUTH_SCHEMA
@@ -21,14 +22,14 @@ ORDER=('planner','proof','effects','coordinator')
 DEPS={'planner':(),'proof':(),'effects':('planner','proof'),'coordinator':('planner','proof','effects')}
 BUILDERS={n:'rust-native-v1' if n=='proof' else 'python-bytecode-v1' for n in ORDER}
 
-def stores_at(root,pub,rust,variant,native_coordinator=False):
-	return {n:NativeProofStore(root,pub,rust,variant) if n=='proof' else NativeCoordinatorStore(root,pub,rust) if n=='coordinator' and native_coordinator else BootstrapStore(root,pub,n) for n in ORDER}
+def stores_at(root,pub,rust,variant,native_coordinator=False,native_effects=False):
+	return {n:NativeProofStore(root,pub,rust,variant) if n=='proof' else NativeCoordinatorStore(root,pub,rust) if n=='coordinator' and native_coordinator else NativeEffectsStore(root,pub,rust) if n=='effects' and native_effects else BootstrapStore(root,pub,n) for n in ORDER}
 
-def recovery(root,pub,priv,*,native_coordinator=False,rust=DEFAULT_RUST):
+def recovery(root,pub,priv,*,native_coordinator=False,native_effects=False,rust=DEFAULT_RUST):
 	"""Establish the independent recovery control plane, separately accounted."""
 	out={};counts={}
 	for n in ('planner','effects','coordinator'):
-		s=NativeCoordinatorStore(root,pub,rust) if n=='coordinator' and native_coordinator else BootstrapStore(root,pub,n);r=s.build(priv);out[n]=s;counts[n]=r['cache']
+		s=NativeCoordinatorStore(root,pub,rust) if n=='coordinator' and native_coordinator else NativeEffectsStore(root,pub,rust) if n=='effects' and native_effects else BootstrapStore(root,pub,n);r=s.build(priv);out[n]=s;counts[n]=r['cache']
 	return out,counts
 
 def exact(store,op,request,expected):
@@ -36,8 +37,8 @@ def exact(store,op,request,expected):
 	if got!=[{'ok':True,'value':expected}]:raise ValueError('generated '+op+' disagrees with reference')
 	return got[0]['value'],receipt['key']
 
-def prepare(root,pub,rust,variant,engines,native_coordinator=False):
-	stores=stores_at(root,pub,rust,variant,native_coordinator)
+def prepare(root,pub,rust,variant,engines,native_coordinator=False,native_effects=False):
+	stores=stores_at(root,pub,rust,variant,native_coordinator,native_effects)
 	builders={n:('rust-native-v1' if s.identity.get('target')=='rust-native-linux-x86_64' else 'python-bytecode-v1') for n,s in stores.items()}
 	# Do not put every component's identity into the global toolchain key:
 	# doing so would invalidate unrelated roots on every change.
@@ -67,9 +68,9 @@ def prepare(root,pub,rust,variant,engines,native_coordinator=False):
 		s.key=sha(canonical(s.identity));s.entry=s.store/s.key
 	return stores,keys,evidence,policies,ph
 
-def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,deny_native=False,native_coordinator=False):
+def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,deny_native=False,native_coordinator=False,native_effects=False):
 	start=time.monotonic()
-	stores,keys,planner_evidence,policies,ph=prepare(root,pub,rust,variant,engines,native_coordinator)
+	stores,keys,planner_evidence,policies,ph=prepare(root,pub,rust,variant,engines,native_coordinator,native_effects)
 	builders={n:('rust-native-v1' if s.identity.get('target')=='rust-native-linux-x86_64' else 'python-bytecode-v1') for n,s in stores.items()}
 	# Corrupt existing entries are never converted into misses.
 	cached={}
@@ -129,9 +130,9 @@ def build_graph(root,pub,priv,engines,rust=DEFAULT_RUST,variant='original',*,den
 	for n,s in stores.items():
 		r=s.verify()
 		if sha(canonical(r))!=results[n]['receipt_sha256']:raise ValueError('read-back changed')
-	return {'variant':variant,'native_coordinator':native_coordinator,'control_receipts':{n:{'key':s.key,'artifact_sha256':s.verify()['artifact_sha256']} for n,s in engines.items()},'keys':{n:asdict(k) for n,k in keys.items()},'components':results,'planner':planner_evidence,'coordinator_receipt_key':coord_key,'effect_receipt_key':effect_key,'plan':plan,'effects':effect_plan,'llm_calls':0,'elapsed_ms':round((time.monotonic()-start)*1000,2)},stores
+	return {'variant':variant,'native_coordinator':native_coordinator,'native_effects':native_effects,'control_receipts':{n:{'key':s.key,'artifact_sha256':s.verify()['artifact_sha256']} for n,s in engines.items()},'keys':{n:asdict(k) for n,k in keys.items()},'components':results,'planner':planner_evidence,'coordinator_receipt_key':coord_key,'effect_receipt_key':effect_key,'plan':plan,'effects':effect_plan,'llm_calls':0,'elapsed_ms':round((time.monotonic()-start)*1000,2)},stores
 
 def main():
-	p=argparse.ArgumentParser();p.add_argument('--store',type=Path,required=True);p.add_argument('--recovery',type=Path,required=True);p.add_argument('--public-key',type=Path,required=True);p.add_argument('--private-key',type=Path);p.add_argument('--rust',type=Path,default=DEFAULT_RUST);p.add_argument('--variant',choices=('original','alternate'),default='original');p.add_argument('--native-coordinator',action='store_true');a=p.parse_args()
-	engines,counts=recovery(a.recovery,a.public_key,a.private_key,native_coordinator=a.native_coordinator,rust=a.rust);r,_=build_graph(a.store,a.public_key,a.private_key,engines,a.rust,a.variant,native_coordinator=a.native_coordinator);r['recovery_cache']=counts;print(json.dumps(r,indent=2))
+	p=argparse.ArgumentParser();p.add_argument('--store',type=Path,required=True);p.add_argument('--recovery',type=Path,required=True);p.add_argument('--public-key',type=Path,required=True);p.add_argument('--private-key',type=Path);p.add_argument('--rust',type=Path,default=DEFAULT_RUST);p.add_argument('--variant',choices=('original','alternate'),default='original');p.add_argument('--native-coordinator',action='store_true');p.add_argument('--native-effects',action='store_true');a=p.parse_args()
+	engines,counts=recovery(a.recovery,a.public_key,a.private_key,native_coordinator=a.native_coordinator,native_effects=a.native_effects,rust=a.rust);r,_=build_graph(a.store,a.public_key,a.private_key,engines,a.rust,a.variant,native_coordinator=a.native_coordinator,native_effects=a.native_effects);r['recovery_cache']=counts;print(json.dumps(r,indent=2))
 if __name__=='__main__':main()
